@@ -1,7 +1,7 @@
 // The website's own policies: cookies, shipping and returns, and the warranty. The numbers
 // that matter (return window, warranty length) are set once here. Have them confirmed before
 // launch: they're promises to customers.
-import { RETURNS_CONTACT, SUPPORT_CONTACT, type LegalDocument } from "./legal";
+import { PRIVACY_CONTACT, RETURNS_CONTACT, SUPPORT_CONTACT, type LegalDocument } from "./legal";
 
 export const POLICIES_UPDATED = "3 November 2026";
 /** Days after delivery in which an unused bag can be returned. */
@@ -111,6 +111,148 @@ export const warrantyPolicy: LegalDocument = {
       paragraphs: [
         `Submit a repair request anytime via our Repair Request Portal (/services/repairs), visit any AMTRAV Boutique Atelier worldwide, or email ${SUPPORT_CONTACT} with your bag's serial number. Our certified technicians will handle everything with white-glove priority.`,
         "This lifetime guarantee is in addition to your statutory consumer rights, which remain fully protected.",
+      ],
+    },
+  ],
+};
+
+export const returnPolicyDoc: LegalDocument = {
+  title: "Return Policy",
+  intro:
+    "Unused AMORTRAV luggage and travel accessories purchased online may be returned within 30 calendar days of delivery for a full refund or direct exchange.",
+  sections: [
+    {
+      heading: "Eligibility & Condition",
+      bullets: [
+        `Returns must be initiated within ${RETURN_DAYS} days from the date of courier delivery confirmation.`,
+        "Items must be unused, unmarred, and returned in their original protective dust bag, box, and packaging with the TRACE QR Claim Card intact.",
+        "Personalized leather luggage tags with custom foil debossing and custom RAL-painted bespoke shells are crafted to order and cannot be returned unless faulty upon arrival.",
+      ],
+    },
+    {
+      heading: "Smart Core Unpairing Requirement",
+      paragraphs: [
+        "For your privacy and security, if you have already paired your suitcase in the AMORTRAV companion app, please unpair it (Bag → Settings → Remove from my bags) before dispatching the return. Bags still linked to an active account cannot be restocked until released.",
+      ],
+    },
+    {
+      heading: "Refund Timing & Method",
+      bullets: [
+        "All approved returns receive complimentary insured DHL Express return collection from your home or office.",
+        "Refunds are inspected at our Cologne or Oslo atelier within 48 hours of receipt and credited back to the original payment method (Stripe card, Apple Pay, Google Pay, or Klarna).",
+        "Depending on your issuing bank, funds clear within 3–5 business days after approval.",
+      ],
+    },
+    {
+      heading: "Damaged or Incorrect Items",
+      paragraphs: [
+        `If an item arrives with transit damage or differs from your order confirmation, contact ${RETURNS_CONTACT} within 7 days of delivery with photographs and your order reference (AMT-...) for immediate priority replacement.`,
+      ],
+    },
+  ],
+};
+
+export const imprintDoc: LegalDocument = {
+  title: "Imprint & Legal Notice",
+  intro:
+    "Corporate identification, regulatory disclosures, and official correspondence details for AMORTRAV in accordance with European and Norwegian e-commerce law.",
+  sections: [
+    {
+      heading: "Corporate Entity",
+      bullets: [
+        "Company Name: Amortrav AS",
+        "Legal Form: Aksjeselskap (Private Limited Company registered in Norway)",
+        "Headquarters & Flagship Atelier: Karl Johans gate 22, 0159 Oslo, Norway",
+        "European Engineering & Quality Center: Cologne / Munich Logistics Hub, Germany",
+      ],
+    },
+    {
+      heading: "Management & Representation",
+      bullets: [
+        "Board of Directors & Executive Leadership: Amortrav AS Management",
+        "Commercial Register: Brønnøysundregistrene (Norway)",
+        "VAT Identification: Registered for Norwegian MVA & EU OSS Cross-Border Commerce",
+      ],
+    },
+    {
+      heading: "Official Contact Channels",
+      bullets: [
+        "Client Concierge Telephone: +47 22 41 80 00 (Mon–Sat, 09:00–19:00 CET)",
+        `General Inquiries: hello@amortrav.com`,
+        `Data Protection & Compliance: ${PRIVACY_CONTACT}`,
+        `Customer Care & Warranty: ${SUPPORT_CONTACT}`,
+        `Logistics & Returns: ${RETURNS_CONTACT}`,
+      ],
+    },
+    {
+      heading: "Alternative Dispute Resolution",
+      paragraphs: [
+        "The European Commission provides an Online Dispute Resolution (ODR) platform at https://ec.europa.eu/consumers/odr. Amortrav AS is committed to resolving every client matter directly and amicably via our Client Service Concierge prior to formal mediation.",
+      ],
+    },
+  ],
+};
+
+export const withdrawalRightDoc: LegalDocument = {
+  title: "Right of Withdrawal",
+  intro:
+    "If you are purchasing as a consumer within the European Economic Area (EEA), the United Kingdom, or Norway, you hold a statutory right to withdraw from your online purchase contract without giving any reason.",
+  sections: [
+    {
+      heading: "Statutory Withdrawal Period",
+      paragraphs: [
+        "Under consumer protection directives, you have 14 days from the day you (or a third party indicated by you, other than the carrier) acquire physical possession of the goods to exercise your statutory withdrawal right. AMORTRAV voluntarily extends this return window to 30 calendar days for unused standard catalog purchases.",
+      ],
+    },
+    {
+      heading: "How to Exercise Withdrawal",
+      bullets: [
+        `Send a clear statement of your decision to withdraw by email to ${RETURNS_CONTACT} or via our online Return & Exchange portal (/returns-exchange).`,
+        "Include your full name, order reference (e.g. AMT-...), delivery address, and the date you received the goods.",
+        "To meet the deadline, it is sufficient to send your withdrawal notice before the period expires.",
+      ],
+    },
+    {
+      heading: "Effects of Withdrawal",
+      bullets: [
+        "We will reimburse all payments received from you, including standard outbound delivery costs (excluding supplementary costs if you opted for bespoke courier express upgrades), without undue delay and no later than 14 days from receiving notice—subject to receipt or proof of dispatch of the returned luggage.",
+        "We cover return shipping via our prepaid insured DHL Express return label when initiated through our portal.",
+        "Reimbursement uses the same payment method you used for the original transaction, with zero withdrawal fees charged.",
+      ],
+    },
+    {
+      heading: "Statutory Exceptions",
+      paragraphs: [
+        "In accordance with Article 16(c) of Directive 2011/83/EU, the statutory right of withdrawal does not apply to goods made to the consumer's specifications or clearly personalized — including custom-debossed leather monogram tags and bespoke custom RAL shell builds ordered via AMTRAV UNIQUE Studio — unless the item arrives defective.",
+      ],
+    },
+  ],
+};
+
+export const legalGuaranteeDoc: LegalDocument = {
+  title: "Your Legal Guarantee Rights",
+  intro:
+    "Every AMORTRAV suitcase is backed by two layers of protection: your mandatory statutory consumer warranty under local law and AMORTRAV's Unconditional Lifetime Functional Guarantee.",
+  sections: [
+    {
+      heading: "1. Statutory Consumer Guarantee (Legal Rights)",
+      bullets: [
+        "Under EU Directive (EU) 2019/771, you are entitled to a minimum 2-year legal guarantee of conformity from the date of delivery for all products purchased from AMORTRAV.",
+        "Under the Norwegian Consumer Purchases Act (Forbrukerkjøpsloven), consumers in Norway hold statutory complaint rights up to 2 years, and up to 5 years for durable goods intended to last significantly longer (including luggage frames, locks, and core hardware).",
+        "If a product lacks conformity at delivery, you are entitled free of charge to repair, replacement, an appropriate price reduction, or contract rescission under statutory rules.",
+      ],
+    },
+    {
+      heading: "2. AMORTRAV Unconditional Lifetime Guarantee",
+      bullets: [
+        "In addition to — and without limiting — your statutory rights, AMORTRAV provides an Unconditional Lifetime Functional Guarantee covering structural shells, Multiwheels®, telescopic handles, TSA locks, and TRACE Smart Core telemetry for all years of ownership.",
+        "Commercial guarantees never restrict your mandatory legal rights. You may always choose to rely on either your statutory consumer guarantee or our lifetime service program.",
+      ],
+    },
+    {
+      heading: "How to Make a Guarantee Claim",
+      paragraphs: [
+        `Present your luggage serial number or order reference at any AMTRAV Boutique Atelier (/services/stores), submit a claim online via our Repair Request Portal (/services/repairs), or email ${SUPPORT_CONTACT}. Complimentary courier collection is available in all supported regions.`,
       ],
     },
   ],

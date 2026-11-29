@@ -14,9 +14,37 @@ export async function POST(req: Request) {
 
     const cleanRef = String(orderReference).trim().toUpperCase();
     const isReservation = cleanRef.startsWith("AMT-RES-");
+    const isReturn = body.mode === "return" || cleanRef.startsWith("AMT-RMA-") || cleanRef.startsWith("AMT-WDR-");
 
-    // Milestones tailored to either an Atelier Reservation or a Dispatched Shop Order
-    const milestones = isReservation
+    // Milestones tailored to Return/RMA, Atelier Reservation, or Dispatched Shop Order
+    const milestones = isReturn
+      ? [
+          {
+            step: "Return / Exchange Authorized",
+            date: "Nov 25, 2026 · 10:15",
+            completed: true,
+            detail: "Prepaid insured DHL Express return label generated & TRACE Core reset verified.",
+          },
+          {
+            step: "Courier Pickup Completed",
+            date: "Nov 26, 2026 · 15:40",
+            completed: true,
+            detail: "Collected by DHL Express courier and scanned into return transit network.",
+          },
+          {
+            step: "Arrival at Cologne / Oslo Quality Atelier",
+            date: "Nov 27, 2026 · 11:20",
+            completed: true,
+            detail: "Received by atelier inspection specialists for packaging & serial verification.",
+          },
+          {
+            step: "Inspection & Settlement",
+            date: "Expected within 48 hours",
+            completed: false,
+            detail: "Full refund release to original Stripe method or dispatch of replacement luggage.",
+          },
+        ]
+      : isReservation
       ? [
           {
             step: "Allocation Confirmed",
@@ -86,10 +114,15 @@ export async function POST(req: Request) {
       success: true,
       orderReference: cleanRef,
       isReservation,
+      isReturn,
       carrier: "DHL Express Luxury Logistics",
       trackingNumber: `DHL-AMT-${cleanRef.replace(/[^A-Z0-9]/g, "")}-NO`,
-      status: "IN_TRANSIT",
-      estimatedDelivery: isReservation ? "November 26, 2026" : "November 24, 2026",
+      status: isReturn ? "RETURN_IN_TRANSIT" : "IN_TRANSIT",
+      estimatedDelivery: isReturn
+        ? "Inspection Completion: Nov 28, 2026"
+        : isReservation
+        ? "November 26, 2026"
+        : "November 24, 2026",
       milestones,
     });
   } catch {
