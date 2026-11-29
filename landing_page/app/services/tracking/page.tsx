@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { Suspense, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Search, CheckCircle, AlertCircle, Package, MapPin, Tag } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Search, CheckCircle, AlertCircle, Package, MapPin, Tag, RefreshCw } from "lucide-react";
 
 interface Milestone {
   step: string;
@@ -18,6 +19,7 @@ interface TrackingResult {
   status: string;
   estimatedDelivery: string;
   isReservation?: boolean;
+  isReturn?: boolean;
   milestones: Milestone[];
 }
 
@@ -76,7 +78,11 @@ function getServerReservationsSnapshot(): LocalReservation[] {
   return EMPTY_RESERVATIONS;
 }
 
-export default function TrackingPage() {
+function TrackingContent() {
+  const searchParams = useSearchParams();
+  const urlMode = searchParams.get("mode") === "return" ? "return" : "order";
+  const [mode, setMode] = useState<"order" | "return">(urlMode);
+  const [prevUrlMode, setPrevUrlMode] = useState<"order" | "return">(urlMode);
   const [orderReference, setOrderReference] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -88,6 +94,13 @@ export default function TrackingPage() {
     getServerReservationsSnapshot
   );
   const [matchedReservation, setMatchedReservation] = useState<LocalReservation | null>(null);
+
+  if (urlMode !== prevUrlMode) {
+    setPrevUrlMode(urlMode);
+    setMode(urlMode);
+    setResult(null);
+    setError(null);
+  }
 
   const handleTrack = async (e?: React.FormEvent, refOverride?: string, emailOverride?: string) => {
     if (e) e.preventDefault();
@@ -103,7 +116,6 @@ export default function TrackingPage() {
     setError(null);
     setMatchedReservation(null);
 
-    // Check if matched in local reservations
     const matched = savedReservations.find(
       (r) => r.reservation_id?.toUpperCase() === targetRef
     );
@@ -119,6 +131,7 @@ export default function TrackingPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          mode,
           orderReference: targetRef,
           email: targetEmail || matched?.customer_email || "traveler@amortrav.com",
         }),
@@ -130,7 +143,7 @@ export default function TrackingPage() {
       }
       setResult(data);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to track order.");
+      setError(err instanceof Error ? err.message : "Failed to track shipment.");
     } finally {
       setLoading(false);
     }
@@ -142,30 +155,67 @@ export default function TrackingPage() {
     handleTrack(undefined, res.reservation_id, res.customer_email);
   };
 
+  const isReturnMode = mode === "return";
+
   return (
-    <div className="min-h-screen bg-surface/30 pt-6 sm:pt-8 pb-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <article className="flex w-full flex-col gap-8 rounded-3xl bg-white px-6 py-8 shadow-card sm:px-10 sm:py-12 xl:rounded-[32px] xl:px-14 xl:py-14">
+      <div className="w-full">
         {/* Breadcrumb */}
-        <div className="mb-6 flex items-center gap-2 text-caption text-mid">
+        <div className="mb-6 flex items-center gap-2 text-caption text-mid border-b border-divider pb-5">
           <Link href="/" className="hover:text-navy">Home</Link>
           <span>/</span>
           <Link href="/services" className="hover:text-navy">Services</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Order & Reservation Tracking</span>
+          <span className="font-semibold text-navy">
+            {isReturnMode ? "Return & Exchange Tracking" : "Order & Reservation Tracking"}
+          </span>
         </div>
 
-        {/* Header */}
-        <div className="border-b border-divider pb-8 text-center sm:text-left">
-          <h1 className="text-display-m font-bold text-navy md:text-h1">
-            Track Your Order & Reservation
-          </h1>
-          <p className="mt-2 text-small text-mid max-w-2xl">
-            Check the real-time allocation, atelier assembly, customs clearance, and white-glove courier delivery of your AMTRAV luggage order or reservation reference ID.
-          </p>
+        {/* Header + Mode Switcher */}
+        <div className="flex flex-col justify-between gap-4 border-b border-divider pb-8 sm:flex-row sm:items-end">
+          <div>
+            <h1 className="text-display-m font-bold text-navy md:text-h1">
+              {isReturnMode ? "Track Your Return" : "Track Your Order & Reservation"}
+            </h1>
+            <p className="mt-2 text-small text-mid max-w-2xl">
+              {isReturnMode
+                ? "Follow your insured DHL return pickup, Oslo/Cologne atelier inspection, and refund or exchange dispatch status."
+                : "Check the real-time allocation, atelier assembly, customs clearance, and white-glove courier delivery of your AMTRAV luggage."}
+            </p>
+          </div>
+
+          <div className="inline-flex shrink-0 rounded-full border border-divider bg-white p-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("order");
+                setResult(null);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-caption font-bold transition-all ${
+                !isReturnMode ? "bg-navy text-white" : "text-mid hover:text-navy"
+              }`}
+            >
+              <Package className="size-3.5" />
+              <span>Track Order</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("return");
+                setResult(null);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-caption font-bold transition-all ${
+                isReturnMode ? "bg-navy text-white" : "text-mid hover:text-navy"
+              }`}
+            >
+              <RefreshCw className="size-3.5" />
+              <span>Track Return</span>
+            </button>
+          </div>
         </div>
 
-        {/* Quick Selection for Local Reservations */}
-        {savedReservations.length > 0 && (
+        {/* Quick Selection for Local Reservations (order mode) */}
+        {!isReturnMode && savedReservations.length > 0 && (
           <div className="mt-6 rounded-2xl border border-sky/30 bg-sky/5 p-4">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-mid block mb-2">
               Recent Reservations on this Device:
@@ -194,14 +244,14 @@ export default function TrackingPage() {
           <form onSubmit={handleTrack} className="grid grid-cols-1 gap-4 sm:grid-cols-12 items-end">
             <div className="sm:col-span-5">
               <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                Reference Number (Order or Reservation ID) *
+                {isReturnMode ? "Return / RMA Reference ID *" : "Reference Number (Order or Reservation ID) *"}
               </label>
               <input
                 type="text"
                 required
                 value={orderReference}
                 onChange={(e) => setOrderReference(e.target.value.toUpperCase())}
-                placeholder="e.g. AMT-RES-84920 or AMT-72819"
+                placeholder={isReturnMode ? "e.g. AMT-RMA-84920" : "e.g. AMT-RES-84920 or AMT-72819"}
                 className="w-full rounded-xl border border-divider px-4 py-2.5 font-mono text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none uppercase"
               />
             </div>
@@ -232,6 +282,15 @@ export default function TrackingPage() {
             </div>
           </form>
 
+          {isReturnMode && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-4 text-caption text-mid">
+              <span>Haven&rsquo;t generated your return label yet?</span>
+              <Link href="/returns-exchange" className="font-semibold text-brand hover:text-navy underline">
+                Initiate Return or Exchange →
+              </Link>
+            </div>
+          )}
+
           {error && (
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-caption font-medium text-rose-800">
               <AlertCircle className="size-4 text-rose-600 shrink-0" />
@@ -243,11 +302,15 @@ export default function TrackingPage() {
         {/* Tracking Timeline Output */}
         {result && (
           <div className="mt-8 rounded-3xl border border-divider bg-white p-6 sm:p-8 shadow-xl space-y-6 animate-in fade-in duration-300">
-            {/* Top Status Banner */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-divider pb-6">
               <div>
                 <span className="text-caption font-mono uppercase text-sky font-bold">
-                  {result.isReservation ? "Atelier Allocation Verified" : "Direct Order Dispatched"} · {result.carrier}
+                  {result.isReturn
+                    ? "Return Shipment Active"
+                    : result.isReservation
+                    ? "Atelier Allocation Verified"
+                    : "Direct Order Dispatched"}{" "}
+                  · {result.carrier}
                 </span>
                 <h3 className="text-h3-m font-bold text-navy mt-1">
                   Reference: {result.orderReference}
@@ -258,13 +321,14 @@ export default function TrackingPage() {
               </div>
 
               <div className="text-right">
-                <span className="text-[11px] uppercase tracking-wider text-mid">Estimated Delivery</span>
+                <span className="text-[11px] uppercase tracking-wider text-mid">
+                  {result.isReturn ? "Settlement Timeline" : "Estimated Delivery"}
+                </span>
                 <p className="text-small font-bold text-emerald-600">{result.estimatedDelivery}</p>
               </div>
             </div>
 
-            {/* Matched Reservation Detailed Breakdown */}
-            {matchedReservation && (
+            {matchedReservation && !result.isReturn && (
               <div className="rounded-2xl bg-surface border border-divider p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-mid font-bold flex items-center gap-1.5">
@@ -310,7 +374,6 @@ export default function TrackingPage() {
               </div>
             )}
 
-            {/* Milestones Vertical Timeline */}
             <div className="relative pl-6 space-y-8 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-divider">
               {result.milestones.map((m) => (
                 <div key={m.step} className="relative flex items-start gap-4">
@@ -333,16 +396,23 @@ export default function TrackingPage() {
               ))}
             </div>
 
-            {/* Assistance link */}
             <div className="border-t border-divider pt-4 flex items-center justify-between text-caption text-mid">
-              <span>Need help with delivery or rescheduling?</span>
-              <Link href="/services/repairs" className="font-semibold text-brand hover:text-navy">
+              <span>Need help with delivery, return pickup, or rescheduling?</span>
+              <Link href="/client-service" className="font-semibold text-brand hover:text-navy">
                 Contact Client Concierge →
               </Link>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </article>
+  );
+}
+
+export default function TrackingPage() {
+  return (
+    <Suspense fallback={<div className="p-12 text-center text-small text-mid">Loading tracking portal...</div>}>
+      <TrackingContent />
+    </Suspense>
   );
 }

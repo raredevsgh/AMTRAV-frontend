@@ -76,8 +76,9 @@ export default function AppSignup() {
     }
   };
 
-  // If on /for-brands, the page has its dedicated brand CTA section
-  if (pathname === "/for-brands") return null;
+  // Show AppSignup only on core showcase routes so editorial, support & legal screens remain minimal
+  const SHOWCASE_ROUTES = new Set(["/", "/features", "/how-it-works", "/shop", "/customise"]);
+  if (!SHOWCASE_ROUTES.has(pathname)) return null;
 
   return (
     <section
