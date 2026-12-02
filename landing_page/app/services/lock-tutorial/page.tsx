@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check, ChevronUp, ChevronDown, RefreshCw, AlertCircle } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export default function LockTutorialPage() {
+  const { tr } = useI18n();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [dials, setDials] = useState<[number, number, number]>([0, 0, 0]);
   const [resetPressed, setResetPressed] = useState(false);
@@ -43,20 +45,20 @@ export default function LockTutorialPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="mb-6 flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-navy">Services</Link>
+          <Link href="/services" className="hover:text-navy">{tr("Services")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">TSA Lock Setup</span>
+          <span className="font-semibold text-navy">{tr("TSA Lock Setup")}</span>
         </div>
 
         {/* Header */}
         <div className="border-b border-divider pb-8 text-center sm:text-left">
           <h1 className="text-display-m font-bold text-navy md:text-h1">
-            Setting Your TSA Combination Lock
+            {tr("Setting Your TSA Combination Lock")}
           </h1>
           <p className="mt-2 text-small text-mid max-w-2xl">
-            Follow this interactive 5-step tutorial to set or reset your personalized 3-digit combination on AMTRAV dual TSA-approved combination locks.
+            {tr("Follow this interactive 5-step tutorial to set or reset your personalized 3-digit combination on AMTRAV dual TSA-approved combination locks.")}
           </p>
         </div>
 
@@ -87,7 +89,7 @@ export default function LockTutorialPage() {
                 {currentStep > st.num ? <Check className="size-3.5" /> : st.num}
               </div>
               <span className={`text-[11px] font-semibold ${currentStep === st.num ? "text-navy" : "text-mid"}`}>
-                {st.label}
+                {tr(st.label)}
               </span>
             </button>
           ))}
@@ -98,13 +100,13 @@ export default function LockTutorialPage() {
           {/* Lock Visual Simulator (7 cols) */}
           <div className="lg:col-span-7 rounded-3xl border border-divider bg-navy p-6 sm:p-8 text-white shadow-hero space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <span className="text-caption font-mono uppercase text-sky">AMTRAV AEROSPACE TSA 007</span>
+              <span className="text-caption font-mono uppercase text-sky">{tr("AMTRAV AEROSPACE TSA 007")}</span>
               <span
                 className={`rounded-full px-3 py-0.5 text-caption font-bold uppercase tracking-wider ${
                   lockStatus === "open" ? "bg-emerald-500/20 text-emerald-400" : "bg-rose-500/20 text-rose-400"
                 }`}
               >
-                {lockStatus === "open" ? "Unlocked (Open)" : "Secured (Locked)"}
+                {lockStatus === "open" ? tr("Unlocked (Open)") : tr("Secured (Locked)")}
               </span>
             </div>
 
@@ -112,7 +114,7 @@ export default function LockTutorialPage() {
             <div className="relative mx-auto max-w-sm rounded-2xl bg-gradient-to-b from-[#222730] to-[#12151b] border-2 border-white/10 p-6 shadow-2xl">
               {/* Reset Pin Button */}
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-mono text-mid uppercase">Reset Button (A)</span>
+                <span className="text-[11px] font-mono text-mid uppercase">{tr("Reset Button (A)")}</span>
                 <button
                   type="button"
                   onClick={handlePressReset}
@@ -123,7 +125,7 @@ export default function LockTutorialPage() {
                   }`}
                 >
                   <RefreshCw className={`size-3 ${resetPressed ? "animate-spin" : ""}`} />
-                  <span>{resetPressed ? "Reset Engaged" : "Press with Pen"}</span>
+                  <span>{resetPressed ? tr("Reset Engaged") : tr("Press with Pen")}</span>
                 </button>
               </div>
 
@@ -135,7 +137,7 @@ export default function LockTutorialPage() {
                       type="button"
                       onClick={() => changeDial(idx, 1)}
                       className="rounded-full p-1 text-sky hover:bg-white/10 active:scale-95"
-                      aria-label="Increase number"
+                      aria-label={tr("Increase number")}
                     >
                       <ChevronUp className="size-5" />
                     </button>
@@ -146,7 +148,7 @@ export default function LockTutorialPage() {
                       type="button"
                       onClick={() => changeDial(idx, -1)}
                       className="rounded-full p-1 text-sky hover:bg-white/10 active:scale-95"
-                      aria-label="Decrease number"
+                      aria-label={tr("Decrease number")}
                     >
                       <ChevronDown className="size-5" />
                     </button>
@@ -157,56 +159,56 @@ export default function LockTutorialPage() {
               {/* Slide Latch Trigger */}
               <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono text-mid uppercase">TSA Release Slider (B)</span>
-                  <p className="text-[10px] text-blue-pale">Slide left to unlock or complete setup</p>
+                  <span className="text-[11px] font-mono text-mid uppercase">{tr("TSA Release Slider (B)")}</span>
+                  <p className="text-[10px] text-blue-pale">{tr("Slide left to unlock or complete setup")}</p>
                 </div>
                 <button
                   type="button"
                   onClick={handleSlideLatch}
                   className="rounded-xl bg-sky px-4 py-2 text-caption font-bold text-navy hover:bg-sky-light active:scale-95 transition-all shadow-md"
                 >
-                  Slide Latch ◀
+                  {tr("Slide Latch ◀")}
                 </button>
               </div>
             </div>
 
             <div className="text-center text-caption text-blue-pale">
-              Current Active Passcode: <strong className="font-mono text-white text-small">{savedCombination.join(" - ")}</strong>
+              {tr("Current Active Passcode:")} <strong className="font-mono text-white text-small">{savedCombination.join(" - ")}</strong>
             </div>
           </div>
 
           {/* Tutorial Step Instructions (5 cols) */}
           <div className="lg:col-span-5 rounded-3xl border border-divider bg-white p-6 sm:p-8 shadow-card space-y-5">
             <div>
-              <span className="text-caption font-mono uppercase text-sky font-bold">Step {currentStep} Guide</span>
+              <span className="text-caption font-mono uppercase text-sky font-bold">{tr("Step {step} Guide", { step: currentStep })}</span>
               <h3 className="text-h3-m font-bold text-navy">
-                {currentStep === 1 && "Align to Factory Setting (0-0-0)"}
-                {currentStep === 2 && "Engage the Reset Button"}
-                {currentStep === 3 && "Dial Your Secret Combination"}
-                {currentStep === 4 && "Slide the TSA Release Latch"}
-                {currentStep === 5 && "Verify & Travel Securely"}
+                {currentStep === 1 && tr("Align to Factory Setting (0-0-0)")}
+                {currentStep === 2 && tr("Engage the Reset Button")}
+                {currentStep === 3 && tr("Dial Your Secret Combination")}
+                {currentStep === 4 && tr("Slide the TSA Release Latch")}
+                {currentStep === 5 && tr("Verify & Travel Securely")}
               </h3>
             </div>
 
             <p className="text-small text-mid leading-relaxed">
               {currentStep === 1 &&
-                "All new AMTRAV suitcases leave our manufacturing atelier with factory default combination 0-0-0. Use the arrows on the dials to line up 0 - 0 - 0 against the alignment notch."}
+                tr("All new AMTRAV suitcases leave our manufacturing atelier with factory default combination 0-0-0. Use the arrows on the dials to line up 0 - 0 - 0 against the alignment notch.")}
               {currentStep === 2 &&
-                "With the dials set to your existing combination, use the tip of a ballpoint pen to press down the small reset button (A) until you hear a distinct click."}
+                tr("With the dials set to your existing combination, use the tip of a ballpoint pen to press down the small reset button (A) until you hear a distinct click.")}
               {currentStep === 3 &&
-                "Turn the 3 dials to your desired secret 3-digit combination. Make sure to remember this number, as the lock cannot be reset without knowing the current combination."}
+                tr("Turn the 3 dials to your desired secret 3-digit combination. Make sure to remember this number, as the lock cannot be reset without knowing the current combination.")}
               {currentStep === 4 &&
-                "Firmly slide the rectangular TSA release latch (B) to the left. The reset button will pop back up with an audible click. Your new combination is now set."}
+                tr("Firmly slide the rectangular TSA release latch (B) to the left. The reset button will pop back up with an audible click. Your new combination is now set.")}
               {currentStep === 5 &&
-                "Turn the dials to any random numbers to lock the case. To open, return the dials to your secret combination and slide the latch!"}
+                tr("Turn the dials to any random numbers to lock the case. To open, return the dials to your secret combination and slide the latch!")}
             </p>
 
             <div className="rounded-2xl bg-surface p-4 border border-divider space-y-2">
               <span className="flex items-center gap-1.5 text-caption font-semibold text-navy">
-                <AlertCircle className="size-4 text-sky" /> Forgotten Your Combination?
+                <AlertCircle className="size-4 text-sky" /> {tr("Forgotten Your Combination?")}
               </span>
               <p className="text-[12px] text-mid leading-relaxed">
-                If you ever forget your combination, visit any of our 100+ AMTRAV boutique stores or official repair centers with your registered luggage certificate. Our technicians can assist with certified reset keys.
+                {tr("If you ever forget your combination, visit any of our 100+ AMTRAV boutique stores or official repair centers with your registered luggage certificate. Our technicians can assist with certified reset keys.")}
               </p>
             </div>
 
@@ -215,7 +217,7 @@ export default function LockTutorialPage() {
                 href="/services/stores"
                 className="inline-flex items-center gap-1.5 text-small font-semibold text-brand underline underline-offset-4 hover:text-navy"
               >
-                Find nearest AMTRAV repair hub
+                {tr("Find nearest AMTRAV repair hub")}
               </Link>
             </div>
           </div>

@@ -15,7 +15,7 @@ const CONTINENTS: Continent[] = ["Europe", "Americas", "Asia & Pacific", "Middle
 
 export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
   const { country, countryCode, setCountry } = useRegion();
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, tr } = useI18n();
 
   const [selectedContinent, setSelectedContinent] = useState<Continent>(country.continent);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(countryCode);
@@ -62,10 +62,10 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
             </div>
             <div>
               <h2 id="region-modal-title" className="text-h3-m font-bold text-navy">
-                Choose Location & Language
+                {tr("Choose Location & Language")}
               </h2>
               <p className="text-caption text-mid">
-                Select your delivery country, currency and preferred language.
+                {tr("Select your delivery country, currency and preferred language.")}
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
             type="button"
             onClick={onClose}
             className="rounded-full p-2 text-mid transition hover:bg-surface hover:text-navy"
-            aria-label="Close"
+            aria-label={tr("Close")}
           >
             <X className="size-5" />
           </button>
@@ -83,7 +83,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
         <div className="flex items-start gap-3 bg-amber-50/80 px-6 py-3.5 border-b border-amber-200/50 text-amber-900">
           <AlertTriangle className="size-4 shrink-0 text-amber-600 mt-0.5" />
           <p className="text-caption leading-relaxed">
-            Changing your delivery destination updates product pricing, regional currency, local customs & taxes, and will safely reset your current shopping bag.
+            {tr("Changing your delivery destination updates product pricing, regional currency, local customs & taxes, and will safely reset your current shopping bag.")}
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
           {/* Continent Navigation Tabs */}
           <div>
             <label className="block text-caption-m font-semibold uppercase tracking-wider text-mid mb-2.5">
-              Region / Continent
+              {tr("Region / Continent")}
             </label>
             <div className="flex flex-wrap gap-2">
               {CONTINENTS.map((cont) => (
@@ -106,7 +106,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
                       : "bg-surface text-navy hover:bg-navy/10"
                   }`}
                 >
-                  {cont}
+                  {tr(cont)}
                 </button>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
           {/* Country Selection Grid */}
           <div>
             <label className="block text-caption-m font-semibold uppercase tracking-wider text-mid mb-2.5">
-              Country / Destination ({continentCountries.length})
+              {tr("Country / Destination")} ({continentCountries.length})
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
               {continentCountries.map((c) => {
@@ -134,9 +134,9 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
                     <div className="flex items-center gap-2.5 truncate">
                       <span className="text-xl leading-none">{c.flag}</span>
                       <div className="truncate">
-                        <div className="text-small truncate">{c.name}</div>
+                        <div className="text-small truncate">{tr(c.name)}</div>
                         <div className="text-[11px] text-mid">
-                          {c.currency} ({c.symbol}) {!c.isEcommerce && "· Catalog only*"}
+                          {c.currency} ({c.symbol}) {!c.isEcommerce && `· ${tr("Catalog only*")}`}
                         </div>
                       </div>
                     </div>
@@ -150,7 +150,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
           {/* Language Selection */}
           <div className="border-t border-divider pt-5">
             <label className="block text-caption-m font-semibold uppercase tracking-wider text-mid mb-2.5">
-              Language ({Object.keys(LOCALES).length} International Locales Available)
+              {tr("Language ({count} International Locales Available)", { count: Object.keys(LOCALES).length })}
             </label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {(Object.keys(LOCALES) as Locale[]).map((locKey) => {
@@ -179,7 +179,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
         {/* Footer CTAs */}
         <div className="flex items-center justify-between border-t border-divider bg-surface/50 px-6 py-4">
           <div className="text-caption text-mid hidden sm:block">
-            Current: <strong className="text-navy">{country.name}</strong> ({country.currency}) ·{" "}
+            {tr("Current:")} <strong className="text-navy">{tr(country.name)}</strong> ({country.currency}) ·{" "}
             <strong className="text-navy">{LOCALES[locale]?.label}</strong>
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
@@ -188,14 +188,14 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
               onClick={onClose}
               className="rounded-full px-5 py-2.5 text-small font-medium text-navy hover:bg-surface"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
             <button
               type="button"
               onClick={handleApply}
               className="flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-small font-semibold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all"
             >
-              <span>Confirm & Save</span>
+              <span>{tr("Confirm & Save")}</span>
               <ArrowRight className="size-4" />
             </button>
           </div>

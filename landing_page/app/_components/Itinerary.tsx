@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Scale, Lock, PlaneTakeoff, ShieldAlert, CheckCircle2, RefreshCw } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface Step {
   id: string;
@@ -62,6 +63,7 @@ const JOURNEY_STEPS: Step[] = [
 ];
 
 export default function Itinerary({ className = "" }: { className?: string }) {
+  const { tr } = useI18n();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   const activeStep = JOURNEY_STEPS[activeStepIndex];
@@ -71,8 +73,8 @@ export default function Itinerary({ className = "" }: { className?: string }) {
     <div className={`overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card transition-all sm:p-8 ${className}`}>
       <div className="flex flex-col gap-2 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-caption font-mono uppercase tracking-wider text-brand">Live Journey Simulation</span>
-          <h3 className="text-h3 font-semibold text-navy">Flight Leg: JFK → LHR (London Heathrow)</h3>
+          <span className="text-caption font-mono uppercase tracking-wider text-brand">{tr("Live Journey Simulation")}</span>
+          <h3 className="text-h3 font-semibold text-navy">{tr("Flight Leg: JFK → LHR (London Heathrow)")}</h3>
         </div>
         <button
           type="button"
@@ -80,7 +82,7 @@ export default function Itinerary({ className = "" }: { className?: string }) {
           className="inline-flex items-center gap-1.5 self-start rounded-full border border-brand/20 bg-white px-3.5 py-1.5 text-caption font-medium text-brand transition-colors hover:bg-blue-pale sm:self-auto"
         >
           <RefreshCw className="size-3.5" />
-          <span>Next Stage</span>
+          <span>{tr("Next Stage")}</span>
         </button>
       </div>
 
@@ -108,7 +110,7 @@ export default function Itinerary({ className = "" }: { className?: string }) {
                 </span>
                 {isPassed && <CheckCircle2 className="size-3.5 text-success" />}
               </div>
-              <span className="truncate text-caption font-semibold">{step.title}</span>
+              <span className="truncate text-caption font-semibold">{tr(step.title)}</span>
             </button>
           );
         })}
@@ -121,16 +123,16 @@ export default function Itinerary({ className = "" }: { className?: string }) {
             <StepIcon className="size-6" />
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-caption font-mono uppercase tracking-wide text-mid">{activeStep.stage}</span>
-            <h4 className="text-h4 font-bold text-navy">{activeStep.title}</h4>
-            <p className="max-w-xl text-body-m text-mid">{activeStep.detail}</p>
+            <span className="text-caption font-mono uppercase tracking-wide text-mid">{tr(activeStep.stage)}</span>
+            <h4 className="text-h4 font-bold text-navy">{tr(activeStep.title)}</h4>
+            <p className="max-w-xl text-body-m text-mid">{tr(activeStep.detail)}</p>
           </div>
         </div>
 
         {/* Telemetry Pill */}
         <div className="shrink-0 rounded-2xl border border-sky/30 bg-blue-pale/50 px-4 py-3">
-          <span className="block text-[11px] font-mono uppercase text-mid">Onboard Telemetry</span>
-          <span className="font-mono text-caption font-semibold text-navy">{activeStep.telemetry}</span>
+          <span className="block text-[11px] font-mono uppercase text-mid">{tr("Onboard Telemetry")}</span>
+          <span className="font-mono text-caption font-semibold text-navy">{tr(activeStep.telemetry)}</span>
         </div>
       </div>
     </div>

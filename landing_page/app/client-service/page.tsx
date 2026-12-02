@@ -3,15 +3,18 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
 
 const REGIONAL_LINES = [
   { region: "Norway & Nordic Concierge", number: "+47 22 41 80 00", tel: "tel:+4722418000", hours: "Mon – Sat · 09:00 – 19:00 CET" },
   { region: "United Kingdom (Mayfair)", number: "+44 20 7493 8312", tel: "tel:+442074938312", hours: "Mon – Sat · 10:00 – 18:30 GMT" },
   { region: "Germany & Central Europe", number: "+49 30 889 1300", tel: "tel:+49308891300", hours: "Mon – Sat · 09:00 – 19:00 CET" },
-  { region: "United States & Americas", number: "+1 212 555 0199", tel: "tel:+12125550199", hours: "Mon – Sat · 09:00 – 19:00 EST" },
+  { region: "America & Canada", number: "+1 212 555 0199", tel: "tel:+12125550199", hours: "Mon – Sat · 09:00 – 19:00 EST" },
+  { region: "Australia & Asia", number: "+81 3 3572 1898", tel: "tel:+81335721898", hours: "Daily · 10:30 – 20:30 JST" },
 ];
 
 export default function ClientServicePage() {
+  const { tr } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("Order or Delivery Question");
@@ -52,93 +55,91 @@ export default function ClientServicePage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Client Service</span>
+          <span className="font-semibold text-navy">{tr("Client Service")}</span>
         </div>
       </div>
 
       <header className="max-w-3xl space-y-3">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-          Personal Concierge
+          {tr("Personal Concierge")}
         </span>
         <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-          Client Service
+          {tr("Client Service")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          Dedicated luggage specialists for pairing guidance, courier inquiries, corporate requests, and lifetime guarantee assistance.
+          {tr("Dedicated luggage specialists for pairing guidance, courier inquiries, corporate requests, and lifetime guarantee assistance.")}
         </p>
 
-        {/* Minimal Quick Text Links */}
         <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-caption font-semibold text-navy">
           <Link href="/services/tracking" className="underline underline-offset-4 hover:text-brand">
-            Track Order or Return →
+            {tr("Track Order or Return →")}
           </Link>
           <Link href="/services/repairs" className="underline underline-offset-4 hover:text-brand">
-            Request Free Repair →
+            {tr("Request Free Repair →")}
           </Link>
           <Link href="/services/stores" className="underline underline-offset-4 hover:text-brand">
-            Store Locator →
+            {tr("Store Locator →")}
           </Link>
         </div>
       </header>
 
       <div className="grid grid-cols-1 gap-12 border-t border-divider pt-10 lg:grid-cols-12">
-        {/* Telephone Directory */}
         <section id="concierge-line" className="scroll-mt-28 space-y-6 lg:col-span-5">
           <div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-              Direct Telephone Desk
+              {tr("Direct Telephone Desk")}
             </span>
-            <h2 className="mt-1.5 text-h3 font-bold text-navy">Regional Concierge Lines</h2>
+            <h2 className="mt-1.5 text-h3 font-bold text-navy">{tr("Regional Concierge Lines")}</h2>
           </div>
 
           <div className="divide-y divide-divider border-t border-b border-divider">
             {REGIONAL_LINES.map((line) => (
               <div key={line.region} className="flex items-center justify-between gap-4 py-4">
                 <div>
-                  <p className="text-caption font-semibold text-navy">{line.region}</p>
+                  <p className="text-caption font-semibold text-navy">{tr(line.region)}</p>
                   <p className="font-mono text-small font-medium text-brand mt-0.5">{line.number}</p>
-                  <p className="text-[11px] font-mono text-mid mt-0.5">{line.hours}</p>
+                  <p className="text-[11px] font-mono text-mid mt-0.5">{tr(line.hours)}</p>
                 </div>
                 <a
                   href={line.tel}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-divider px-4 py-1.5 text-caption-m font-semibold text-navy hover:border-navy hover:bg-navy hover:text-white transition-colors"
                 >
                   <Phone className="size-3" />
-                  <span>Call</span>
+                  <span>{tr("Call")}</span>
                 </a>
               </div>
             ))}
           </div>
 
           <div className="space-y-1 text-caption text-mid">
-            <p>General Inquiries: <a href="mailto:hello@amortrav.com" className="text-navy underline">hello@amortrav.com</a></p>
-            <p>Warranty &amp; Claims: <a href="mailto:complaints@amortrav.com" className="text-navy underline">complaints@amortrav.com</a></p>
+            <p>{tr("General Inquiries")}: <a href="mailto:hello@amortrav.com" className="text-navy underline">hello@amortrav.com</a></p>
+            <p>{tr("Warranty & Claims")}: <a href="mailto:complaints@amortrav.com" className="text-navy underline">complaints@amortrav.com</a></p>
           </div>
         </section>
 
-        {/* Direct Inquiry Form */}
         <section className="space-y-6 lg:col-span-7">
           <div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-              Written Dispatch
+              {tr("Written Dispatch")}
             </span>
-            <h2 className="mt-1.5 text-h3 font-bold text-navy">Send an Inquiry</h2>
-            <p className="mt-1 text-small text-mid">Average response time under 4 business hours globally.</p>
+            <h2 className="mt-1.5 text-h3 font-bold text-navy">{tr("Send an Inquiry")}</h2>
+            <p className="mt-1 text-small text-mid">{tr("Average response time under 4 business hours globally.")}</p>
           </div>
 
           {sentTicket ? (
             <div className="space-y-3 border-t border-b border-divider py-6">
               <div className="flex items-center gap-2 font-bold text-emerald-700 text-small">
                 <CheckCircle2 className="size-5 text-emerald-600" />
-                <span>Concierge Case Recorded ({sentTicket})</span>
+                <span>{tr("Concierge Case Recorded")} ({sentTicket})</span>
               </div>
               <p className="text-small text-mid">
-                Thank you, <strong>{name || "Traveller"}</strong>. A specialist has received your note regarding <strong>{topic}</strong> and will reply to <strong>{email}</strong>.
+                {tr("Thank you. A specialist has received your note and will reply shortly.")}{" "}
+                <strong>{email}</strong>
               </p>
               <button
                 type="button"
@@ -148,14 +149,14 @@ export default function ClientServicePage() {
                 }}
                 className="rounded-full border border-divider px-5 py-2 text-caption font-semibold text-navy hover:bg-surface"
               >
-                Send Another Message
+                {tr("Send Another Message")}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Your Name *
+                  {tr("Your Name *")}
                 </label>
                 <input
                   type="text"
@@ -168,7 +169,7 @@ export default function ClientServicePage() {
               </div>
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Email Address *
+                  {tr("Email Address *")}
                 </label>
                 <input
                   type="email"
@@ -181,23 +182,23 @@ export default function ClientServicePage() {
               </div>
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Topic
+                  {tr("Topic")}
                 </label>
                 <select
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   className="w-full rounded-xl border border-divider bg-white px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                 >
-                  <option>Order or Delivery Question</option>
-                  <option>TRACE Pairing &amp; App Support</option>
-                  <option>Return or Exchange Request</option>
-                  <option>Repair &amp; Lifetime Guarantee</option>
-                  <option>Bespoke Studio Commission</option>
+                  <option value="Order or Delivery Question">{tr("Order or Delivery Question")}</option>
+                  <option value="TRACE Pairing & App Support">{tr("TRACE Pairing & App Support")}</option>
+                  <option value="Return or Exchange Request">{tr("Return or Exchange Request")}</option>
+                  <option value="Repair & Lifetime Guarantee">{tr("Repair & Lifetime Guarantee")}</option>
+                  <option value="Bespoke Studio Commission">{tr("Bespoke Studio Commission")}</option>
                 </select>
               </div>
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Order or Serial (Optional)
+                  {tr("Order or Serial (Optional)")}
                 </label>
                 <input
                   type="text"
@@ -209,14 +210,14 @@ export default function ClientServicePage() {
               </div>
               <div className="sm:col-span-2">
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Message *
+                  {tr("Message *")}
                 </label>
                 <textarea
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="How can we assist you?"
+                  placeholder={tr("How can we assist you?")}
                   className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                 />
               </div>
@@ -226,7 +227,7 @@ export default function ClientServicePage() {
                   disabled={submitting}
                   className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-2.5 text-caption font-semibold text-white transition-colors hover:bg-navy-deep disabled:opacity-50"
                 >
-                  <span>{submitting ? "Sending..." : "Send Inquiry"}</span>
+                  <span>{submitting ? tr("Sending...") : tr("Send Inquiry")}</span>
                   <ArrowRight className="size-3.5" />
                 </button>
               </div>

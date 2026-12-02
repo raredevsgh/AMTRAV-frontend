@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, X, ArrowRight, CornerDownLeft, Luggage } from "lucide-react";
 import { useRegion } from "@/lib/region";
+import { useI18n } from "@/lib/i18n";
 
 export interface SearchProduct {
   sku: string;
@@ -96,6 +97,7 @@ interface SearchDrawerProps {
 
 export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
   const { formatPrice } = useRegion();
+  const { tr } = useI18n();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -154,7 +156,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search Catalog"
+      aria-label={tr("Search Catalog")}
       className="fixed inset-0 z-50 flex flex-col justify-start bg-ink/75 backdrop-blur-md transition-all p-3 sm:p-6"
     >
       <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-divider bg-white shadow-2xl transition-all">
@@ -169,7 +171,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search by keyword, size, or item no. (e.g. Cabin 55, Check-In 68...)"
+            placeholder={tr("Search by keyword, size, or item no. (e.g. Cabin 55, Check-In 68...)")}
             className="flex-1 bg-transparent text-base sm:text-lg font-medium text-navy placeholder:text-mid/70 focus:outline-none"
           />
           {query && (
@@ -185,7 +187,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
             type="button"
             onClick={onClose}
             className="rounded-full bg-surface p-2 text-mid transition hover:bg-navy/10 hover:text-navy"
-            aria-label="Close search"
+            aria-label={tr("Close search")}
           >
             <X className="size-5" />
           </button>
@@ -194,7 +196,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         {/* Popular Tags */}
         <div className="border-b border-divider/60 bg-surface/50 px-5 py-2.5 flex items-center gap-2 overflow-x-auto text-caption">
           <span className="shrink-0 text-mid font-medium flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-sky inline-block" /> Popular:
+            <span className="size-1.5 rounded-full bg-sky inline-block" /> {tr("Popular:")}
           </span>
           {POPULAR_SEARCHES.map((term) => (
             <button
@@ -203,7 +205,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               onClick={() => setQuery(term)}
               className="shrink-0 rounded-full bg-white px-3 py-1 border border-divider text-navy hover:border-navy hover:text-navy transition-all"
             >
-              {term}
+              {tr(term)}
             </button>
           ))}
         </div>
@@ -213,8 +215,8 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
           {filteredResults.length === 0 ? (
             <div className="py-12 text-center text-mid">
               <Luggage className="mx-auto size-10 opacity-30 mb-2" />
-              <p className="text-small font-medium text-navy">No products match &ldquo;{query}&rdquo;</p>
-              <p className="text-caption mt-1">Try searching for &ldquo;Cabin 55&rdquo;, &ldquo;Check-In 68&rdquo;, or &ldquo;Lock&rdquo;</p>
+              <p className="text-small font-medium text-navy">{tr("No products match “{query}”", { query })}</p>
+              <p className="text-caption mt-1">{tr("Try searching for “Cabin 55”, “Check-In 68”, or “Lock”")}</p>
             </div>
           ) : (
             filteredResults.map((item, idx) => {
@@ -233,7 +235,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                     <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-white border border-divider p-1">
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={tr(item.name)}
                         fill
                         className="object-contain"
                         sizes="64px"
@@ -246,15 +248,15 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                             isSelected ? "bg-sky text-navy" : "bg-navy/10 text-navy"
                           }`}
                         >
-                          {item.tag}
+                          {tr(item.tag)}
                         </span>
                         <span className={`text-[11px] font-mono ${isSelected ? "text-blue-pale" : "text-mid"}`}>
                           {item.sku}
                         </span>
                       </div>
-                      <h4 className="text-small font-semibold truncate mt-0.5">{item.name}</h4>
+                      <h4 className="text-small font-semibold truncate mt-0.5">{tr(item.name)}</h4>
                       <p className={`text-caption truncate ${isSelected ? "text-light-white" : "text-mid"}`}>
-                        {item.description}
+                        {tr(item.description)}
                       </p>
                     </div>
                   </div>
@@ -263,7 +265,7 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                     {item.priceUsdMinor > 0 ? (
                       <span className="text-small font-bold">{formatPrice(item.priceUsdMinor)}</span>
                     ) : (
-                      <span className="text-caption font-semibold uppercase tracking-wider">Service</span>
+                      <span className="text-caption font-semibold uppercase tracking-wider">{tr("Service")}</span>
                     )}
                     <ArrowRight className={`size-4 ${isSelected ? "text-sky" : "text-mid"}`} />
                   </div>
@@ -279,20 +281,20 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
             <span className="flex items-center gap-1">
               <kbd className="rounded border bg-white px-1.5 py-0.5 text-[10px] font-mono shadow-xs">↑</kbd>
               <kbd className="rounded border bg-white px-1.5 py-0.5 text-[10px] font-mono shadow-xs">↓</kbd>
-              <span>to navigate</span>
+              <span>{tr("to navigate")}</span>
             </span>
             <span className="flex items-center gap-1">
               <kbd className="rounded border bg-white px-1.5 py-0.5 text-[10px] font-mono shadow-xs flex items-center">
                 <CornerDownLeft className="size-2.5" />
               </kbd>
-              <span>to select</span>
+              <span>{tr("to select")}</span>
             </span>
             <span className="flex items-center gap-1">
               <kbd className="rounded border bg-white px-1.5 py-0.5 text-[10px] font-mono shadow-xs">ESC</kbd>
-              <span>to close</span>
+              <span>{tr("to close")}</span>
             </span>
           </div>
-          <span className="text-[11px] font-mono">AMTRAV Search Engine</span>
+          <span className="text-[11px] font-mono">{tr("AMTRAV Search Engine")}</span>
         </div>
       </div>
     </div>

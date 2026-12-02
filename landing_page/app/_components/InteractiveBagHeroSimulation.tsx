@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Rotate3d, Scale, Radio, Zap, ArrowRight } from "lucide-react";
 import type * as Three from "three";
+import { useI18n } from "@/lib/i18n/context";
 
 interface BagColor {
   id: string;
@@ -21,6 +22,7 @@ const LUXURY_FINISHES: BagColor[] = [
 ];
 
 export default function InteractiveBagHeroSimulation() {
+  const { tr } = useI18n();
   const hostRef = useRef<HTMLDivElement>(null);
 
   const [activeModel, setActiveModel] = useState<"carry-on" | "check-in">("carry-on");
@@ -251,7 +253,7 @@ export default function InteractiveBagHeroSimulation() {
         </div>
         <div className="flex items-center gap-1.5 rounded-full bg-navy-deep/80 px-2.5 py-1 border border-white/10">
           <Rotate3d className="size-3.5 text-sky" />
-          <span className="text-[10px] font-medium text-white/90">360° Touch Orbit</span>
+          <span className="text-[10px] font-medium text-white/90">{tr("360° Touch Orbit")}</span>
         </div>
       </div>
 
@@ -263,7 +265,7 @@ export default function InteractiveBagHeroSimulation() {
         {!isReady && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy/60 backdrop-blur-xs">
             <div className="size-6 animate-spin rounded-full border-2 border-sky border-t-transparent" />
-            <span className="font-mono text-[11px] text-blue-pale">Calibrating 3D Model...</span>
+            <span className="font-mono text-[11px] text-blue-pale">{tr("Calibrating 3D Model...")}</span>
           </div>
         )}
 
@@ -275,13 +277,13 @@ export default function InteractiveBagHeroSimulation() {
             <span className="font-mono text-[11px] font-bold text-white">
               {simulatedWeight.toFixed(1)} kg
             </span>
-            <span className="text-[9px] text-blue-pale/80 font-medium">(Under 23kg limit)</span>
+            <span className="text-[9px] text-blue-pale/80 font-medium">{tr("(Under 23kg limit)")}</span>
           </div>
 
           {/* GNSS + BLE Beacon Status */}
           <div className="flex items-center gap-1.5 rounded-lg bg-navy-deep/85 px-2.5 py-1 border border-white/15 backdrop-blur-md shadow-md">
             <Radio className="size-3.5 text-emerald-400" />
-            <span className="font-mono text-[10px] text-white">TRACE GNSS Locked</span>
+            <span className="font-mono text-[10px] text-white">{tr("TRACE GNSS Locked")}</span>
           </div>
 
           {/* Impact Event Toast (if triggered) */}
@@ -289,7 +291,7 @@ export default function InteractiveBagHeroSimulation() {
             <div className="flex items-center gap-1.5 rounded-lg bg-red-950/90 px-2.5 py-1 border border-red-500/50 backdrop-blur-md shadow-lg animate-bounce">
               <Zap className="size-3.5 text-amber-400" />
               <span className="font-mono text-[10px] font-bold text-white">
-                {simulatedImpact}G Impact Logged
+                {simulatedImpact}G {tr("Impact Logged")}
               </span>
             </div>
           )}
@@ -299,10 +301,10 @@ export default function InteractiveBagHeroSimulation() {
         <button
           type="button"
           onClick={() => setIsRotating(!isRotating)}
-          aria-label={isRotating ? "Pause automatic spin" : "Resume automatic spin"}
+          aria-label={isRotating ? tr("Pause automatic spin") : tr("Resume automatic spin")}
           className="absolute bottom-2 right-2 rounded-full bg-navy-deep/80 px-2.5 py-1 text-[10px] font-medium text-white/90 border border-white/10 hover:bg-navy-deep transition-all backdrop-blur-md"
         >
-          {isRotating ? "Pause Spin" : "Auto Spin"}
+          {isRotating ? tr("Pause Spin") : tr("Auto Spin")}
         </button>
       </div>
 
@@ -340,17 +342,17 @@ export default function InteractiveBagHeroSimulation() {
             type="button"
             onClick={handleTriggerImpact}
             className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-blue-pale hover:bg-white/20 hover:text-white transition-all active:scale-95"
-            title="Simulate airport handling impact alert"
+            title={tr("Simulate airport handling impact alert")}
           >
             <Zap className="size-3 text-amber-400" />
-            <span>Test Drop</span>
+            <span>{tr("Test Drop")}</span>
           </button>
         </div>
 
         {/* Color Swatch Row */}
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-blue-pale">
-            Finish: <span className="font-semibold text-white">{selectedColor.name}</span>
+            {tr("Finish:")} <span className="font-semibold text-white">{tr(selectedColor.name)}</span>
           </span>
           <div className="flex items-center gap-2">
             {LUXURY_FINISHES.map((color) => {
@@ -360,7 +362,7 @@ export default function InteractiveBagHeroSimulation() {
                   key={color.id}
                   type="button"
                   onClick={() => setSelectedColor(color)}
-                  aria-label={`Select ${color.name}`}
+                  aria-label={`${tr("Finish:")} ${tr(color.name)}`}
                   className={`size-6 rounded-full border-2 transition-transform duration-200 ${
                     isSelected ? "scale-125 border-sky shadow-md" : "border-white/30 hover:scale-110"
                   }`}
@@ -376,7 +378,7 @@ export default function InteractiveBagHeroSimulation() {
           href="/customise"
           className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-sky/20 py-2 text-[12px] font-semibold text-sky hover:bg-sky/30 transition-all border border-sky/30 text-center"
         >
-          <span>Open 3D Studio Configurator</span>
+          <span>{tr("Open 3D Studio Configurator")}</span>
           <ArrowRight className="size-3.5" />
         </Link>
       </div>

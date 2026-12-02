@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function ReturnsExchangePage() {
+  const { tr } = useI18n();
   const [requestType, setRequestType] = useState<"Exchange Size or Material" | "Return for Refund">("Exchange Size or Material");
   const [orderRef, setOrderRef] = useState("");
   const [email, setEmail] = useState("");
@@ -44,24 +46,24 @@ export default function ReturnsExchangePage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Return &amp; Exchange</span>
+          <span className="font-semibold text-navy">{tr("Return & Exchange")}</span>
         </div>
       </div>
 
       <header className="max-w-3xl space-y-3">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-          30-Day Complimentary Collection
+          {tr("30-Day Complimentary Collection")}
         </span>
         <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-          Return &amp; Exchange
+          {tr("Return & Exchange")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          Exchange between Cabin 55 and Check-In 68, swap between Aerospace Aluminium and Polycarbonate, or request a full 30-day refund with prepaid DHL pickup.
+          {tr("Exchange between Cabin 55 and Check-In 68, swap between Aerospace Aluminium and Polycarbonate, or request a full 30-day refund with prepaid DHL pickup.")}
         </p>
       </header>
 
@@ -69,25 +71,25 @@ export default function ReturnsExchangePage() {
         <div className="space-y-6 lg:col-span-5">
           <div className="space-y-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">01</span>
-            <h2 className="text-h3-m font-bold text-navy">Unpair From AMORTRAV App</h2>
+            <h2 className="text-h3-m font-bold text-navy">{tr("Unpair From AMORTRAV App")}</h2>
             <p className="text-small text-mid leading-relaxed">
-              Open your bag in the AMORTRAV app and select <strong>Settings → Remove from my bags</strong> so the TRACE Smart Core resets safely before dispatch.
+              {tr("Open your bag in the AMORTRAV app and select Settings → Remove from my bags so the TRACE Smart Core resets safely before dispatch.")}
             </p>
           </div>
           <div className="border-t border-divider pt-6 space-y-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">02</span>
-            <h2 className="text-h3-m font-bold text-navy">Pack With Original Card &amp; Dust Bag</h2>
+            <h2 className="text-h3-m font-bold text-navy">{tr("Pack With Original Card & Dust Bag")}</h2>
             <p className="text-small text-mid leading-relaxed">
-              Return the unused case inside its protective cotton dust bag and carton with the original TRACE QR Claim Card.
+              {tr("Return the unused case inside its protective cotton dust bag and carton with the original TRACE QR Claim Card.")}
             </p>
           </div>
 
           <div className="border-t border-divider pt-6 flex flex-wrap gap-5 text-caption font-semibold">
             <Link href="/return-policy" className="text-navy underline underline-offset-4 hover:text-brand">
-              Read Return Policy →
+              {tr("Read Return Policy →")}
             </Link>
             <Link href="/services/tracking?mode=return" className="text-navy underline underline-offset-4 hover:text-brand">
-              Track Return →
+              {tr("Track Return →")}
             </Link>
           </div>
         </div>
@@ -97,16 +99,16 @@ export default function ReturnsExchangePage() {
             <div className="space-y-4 border-t border-b border-divider py-6">
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-small">
                 <CheckCircle2 className="size-5 text-emerald-600" />
-                <span>Return / Exchange Authorized ({rmaNumber})</span>
+                <span>{tr("Return / Exchange Authorized")} ({rmaNumber})</span>
               </div>
               <p className="text-small text-mid">
-                Your prepaid DHL Express pickup label for order <strong className="font-mono text-navy">{orderRef.toUpperCase()}</strong> has been emailed to <strong className="text-navy">{email}</strong>.
+                {tr("Your prepaid DHL Express pickup label has been emailed to")} <strong className="text-navy">{email}</strong>
               </p>
               <Link
                 href="/services/tracking?mode=return"
                 className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-caption font-bold text-white"
               >
-                <span>Track Return Progress</span>
+                <span>{tr("Track Return Progress")}</span>
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>
@@ -114,7 +116,7 @@ export default function ReturnsExchangePage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <span className="mb-2 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  Request Type
+                  {tr("Request Type")}
                 </span>
                 <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-divider bg-surface p-1">
                   {(["Exchange Size or Material", "Return for Refund"] as const).map((type) => (
@@ -126,7 +128,7 @@ export default function ReturnsExchangePage() {
                         requestType === type ? "bg-navy text-white shadow-xs" : "text-mid hover:text-navy"
                       }`}
                     >
-                      {type}
+                      {tr(type)}
                     </button>
                   ))}
                 </div>
@@ -134,7 +136,7 @@ export default function ReturnsExchangePage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">Order Number *</label>
+                  <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">{tr("Order Number *")}</label>
                   <input
                     type="text"
                     required
@@ -145,7 +147,7 @@ export default function ReturnsExchangePage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">Order Email *</label>
+                  <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">{tr("Order Email *")}</label>
                   <input
                     type="email"
                     required
@@ -160,14 +162,14 @@ export default function ReturnsExchangePage() {
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">
                   {requestType === "Exchange Size or Material"
-                    ? "Desired Replacement (Size, Finish, or Material)"
-                    : "Reason for Return (Optional)"}
+                    ? tr("Desired Replacement (Size, Finish, or Material)")
+                    : tr("Reason for Return (Optional)")}
                 </label>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Optional specifications..."
+                  placeholder={tr("Optional specifications...")}
                   className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                 />
               </div>
@@ -180,7 +182,7 @@ export default function ReturnsExchangePage() {
                   onChange={(e) => setUnpairedConfirmed(e.target.checked)}
                   className="mt-1 size-4 accent-navy"
                 />
-                <span>I confirm the suitcase is unused and unpaired from any AMORTRAV account.</span>
+                <span>{tr("I confirm the suitcase is unused and unpaired from any AMORTRAV account.")}</span>
               </label>
 
               <button
@@ -188,7 +190,7 @@ export default function ReturnsExchangePage() {
                 disabled={submitting}
                 className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-2.5 text-caption font-semibold text-white transition-colors hover:bg-navy-deep disabled:opacity-50"
               >
-                <span>{submitting ? "Generating Label..." : "Request Prepaid Pickup Label"}</span>
+                <span>{submitting ? tr("Generating Label...") : tr("Request Prepaid Pickup Label")}</span>
                 <ArrowRight className="size-3.5" />
               </button>
             </form>

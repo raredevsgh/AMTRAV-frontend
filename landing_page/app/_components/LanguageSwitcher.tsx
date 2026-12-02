@@ -13,7 +13,7 @@ export default function LanguageSwitcher({
   isNegative?: boolean;
   direction?: "down" | "up";
 }) {
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, tr } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -64,10 +64,10 @@ export default function LanguageSwitcher({
           {/* Header */}
           <div className="border-b border-divider pb-2 px-2 mb-1.5 flex items-center justify-between">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-mid">
-              Select Language
+              {tr("Select Language")}
             </span>
             <span className="text-[10px] font-mono text-mid bg-surface px-1.5 py-0.5 rounded-full border border-divider">
-              {Object.keys(LOCALES).length} Locales
+              {Object.keys(LOCALES).length} {tr("Locales")}
             </span>
           </div>
 

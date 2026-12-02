@@ -11,7 +11,7 @@ import { useI18n } from "@/lib/i18n/context";
 // pages. There is no waitlist endpoint yet, so a valid submission only shows a notice and sends nothing.
 export default function AppSignup() {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -190,7 +190,7 @@ export default function AppSignup() {
 
         <label className="flex w-full items-center gap-3.5 rounded-xl bg-white px-5 py-4 transition-[outline-color] duration-200 outline-2 outline-offset-2 outline-transparent focus-within:outline-sky xl:h-[53px] xl:w-[421px] xl:py-2.5">
           <Image src="/icons/mail.svg" alt="" width={21} height={18} />
-          <span className="sr-only">Your email</span>
+          <span className="sr-only">{tr("Your email")}</span>
           <input
             ref={email}
             type="email"
@@ -223,7 +223,7 @@ export default function AppSignup() {
       {/* App Store & Google Play Badges */}
       <div data-reveal className="relative mt-2 flex flex-col items-center gap-2.5">
         <span className="text-[12px] font-medium text-blue-pale/80">
-          Also available on mobile platforms
+          {tr("Also available on mobile platforms")}
         </span>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <AppleAppStoreBadge variant="hero" size="sm" />

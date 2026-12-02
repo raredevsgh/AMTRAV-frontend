@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { X, Check, ShieldCheck, ShoppingBag, Lock, Tag, ChevronRight } from "lucide-react";
 import { useRegion } from "@/lib/region";
 import { addToCart } from "@/lib/shop";
+import { useI18n } from "@/lib/i18n";
 
 const emptySubscribe = () => () => {};
 const useMounted = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -54,6 +55,7 @@ export default function ReservationModal({
   onSuccess,
 }: ReservationModalProps) {
   const { formatPrice, country: userCountry } = useRegion();
+  const { tr } = useI18n();
   const mounted = useMounted();
 
   // Form states - Personal
@@ -117,19 +119,19 @@ export default function ReservationModal({
     setErrorMessage("");
 
     if (!fullName.trim()) {
-      setErrorMessage("Please enter your full name.");
+      setErrorMessage(tr("Please enter your full name."));
       return;
     }
     if (!email.trim() || !email.includes("@")) {
-      setErrorMessage("Please enter a valid email address for reservation confirmation.");
+      setErrorMessage(tr("Please enter a valid email address for reservation confirmation."));
       return;
     }
     if (!phone.trim()) {
-      setErrorMessage("Please provide a contact phone number for courier delivery dispatch.");
+      setErrorMessage(tr("Please provide a contact phone number for courier delivery dispatch."));
       return;
     }
     if (!streetAddress.trim() || !city.trim() || !postalCode.trim()) {
-      setErrorMessage("Please complete all required delivery address fields.");
+      setErrorMessage(tr("Please complete all required delivery address fields."));
       return;
     }
 
@@ -203,7 +205,7 @@ export default function ReservationModal({
         onSuccess(refId);
       }
     } catch {
-      setErrorMessage("Could not submit reservation. Please check your connection and try again.");
+      setErrorMessage(tr("Could not submit reservation. Please check your connection and try again."));
     } finally {
       setLoading(false);
     }
@@ -232,10 +234,10 @@ export default function ReservationModal({
             </span>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-mid font-bold">
-                TRACE Certified Allocation
+                {tr("TRACE Certified Allocation")}
               </span>
               <h2 id="reservation-modal-title" className="text-small font-bold text-navy leading-none">
-                Reserve Your AMTRAV Luggage
+                {tr("Reserve Your AMTRAV Luggage")}
               </h2>
             </div>
           </div>
@@ -243,7 +245,7 @@ export default function ReservationModal({
             type="button"
             onClick={onClose}
             className="rounded-full p-1.5 text-mid hover:bg-black/5 hover:text-navy transition-colors"
-            aria-label="Close reservation modal"
+            aria-label={tr("Close reservation modal")}
           >
             <X className="size-5" />
           </button>
@@ -260,13 +262,13 @@ export default function ReservationModal({
 
               <div className="space-y-2">
                 <span className="inline-block rounded-full bg-navy/5 px-3 py-1 font-mono text-xs font-bold text-navy">
-                  ALLOCATION SECURED · {confirmedReservation.batchNumber}
+                  {tr("ALLOCATION SECURED")} · {confirmedReservation.batchNumber}
                 </span>
                 <h3 className="text-h2 font-bold text-navy">
-                  Reservation Confirmed!
+                  {tr("Reservation Confirmed!")}
                 </h3>
                 <p className="text-small text-mid max-w-md mx-auto">
-                  Your priority production slot is locked. An official reservation certificate and TRACE digital key have been sent to{" "}
+                  {tr("Your priority production slot is locked. An official reservation certificate and TRACE digital key have been sent to")}{" "}
                   <strong className="text-navy">{email}</strong>.
                 </p>
               </div>
@@ -274,40 +276,40 @@ export default function ReservationModal({
               {/* Reference ID Card */}
               <div className="rounded-2xl border-2 border-dashed border-navy/20 bg-surface p-5 max-w-md mx-auto text-left space-y-3">
                 <div className="flex items-center justify-between border-b border-divider pb-2.5">
-                  <span className="text-caption font-mono text-mid uppercase">Reference ID</span>
+                  <span className="text-caption font-mono text-mid uppercase">{tr("Reference ID")}</span>
                   <span className="font-mono text-small font-bold text-brand tracking-wider">
                     {confirmedReservation.referenceId}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-divider pb-2.5">
-                  <span className="text-caption font-mono text-mid uppercase">Reserved Item</span>
+                  <span className="text-caption font-mono text-mid uppercase">{tr("Reserved Item")}</span>
                   <span className="text-caption font-bold text-navy text-right">
-                    {product.name} ({product.sizeName})
+                    {tr(product.name)} ({tr(product.sizeName)})
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-divider pb-2.5">
-                  <span className="text-caption font-mono text-mid uppercase">Finish & Hue</span>
+                  <span className="text-caption font-mono text-mid uppercase">{tr("Finish & Hue")}</span>
                   <div className="flex items-center gap-1.5">
                     <span className="size-3 rounded-full border border-black/20" style={{ backgroundColor: product.colorHex }} />
-                    <span className="text-caption font-medium text-navy">{product.colorName}</span>
+                    <span className="text-caption font-medium text-navy">{tr(product.colorName)}</span>
                   </div>
                 </div>
                 {includeTag && (
                   <div className="flex items-center justify-between border-b border-divider pb-2.5">
-                    <span className="text-caption font-mono text-mid uppercase">Leather Tag Add-on</span>
+                    <span className="text-caption font-mono text-mid uppercase">{tr("Leather Tag Add-on")}</span>
                     <span className="text-caption font-bold text-navy">
-                      [{tagInitials}] {tagColor} · {tagFoil}
+                      [{tagInitials}] {tr(tagColor)} · {tr(tagFoil)}
                     </span>
                   </div>
                 )}
                 <div className="flex items-center justify-between border-b border-divider pb-2.5">
-                  <span className="text-caption font-mono text-mid uppercase">Delivery Destination</span>
+                  <span className="text-caption font-mono text-mid uppercase">{tr("Delivery Destination")}</span>
                   <span className="text-caption font-medium text-navy text-right truncate max-w-[220px]">
                     {streetAddress}, {city}, {country}
                   </span>
                 </div>
                 <div className="flex items-center justify-between pt-1 text-navy font-bold">
-                  <span className="text-small">Amount Due at Dispatch</span>
+                  <span className="text-small">{tr("Amount Due at Dispatch")}</span>
                   <span className="text-h3-m font-bold text-navy">{formatPrice(grandTotalMinor)}</span>
                 </div>
               </div>
@@ -315,7 +317,7 @@ export default function ReservationModal({
               <div className="rounded-xl bg-sky/10 border border-sky/20 p-3.5 text-[11px] text-navy/80 max-w-md mx-auto flex items-center gap-2.5 text-left">
                 <Lock className="size-4 text-brand shrink-0" />
                 <span>
-                  <strong>Zero-Risk Guarantee:</strong> No credit card charge is made today. You may modify your finish, monogram, or cancel free of charge until dispatch.
+                  <strong>{tr("Zero-Risk Guarantee:")}</strong> {tr("No credit card charge is made today. You may modify your finish, monogram, or cancel free of charge until dispatch.")}
                 </span>
               </div>
 
@@ -325,7 +327,7 @@ export default function ReservationModal({
                   onClick={onClose}
                   className="w-full rounded-full bg-navy px-6 py-3 text-small font-bold text-white hover:bg-navy-deep active:scale-95 transition-all shadow-md"
                 >
-                  Done
+                  {tr("Done")}
                 </button>
               </div>
             </div>
@@ -343,20 +345,20 @@ export default function ReservationModal({
                   </div>
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-mid">
-                      {product.sizeName} · Lifetime Guarantee
+                      {tr(product.sizeName)} · {tr("Lifetime Guarantee")}
                     </span>
                     <h3 className="text-small font-bold text-navy leading-snug">
-                      {product.name}
+                      {tr(product.name)}
                     </h3>
                     <div className="flex items-center gap-1.5 text-caption text-mid mt-0.5">
                       <span className="size-2.5 rounded-full" style={{ backgroundColor: product.colorHex }} />
-                      <span>{product.colorName}</span>
+                      <span>{tr(product.colorName)}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="sm:text-right shrink-0">
-                  <span className="text-caption font-mono text-mid block">Estimated Price</span>
+                  <span className="text-caption font-mono text-mid block">{tr("Estimated Price")}</span>
                   <span className="text-h3-m font-bold text-navy">
                     {formatPrice(product.priceMinor)}
                   </span>
@@ -373,14 +375,14 @@ export default function ReservationModal({
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-small font-bold text-navy">
-                          Add Personalized Leather Luggage Tag
+                          {tr("Add Personalized Leather Luggage Tag")}
                         </span>
                         <span className="rounded-full bg-brand/10 text-brand px-2 py-0.5 text-[10px] font-mono font-bold">
                           +{formatPrice(TAG_BASE_PRICE_MINOR)}
                         </span>
                       </div>
                       <p className="text-[11px] text-mid">
-                        Italian calfskin with custom hot-stamped monogram & titanium hardware.
+                        {tr("Italian calfskin with custom hot-stamped monogram & titanium hardware.")}
                       </p>
                     </div>
                   </div>
@@ -401,7 +403,7 @@ export default function ReservationModal({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-caption font-semibold uppercase text-mid mb-1">
-                          Monogram Initials (Up to 3 Letters)
+                          {tr("Monogram Initials (Up to 3 Letters)")}
                         </label>
                         <input
                           type="text"
@@ -414,7 +416,7 @@ export default function ReservationModal({
                       </div>
                       <div>
                         <label className="block text-caption font-semibold uppercase text-mid mb-1">
-                          Embossing Foil
+                          {tr("Embossing Foil")}
                         </label>
                         <select
                           value={tagFoil}
@@ -423,7 +425,7 @@ export default function ReservationModal({
                         >
                           {FOIL_OPTIONS.map((f) => (
                             <option key={f.id} value={f.name}>
-                              {f.name}
+                              {tr(f.name)}
                             </option>
                           ))}
                         </select>
@@ -432,7 +434,7 @@ export default function ReservationModal({
 
                     <div>
                       <label className="block text-caption font-semibold uppercase text-mid mb-1.5">
-                        Leather Colorway
+                        {tr("Leather Colorway")}
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {LEATHER_TAG_SWATCHES.map((swatch) => (
@@ -450,7 +452,7 @@ export default function ReservationModal({
                             }`}
                           >
                             <span className="size-2.5 rounded-full" style={{ backgroundColor: swatch.hex }} />
-                            <span>{swatch.name}</span>
+                            <span>{tr(swatch.name)}</span>
                           </button>
                         ))}
                       </div>
@@ -475,10 +477,10 @@ export default function ReservationModal({
                         </div>
                         <div>
                           <span className="text-[10px] font-mono uppercase text-mid font-bold block">
-                            Luggage Tag Preview
+                            {tr("Luggage Tag Preview")}
                           </span>
                           <span className="text-caption font-semibold text-navy">
-                            {tagColor} · {tagFoil}
+                            {tr(tagColor)} · {tr(tagFoil)}
                           </span>
                         </div>
                       </div>
@@ -491,26 +493,26 @@ export default function ReservationModal({
               {/* 1. Personal Details */}
               <div className="space-y-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-brand font-bold block">
-                  1. Personal Reservation Information
+                  {tr("1. Personal Reservation Information")}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Full Name *
+                      {tr("Full Name *")}
                     </label>
                     <input
                       type="text"
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Alexander Vance"
+                      placeholder={tr("e.g. Alexander Vance")}
                       className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Email Address *
+                      {tr("Email Address *")}
                     </label>
                     <input
                       type="email"
@@ -521,13 +523,13 @@ export default function ReservationModal({
                       className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     />
                     <span className="text-[10px] text-mid mt-0.5 block">
-                      For dispatch tracking & TRACE digital pairing pass.
+                      {tr("For dispatch tracking & TRACE digital pairing pass.")}
                     </span>
                   </div>
 
                   <div>
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Phone Number *
+                      {tr("Phone Number *")}
                     </label>
                     <input
                       type="tel"
@@ -538,7 +540,7 @@ export default function ReservationModal({
                       className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     />
                     <span className="text-[10px] text-mid mt-0.5 block">
-                      For secure courier delivery coordination.
+                      {tr("For secure courier delivery coordination.")}
                     </span>
                   </div>
                 </div>
@@ -547,12 +549,12 @@ export default function ReservationModal({
               {/* 2. Delivery Destination */}
               <div className="space-y-3 pt-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-brand font-bold block">
-                  2. Destination Delivery Address
+                  {tr("2. Destination Delivery Address")}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Country / Region *
+                      {tr("Country / Region *")}
                     </label>
                     <input
                       type="text"
@@ -565,34 +567,34 @@ export default function ReservationModal({
 
                   <div className="sm:col-span-2">
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Street Address *
+                      {tr("Street Address *")}
                     </label>
                     <input
                       type="text"
                       required
                       value={streetAddress}
                       onChange={(e) => setStreetAddress(e.target.value)}
-                      placeholder="e.g. 14 Curzon Street, Mayfair"
+                      placeholder={tr("e.g. 14 Curzon Street, Mayfair")}
                       className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Apartment / Suite / Floor (Optional)
+                      {tr("Apartment / Suite / Floor (Optional)")}
                     </label>
                     <input
                       type="text"
                       value={apartment}
                       onChange={(e) => setApartment(e.target.value)}
-                      placeholder="Suite 4B"
+                      placeholder={tr("Suite 4B")}
                       className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      City *
+                      {tr("City *")}
                     </label>
                     <input
                       type="text"
@@ -606,7 +608,7 @@ export default function ReservationModal({
 
                   <div className="sm:col-span-2">
                     <label className="block text-caption font-semibold text-navy mb-1">
-                      Postal Code / ZIP *
+                      {tr("Postal Code / ZIP *")}
                     </label>
                     <input
                       type="text"
@@ -623,7 +625,7 @@ export default function ReservationModal({
               {/* 3. Delivery Method */}
               <div className="space-y-2 pt-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-brand font-bold block">
-                  3. Delivery Logistics
+                  {tr("3. Delivery Logistics")}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label
@@ -642,13 +644,13 @@ export default function ReservationModal({
                     />
                     <div>
                       <span className="text-small font-bold text-navy block">
-                        Insured Atelier Courier
+                        {tr("Insured Atelier Courier")}
                       </span>
                       <span className="text-[11px] text-mid block">
-                        Direct from Munich with real-time GPS tracking.
+                        {tr("Direct from Munich with real-time GPS tracking.")}
                       </span>
                       <span className="text-caption font-bold text-emerald-600 mt-1 block">
-                        Complimentary (Included)
+                        {tr("Complimentary (Included)")}
                       </span>
                     </div>
                   </label>
@@ -669,10 +671,10 @@ export default function ReservationModal({
                     />
                     <div>
                       <span className="text-small font-bold text-navy block">
-                        White-Glove Handover
+                        {tr("White-Glove Handover")}
                       </span>
                       <span className="text-[11px] text-mid block">
-                        Scheduled appointment unboxing and TRACE pairing.
+                        {tr("Scheduled appointment unboxing and TRACE pairing.")}
                       </span>
                       <span className="text-caption font-bold text-navy mt-1 block">
                         +{formatPrice(2500)}
@@ -692,14 +694,14 @@ export default function ReservationModal({
               <div className="border-t border-divider pt-4 space-y-3">
                 <div className="flex items-center justify-between text-navy">
                   <div>
-                    <span className="text-caption text-mid block">Total Allocation Value</span>
-                    <span className="text-caption text-mid">No payment required today</span>
+                    <span className="text-caption text-mid block">{tr("Total Allocation Value")}</span>
+                    <span className="text-caption text-mid">{tr("No payment required today")}</span>
                   </div>
                   <div className="text-right">
                     <span className="text-h2 font-bold text-navy">
                       {formatPrice(grandTotalMinor)}
                     </span>
-                    <span className="text-[10px] text-mid block">incl. VAT & global insured shipping</span>
+                    <span className="text-[10px] text-mid block">{tr("incl. VAT & global insured shipping")}</span>
                   </div>
                 </div>
 
@@ -709,18 +711,18 @@ export default function ReservationModal({
                   className="w-full flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-small font-bold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all disabled:opacity-50"
                 >
                   {loading ? (
-                    <span>Securing Priority Allocation...</span>
+                    <span>{tr("Securing Priority Allocation...")}</span>
                   ) : (
                     <>
                       <Lock className="size-4 text-sky" />
-                      <span>Confirm Luggage Reservation</span>
+                      <span>{tr("Confirm Luggage Reservation")}</span>
                       <ChevronRight className="size-4" />
                     </>
                   )}
                 </button>
 
                 <p className="text-[10px] text-center text-mid">
-                  By clicking Confirm, you reserve your piece in Production Batch #24. Your card will only be charged when your suitcase is inspected and prepared for courier dispatch.
+                  {tr("By clicking Confirm, you reserve your piece in Production Batch #24. Your card will only be charged when your suitcase is inspected and prepared for courier dispatch.")}
                 </p>
               </div>
             </form>

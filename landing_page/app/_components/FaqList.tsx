@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
 
 // Figma "FAQ list" (2022:1228) of "Accordion" rows (2019:453): only one item is open at a time,
 // and clicking the open item closes it. Answers stay in the DOM so their height can animate
@@ -14,6 +15,7 @@ export default function FaqList({
   initialOpen?: number | null;
   className?: string;
 }) {
+  const { tr } = useI18n();
   const [open, setOpen] = useState<number | null>(initialOpen);
   const id = useId();
 
@@ -35,7 +37,7 @@ export default function FaqList({
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full items-start justify-between gap-3 rounded-md text-left text-h3-m font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky xl:text-h3"
               >
-                <span className="transition-transform duration-200 group-hover:translate-x-0.5">{question}</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-0.5">{tr(question)}</span>
                 <span
                   aria-hidden
                   className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out-soft ${
@@ -57,7 +59,7 @@ export default function FaqList({
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out-soft motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
             >
               <div className="overflow-hidden">
-                <p className="pt-3 text-body-m xl:text-body">{answer}</p>
+                <p className="pt-3 text-body-m xl:text-body">{tr(answer)}</p>
               </div>
             </div>
           </div>

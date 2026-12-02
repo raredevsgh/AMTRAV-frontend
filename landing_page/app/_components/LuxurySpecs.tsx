@@ -10,7 +10,7 @@ import { useRegion } from "@/lib/region";
 type SizeKey = "cabin" | "checkinM" | "checkinL" | "trunk";
 
 export default function LuxurySpecs() {
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const { formatPrice } = useRegion();
   const [activeSize, setActiveSize] = useState<SizeKey>("cabin");
   const [initials, setInitials] = useState("AM");
@@ -150,13 +150,13 @@ export default function LuxurySpecs() {
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-navy shadow-xs border border-divider hover:bg-white hover:text-brand transition-all backdrop-blur-sm active:scale-95"
             >
               <Rotate3d className="size-3.5 text-brand" />
-              <span>Spin 3D in UNIQUE Studio &rarr;</span>
+              <span>{tr("Spin 3D in UNIQUE Studio →")}</span>
             </Link>
 
             {current.overheadCompliant && (
               <span className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-[12px] font-semibold text-brand">
                 <CheckCircle2 className="size-3.5" />
-                Overhead Bin Compliant
+                {tr("Overhead Bin Compliant")}
               </span>
             )}
           </div>
@@ -168,9 +168,9 @@ export default function LuxurySpecs() {
                 <h4 className="text-h2-m font-bold text-navy xl:text-h2">{current.name}</h4>
                 <div className="flex items-center gap-2.5">
                   <span className="font-mono text-caption font-bold text-navy bg-surface px-2.5 py-0.5 rounded-full border border-divider">
-                    From {formatPrice(current.priceUsdMinor)}
+                    {tr("From")} {formatPrice(current.priceUsdMinor)}
                   </span>
-                  <span className="font-mono text-caption font-semibold text-brand">{current.capacity}</span>
+                  <span className="font-mono text-caption font-semibold text-brand">{tr(current.capacity)}</span>
                 </div>
               </div>
               <p className="text-body-m text-mid xl:text-body">{current.desc}</p>
@@ -179,15 +179,15 @@ export default function LuxurySpecs() {
             {/* Spec Metric Grid */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-divider bg-surface p-3">
-                <span className="text-[11px] font-medium text-mid uppercase">Dimensions & Weight</span>
+                <span className="text-[11px] font-medium text-mid uppercase">{tr("Dimensions & Weight")}</span>
                 <p className="mt-1 font-mono text-[13px] font-bold text-navy">{current.spec}</p>
               </div>
               <div className="rounded-xl border border-divider bg-surface p-3">
-                <span className="text-[11px] font-medium text-mid uppercase">Optimal Duration</span>
-                <p className="mt-1 font-mono text-[13px] font-bold text-navy">{current.tripDuration}</p>
+                <span className="text-[11px] font-medium text-mid uppercase">{tr("Optimal Duration")}</span>
+                <p className="mt-1 font-mono text-[13px] font-bold text-navy">{tr(current.tripDuration)}</p>
               </div>
               <div className="rounded-xl border border-divider bg-surface p-3 col-span-2 sm:col-span-1">
-                <span className="text-[11px] font-medium text-mid uppercase">Smart Core Included</span>
+                <span className="text-[11px] font-medium text-mid uppercase">{tr("Smart Core Included")}</span>
                 <p className="mt-1 font-mono text-[13px] font-bold text-brand">TRACE v2.4 (GNSS + BLE)</p>
               </div>
             </div>
@@ -198,14 +198,14 @@ export default function LuxurySpecs() {
                 href="/shop"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-navy px-6 text-caption font-bold text-white transition-all hover:bg-navy-deep active:scale-95"
               >
-                <span>Order in {current.name}</span>
+                <span>{tr("Order in")} {current.name}</span>
                 <ArrowRight className="size-4" />
               </Link>
               <Link
                 href="/shop#viewer"
                 className="inline-flex h-11 items-center justify-center rounded-xl border border-line bg-white px-5 text-caption font-medium text-navy transition-all hover:bg-surface"
               >
-                3D Interactive View
+                {tr("3D Interactive View")}
               </Link>
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function LuxurySpecs() {
               </span>
             </div>
             <h3 className="text-h2-m font-bold xl:text-h2">
-              Crafted for you. Distinctly identifiable.
+              {tr("Crafted for you. Distinctly identifiable.")}
             </h3>
             <p className="text-body-m text-blue-pale xl:text-body">
               {t("landing.personalisationDesc", "Make it yours with interchangeable leather luggage tags, wheel accents, and custom monogramming.")}
@@ -311,7 +311,7 @@ export default function LuxurySpecs() {
             {/* Controls */}
             <div className="flex w-full sm:w-auto flex-col gap-3">
               <label className="flex flex-col gap-1 text-[12px] font-medium text-blue-pale">
-                Monogram Initials (up to 3 letters)
+                {tr("Monogram Initials (up to 3 letters)")}
                 <input
                   type="text"
                   maxLength={3}
@@ -322,7 +322,7 @@ export default function LuxurySpecs() {
               </label>
 
               <div className="flex flex-col gap-1 text-[12px] font-medium text-blue-pale">
-                Tag Leather Color
+                {tr("Tag Leather Color")}
                 <div className="flex items-center gap-3 pt-1">
                   {(["cognac", "black", "navy"] as const).map((color) => (
                     <button

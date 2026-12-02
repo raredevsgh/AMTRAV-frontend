@@ -11,7 +11,7 @@ import { useCart } from "@/lib/shop";
 
 export default function SiteNav({ isNegative = false }: { isNegative?: boolean }) {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -32,12 +32,12 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
   ];
 
   const serviceLinks = [
-    { href: "/customise", label: "AMTRAV UNIQUE Studio", desc: "Bespoke 3D luggage configurator", badge: "3D" },
-    { href: "/services/registration", label: "Luggage Registration", desc: "Activate your Lifetime Guarantee" },
-    { href: "/services/lock-tutorial", label: "TSA Lock Tutorial", desc: "Interactive combination dial guide" },
-    { href: "/services/tracking", label: "Order & Return Tracking", desc: "DHL luxury logistics milestones" },
-    { href: "/services/repairs", label: "Repair Service Portal", desc: "Certified global repair hubs" },
-    { href: "/services/stores", label: "Boutique Store Locator", desc: "VIP in-store appointments" },
+    { href: "/customise", label: tr("AMTRAV UNIQUE Studio"), desc: tr("Bespoke 3D luggage configurator"), badge: "3D" },
+    { href: "/services/registration", label: tr("Luggage Registration"), desc: tr("Activate your Lifetime Guarantee") },
+    { href: "/services/lock-tutorial", label: tr("TSA Lock Tutorial"), desc: tr("Interactive combination dial guide") },
+    { href: "/services/tracking", label: tr("Order & Return Tracking"), desc: tr("DHL luxury logistics milestones") },
+    { href: "/services/repairs", label: tr("Repair Service Portal"), desc: tr("Certified global repair hubs") },
+    { href: "/services/stores", label: tr("Boutique Store Locator"), desc: tr("VIP in-store appointments") },
   ];
 
   return (
@@ -80,7 +80,7 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
               : "text-navy hover:text-brand hover:bg-navy/5"
           }`}
         >
-          <span>Services</span>
+          <span>{tr("Services")}</span>
           <ChevronDown
             className={`size-3.5 transition-transform duration-200 ${
               dropdownOpen ? "rotate-180" : ""
@@ -94,7 +94,7 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
           >
             <div className="border-b border-divider pb-2 px-2.5 mb-1.5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-mid">
-                Atelier & Client Care
+                {tr("Atelier & Client Care")}
               </span>
             </div>
             <div className="space-y-1">

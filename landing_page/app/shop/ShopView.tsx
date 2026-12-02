@@ -251,6 +251,7 @@ function InteractiveLuggageCard({
   initialSize?: SizeOption;
 }) {
   const { formatPrice } = useRegion();
+  const { tr } = useI18n();
   const [selectedSize, setSelectedSize] = useState<SizeOption>(initialSize);
   const [selectedMaterial, setSelectedMaterial] = useState<"Aluminium" | "Polycarbonate">("Aluminium");
   const [selectedSwatch, setSelectedSwatch] = useState<ColorSwatch>(collection.swatches[0]);
@@ -322,12 +323,12 @@ function InteractiveLuggageCard({
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
           {collection.badge && (
             <span className="rounded-full bg-navy/5 border border-navy/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy backdrop-blur-sm">
-              {collection.badge}
+              {tr(collection.badge)}
             </span>
           )}
           {isCustomColor && (
             <span className="rounded-full bg-sky/30 border border-brand/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand backdrop-blur-sm">
-              Custom Shade
+              {tr("Custom Shade")}
             </span>
           )}
         </div>
@@ -345,15 +346,15 @@ function InteractiveLuggageCard({
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-mid">
-                  {currentMaterial} Precision
+                  {tr(currentMaterial)} {tr("Precision")}
                 </span>
                 {collection.tier === "essential" ? (
                   <span className="rounded-full bg-navy/5 border border-navy/10 px-2 py-0.2 text-[9.5px] font-mono font-bold text-navy">
-                    Polycarbonate Only
+                    {tr("Polycarbonate Only")}
                   </span>
                 ) : (
                   <span className="rounded-full bg-brand/10 border border-brand/20 px-2 py-0.2 text-[9.5px] font-mono font-bold text-brand">
-                    Choice of Material
+                    {tr("Choice of Material")}
                   </span>
                 )}
               </div>
@@ -364,7 +365,7 @@ function InteractiveLuggageCard({
             <Link
               href="#3d-inspection"
               className="flex items-center gap-1 rounded-full border border-divider px-2.5 py-1 text-[11px] font-semibold text-mid hover:text-navy hover:bg-surface transition-colors"
-              title="Examine in 3D"
+              title={tr("Examine in 3D")}
             >
               <Rotate3d className="size-3 text-brand" />
               <span>3D</span>
@@ -372,13 +373,13 @@ function InteractiveLuggageCard({
           </div>
 
           <p className="mt-1 text-caption text-mid line-clamp-2">
-            {collection.tagline}
+            {tr(collection.tagline)}
           </p>
 
           {/* Luggage Type Selector Pills (Cabin 55, Check-In 68, Both) */}
           <div className="mt-3.5">
             <span className="block text-[10px] font-mono uppercase tracking-wider text-mid mb-1.5">
-              Select Luggage Type
+              {tr("Select Luggage Type")}
             </span>
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1 border border-divider">
               <button
@@ -412,7 +413,7 @@ function InteractiveLuggageCard({
                     : "text-mid hover:text-navy"
                 }`}
               >
-                Both (Duo)
+                {tr("Both (Duo)")}
               </button>
             </div>
           </div>
@@ -421,19 +422,19 @@ function InteractiveLuggageCard({
           <div className="mt-3.5">
             <div className="flex items-center justify-between mb-1.5">
               <span className="block text-[10px] font-mono uppercase tracking-wider text-mid">
-                Shell Material
+                {tr("Shell Material")}
               </span>
               <span className="text-[10px] font-mono font-semibold text-navy">
-                {currentMaterial}
+                {tr(currentMaterial)}
               </span>
             </div>
             {collection.tier === "essential" ? (
               <div className="flex items-center justify-between rounded-xl bg-surface p-2 border border-divider">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-navy shrink-0" />
-                  <span className="text-[11px] font-semibold text-navy">High-Impact Resilient Polycarbonate</span>
+                  <span className="text-[11px] font-semibold text-navy">{tr("High-Impact Resilient Polycarbonate")}</span>
                 </div>
-                <span className="text-[10px] font-mono text-mid font-medium">Standard</span>
+                <span className="text-[10px] font-mono text-mid font-medium">{tr("Standard")}</span>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface p-1 border border-divider">
@@ -446,7 +447,7 @@ function InteractiveLuggageCard({
                       : "text-mid hover:text-navy"
                   }`}
                 >
-                  Aluminium Alloy
+                  {tr("Aluminium Alloy")}
                 </button>
                 <button
                   type="button"
@@ -457,7 +458,7 @@ function InteractiveLuggageCard({
                       : "text-mid hover:text-navy"
                   }`}
                 >
-                  Polycarbonate
+                  {tr("Polycarbonate")}
                 </button>
               </div>
             )}
@@ -520,7 +521,7 @@ function InteractiveLuggageCard({
               }`}
             >
               <Palette className="size-3" />
-              <span>Custom Palette</span>
+              <span>{tr("Custom Palette")}</span>
             </button>
           </div>
 
@@ -529,7 +530,7 @@ function InteractiveLuggageCard({
             <div className="mt-2.5 rounded-2xl border border-divider bg-surface p-3 shadow-md animate-in fade-in zoom-in-95 duration-150">
               <div className="flex items-center justify-between gap-2 border-b border-divider pb-2">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-navy">
-                  Bespoke Color
+                  {tr("Bespoke Color")}
                 </span>
                 <label className="relative flex cursor-pointer items-center gap-1.5 rounded-lg border border-divider bg-white px-2 py-0.5 text-[11px] font-mono text-navy hover:border-navy">
                   <span
@@ -555,7 +556,7 @@ function InteractiveLuggageCard({
                   <button
                     key={p.name}
                     type="button"
-                    title={p.name}
+                    title={tr(p.name)}
                     onClick={() => {
                       setCustomHex(p.hex);
                       setIsCustomColor(true);
@@ -567,7 +568,7 @@ function InteractiveLuggageCard({
                     }`}
                   >
                     <span className="size-2 rounded-full" style={{ backgroundColor: p.hex }} />
-                    <span className="truncate max-w-[80px]">{p.name}</span>
+                    <span className="truncate max-w-[80px]">{tr(p.name)}</span>
                   </button>
                 ))}
               </div>
@@ -577,9 +578,9 @@ function InteractiveLuggageCard({
           {/* Color, Material & Size Label */}
           <div className="mt-2 text-[11px] text-mid">
             <span className="font-semibold text-navy">
-              {selectedSize === "both" ? "Travel Duo Set" : selectedSize === "checkin" ? "Check-In 68" : "Cabin 55"}
+              {selectedSize === "both" ? tr("Travel Duo Set") : selectedSize === "checkin" ? "Check-In 68" : "Cabin 55"}
             </span>{" "}
-            in <span className="text-navy">{activeColorName}</span> · <span className="font-semibold text-navy">{currentMaterial}</span> · {currentDimensions}
+            {tr("in")} <span className="text-navy">{tr(activeColorName)}</span> · <span className="font-semibold text-navy">{tr(currentMaterial)}</span> · {tr(currentDimensions)}
           </div>
         </div>
 
@@ -589,7 +590,7 @@ function InteractiveLuggageCard({
             <span className="text-h3-m font-bold text-navy xl:text-[20px]">
               {formatPrice(currentPrice)}
             </span>
-            <span className="block text-[10px] text-mid">incl. tax & global shipping</span>
+            <span className="block text-[10px] text-mid">{tr("incl. tax & global shipping")}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -598,7 +599,7 @@ function InteractiveLuggageCard({
               onClick={handleSpecsClick}
               className="rounded-full border border-divider px-3 py-1.5 text-caption font-semibold text-navy hover:bg-surface transition-colors"
             >
-              Specs
+              {tr("Specs")}
             </button>
 
             <button
@@ -607,7 +608,7 @@ function InteractiveLuggageCard({
               className="flex items-center gap-1.5 rounded-full bg-navy px-4 py-1.5 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
               <ShoppingBag className="size-3.5" />
-              <span>Reserve</span>
+              <span>{tr("Reserve")}</span>
             </button>
           </div>
         </div>
@@ -624,6 +625,7 @@ function AccessoryCard({
   onAddToCart: (compoundSku: string) => void;
 }) {
   const { formatPrice } = useRegion();
+  const { tr } = useI18n();
   const [selectedSwatch, setSelectedSwatch] = useState<ColorSwatch>(product.swatches[0]);
   const [addedNotice, setAddedNotice] = useState(false);
 
@@ -652,7 +654,7 @@ function AccessoryCard({
         {product.badge && (
           <div className="absolute top-3 left-3 z-10">
             <span className="rounded-full bg-navy/5 border border-navy/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy backdrop-blur-sm">
-              {product.badge}
+              {tr(product.badge)}
             </span>
           </div>
         )}
@@ -662,20 +664,20 @@ function AccessoryCard({
       <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-wider text-mid block">
-            {product.subtitle}
+            {tr(product.subtitle)}
           </span>
           <h3 className="text-small font-bold text-navy leading-snug mt-0.5">
-            {product.name}
+            {tr(product.name)}
           </h3>
           <p className="mt-1 text-caption text-mid line-clamp-2">
-            {product.description}
+            {tr(product.description)}
           </p>
         </div>
 
         {/* Swatches */}
         <div>
           <div className="flex items-center justify-between text-[11px] text-mid mb-1.5">
-            <span>Color: <strong className="text-navy">{selectedSwatch.name}</strong></span>
+            <span>{tr("Color:")} <strong className="text-navy">{tr(selectedSwatch.name)}</strong></span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {product.swatches.map((swatch) => (
@@ -688,7 +690,7 @@ function AccessoryCard({
                     ? "border-navy ring-1 ring-navy scale-110"
                     : "border-black/15 hover:border-black/40"
                 }`}
-                title={swatch.name}
+                title={tr(swatch.name)}
               >
                 <span className="size-4 rounded-full border border-black/10" style={{ backgroundColor: swatch.color }} />
               </button>
@@ -702,13 +704,13 @@ function AccessoryCard({
             <span className="text-small font-bold text-navy">
               {formatPrice(product.price_minor)}
             </span>
-            <span className="block text-[10px] text-mid">incl. VAT</span>
+            <span className="block text-[10px] text-mid">{tr("incl. VAT")}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
             {addedNotice && (
               <span className="text-[11px] font-bold text-emerald-600 animate-in fade-in">
-                ✓ Added
+                {tr("✓ Added")}
               </span>
             )}
             <button
@@ -717,7 +719,7 @@ function AccessoryCard({
               className="flex items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
               <ShoppingBag className="size-3.5" />
-              <span>Add to Bag</span>
+              <span>{tr("Add to Bag")}</span>
             </button>
           </div>
         </div>
@@ -728,7 +730,7 @@ function AccessoryCard({
 
 export default function ShopView() {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const { isEcommerce } = useRegion();
   const [selectedProductForSpecs, setSelectedProductForSpecs] = useState<ShopProduct>(CATALOG[1]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -832,12 +834,12 @@ export default function ShopView() {
             </span>
           </h1>
           <p className="max-w-[660px] text-small text-light-white md:text-lead md:leading-normal">
-            Precision aerospace suitcases. Every case weighs itself, records each journey and protects your essentials for life.
+            {tr("Precision aerospace suitcases. Every case weighs itself, records each journey and protects your essentials for life.")}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="#range" label={t("nav.shop", "Shop the range")} style="sky" arrow />
-            <Button href="#accessories" label="Accessories" style="outline" />
-            <Button href="#3d-inspection" label="3D Studio Inspection" style="outline" />
+            <Button href="#accessories" label={tr("Accessories")} style="outline" />
+            <Button href="#3d-inspection" label={tr("3D Studio Inspection")} style="outline" />
           </div>
         </div>
 
@@ -854,9 +856,9 @@ export default function ShopView() {
             >
               <span className="font-mono text-caption-m text-sky">0{i + 1}</span>
               <span className="flex flex-col gap-1">
-                <span className="text-caption-m md:text-small">{name}</span>
+                <span className="text-caption-m md:text-small">{tr(name)}</span>
                 <span className="text-[12px] leading-normal text-light-white md:text-caption">
-                  {detail}
+                  {tr(detail)}
                 </span>
               </span>
             </li>
@@ -871,13 +873,13 @@ export default function ShopView() {
       >
         <div className="flex flex-col gap-2">
           <span className="text-caption font-mono uppercase tracking-wider text-brand">
-            Real-Time 3D Inspection & Custom Color Studio
+            {tr("Real-Time 3D Inspection & Custom Color Studio")}
           </span>
           <h2 className="text-h2-m font-bold text-navy xl:text-h2">
-            Examine Every Angle Before You Fly
+            {tr("Examine Every Angle Before You Fly")}
           </h2>
           <p className="max-w-xl text-body-m text-mid xl:text-body">
-            Rotate the bag in real-time 3D, compare Cabin 55, Check-In 68, or Both (The Pair Duo), preview finishes, and configure custom bespoke colors live.
+            {tr("Rotate the bag in real-time 3D, compare Cabin 55, Check-In 68, or Both (The Pair Duo), preview finishes, and configure custom bespoke colors live.")}
           </p>
         </div>
         <BagViewer />
@@ -893,17 +895,17 @@ export default function ShopView() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-4 mb-6">
           <div>
             <h2 id="range-heading" className="text-h1-m font-bold text-navy xl:text-h1">
-              Pick your silhouette.
+              {tr("Pick your silhouette.")}
             </h2>
             <p className="mt-2 text-small text-mid">
-              Engineered for global airlines. All smart features and lifetime guarantee included.
+              {tr("Engineered for global airlines. All smart features and lifetime guarantee included.")}
             </p>
           </div>
           <Link
             href="/customise"
             className="text-small font-semibold text-brand underline underline-offset-4 hover:text-navy"
           >
-            Launch Full AMTRAV UNIQUE Studio Builder →
+            {tr("Launch Full AMTRAV UNIQUE Studio Builder →")}
           </Link>
         </div>
 
@@ -912,7 +914,7 @@ export default function ShopView() {
           {/* Left: Size & Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-mono uppercase tracking-wider text-mid mr-1 hidden sm:inline">
-              Filter:
+              {tr("Filter:")}
             </span>
             {[
               { id: "all", label: "All Silhouettes" },
@@ -930,7 +932,7 @@ export default function ShopView() {
                     : "bg-white text-navy border border-divider hover:bg-surface"
                 }`}
               >
-                {tab.label}
+                {tr(tab.label)}
               </button>
             ))}
           </div>
@@ -939,18 +941,18 @@ export default function ShopView() {
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
             {/* Collection Dropdown */}
             <div className="flex flex-1 sm:flex-initial items-center gap-1.5">
-              <span className="text-[11px] font-mono text-mid hidden md:inline">Collection:</span>
+              <span className="text-[11px] font-mono text-mid hidden md:inline">{tr("Collection:")}</span>
               <div className="relative w-full sm:w-auto">
                 <select
                   value={activeCollection}
                   onChange={(e) => setActiveCollection(e.target.value)}
                   className="appearance-none w-full sm:w-auto rounded-full border border-divider bg-white pl-3.5 pr-8 py-1.5 text-caption font-semibold text-navy focus:outline-none focus:ring-1 focus:ring-navy cursor-pointer"
                 >
-                  <option value="all">All Collections</option>
-                  <option value="essential">Essential (Polycarbonate)</option>
-                  <option value="pro">Pro (Aluminium & Polycarbonate)</option>
-                  <option value="executive">Executive (Aluminium & Polycarbonate)</option>
-                  <option value="flagship">Flagship (Aluminium & Polycarbonate)</option>
+                  <option value="all">{tr("All Collections")}</option>
+                  <option value="essential">{tr("Essential (Polycarbonate)")}</option>
+                  <option value="pro">{tr("Pro (Aluminium & Polycarbonate)")}</option>
+                  <option value="executive">{tr("Executive (Aluminium & Polycarbonate)")}</option>
+                  <option value="flagship">{tr("Flagship (Aluminium & Polycarbonate)")}</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 size-3.5 text-navy/60" />
               </div>
@@ -958,17 +960,17 @@ export default function ShopView() {
 
             {/* Sort Dropdown - With single sleek chevron */}
             <div className="flex flex-1 sm:flex-initial items-center gap-1.5">
-              <span className="text-[11px] font-mono text-mid hidden md:inline">Sort:</span>
+              <span className="text-[11px] font-mono text-mid hidden md:inline">{tr("Sort:")}</span>
               <div className="relative w-full sm:w-auto">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   className="appearance-none w-full sm:w-auto rounded-full border border-divider bg-white pl-3.5 pr-8 py-1.5 text-caption font-semibold text-navy focus:outline-none focus:ring-1 focus:ring-navy cursor-pointer"
                 >
-                  <option value="top-sellers">Top Sellers</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="volume">Volume (Liters)</option>
+                  <option value="top-sellers">{tr("Top Sellers")}</option>
+                  <option value="price-asc">{tr("Price: Low to High")}</option>
+                  <option value="price-desc">{tr("Price: High to Low")}</option>
+                  <option value="volume">{tr("Volume (Liters)")}</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 size-3.5 text-navy/60" />
               </div>
@@ -1005,18 +1007,18 @@ export default function ShopView() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-divider pb-6">
           <div>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand">
-              AMTRAV Official Collection
+              {tr("AMTRAV Official Collection")}
             </span>
             <h2 className="text-display-m font-bold text-navy md:text-h1 tracking-tight mt-1">
-              Accessories & Travel Essentials
+              {tr("Accessories & Travel Essentials")}
             </h2>
             <p className="mt-2 text-small text-mid max-w-xl">
-              Everyday travel essentials, premium valuables cases, executive business accessories, and smart hardware with built-in TRACE™ telemetry.
+              {tr("Everyday travel essentials, premium valuables cases, executive business accessories, and smart hardware with built-in TRACE™ telemetry.")}
             </p>
           </div>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-navy/5 border border-divider px-3 py-1 text-caption font-mono text-navy font-semibold">
-              {ACCESSORIES_CATALOG.length} Official Products
+              {ACCESSORIES_CATALOG.length} {tr("Official Products")}
             </span>
           </div>
         </div>
@@ -1032,16 +1034,16 @@ export default function ShopView() {
             }`}
           >
             <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-sky">
-              Everyday Travel Essentials
+              {tr("Everyday Travel Essentials")}
             </span>
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
-              Organisers & Protection
+              {tr("Organisers & Protection")}
             </h3>
             <p className="text-caption text-white/70 mt-1 line-clamp-2">
-              Compression packing cubes, tech organisers, hanging wash kits, passport wallets, and scuff covers.
+              {tr("Compression packing cubes, tech organisers, hanging wash kits, passport wallets, and scuff covers.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
-              Explore Essentials →
+              {tr("Explore Essentials →")}
             </span>
           </div>
 
@@ -1054,16 +1056,16 @@ export default function ShopView() {
             }`}
           >
             <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-sky">
-              Biometric Aluminium Range
+              {tr("Biometric Aluminium Range")}
             </span>
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
-              Executive & Valuables
+              {tr("Executive & Valuables")}
             </h3>
             <p className="text-caption text-white/70 mt-1 line-clamp-2">
-              Fingerprint biometric watch cases, executive valuables vaults, jewellery cases, and briefcases.
+              {tr("Fingerprint biometric watch cases, executive valuables vaults, jewellery cases, and briefcases.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
-              Explore Executive →
+              {tr("Explore Executive →")}
             </span>
           </div>
 
@@ -1076,16 +1078,16 @@ export default function ShopView() {
             }`}
           >
             <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-sky">
-              TRACE™ Smart Core
+              {tr("TRACE™ Smart Core")}
             </span>
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
-              Smart Bags & Carriers
+              {tr("Smart Bags & Carriers")}
             </h3>
             <p className="text-caption text-white/70 mt-1 line-clamp-2">
-              AMTRAV Pet Carrier with real-time GPS tracking and Italian luxury suede duffel side bags.
+              {tr("AMTRAV Pet Carrier with real-time GPS tracking and Italian luxury suede duffel side bags.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
-              Explore Carriers →
+              {tr("Explore Carriers →")}
             </span>
           </div>
         </div>
@@ -1111,7 +1113,7 @@ export default function ShopView() {
                     : "bg-white text-navy border border-divider hover:bg-surface"
                 }`}
               >
-                <span>{tab.label}</span>
+                <span>{tr(tab.label)}</span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                   isActive ? "bg-white/20 text-white" : "bg-navy/5 text-mid"
                 }`}>
@@ -1149,10 +1151,10 @@ export default function ShopView() {
       >
         <div>
           <h2 id="preorder-heading" className="text-h1-m font-bold text-navy xl:text-h1">
-            How reservations work
+            {tr("How reservations work")}
           </h2>
           <p className="mt-4 text-small text-mid">
-            Reserve today and your bag is prioritized from the earliest serialized production run with complimentary initial monogramming.
+            {tr("Reserve today and your bag is prioritized from the earliest serialized production run with complimentary initial monogramming.")}
           </p>
           <ol className="mt-6 flex flex-col gap-3">
             {[
@@ -1168,8 +1170,8 @@ export default function ShopView() {
                   0{i + 1}
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-small font-semibold text-navy">{name}</span>
-                  <span className="text-caption text-mid">{detail}</span>
+                  <span className="text-small font-semibold text-navy">{tr(name)}</span>
+                  <span className="text-caption text-mid">{tr(detail)}</span>
                 </span>
               </li>
             ))}
@@ -1180,7 +1182,7 @@ export default function ShopView() {
           <div className="relative aspect-[1.5] overflow-hidden rounded-2xl bg-surface/50 p-2">
             <Image
               src="/images/trace/hero-pair.jpg"
-              alt="AMTRAV Travel Duo Set"
+              alt={tr("AMTRAV Travel Duo Set")}
               fill
               sizes="(min-width: 1280px) 520px, 90vw"
               className="object-contain"
@@ -1188,10 +1190,10 @@ export default function ShopView() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
-              <span className="text-[10px] font-mono uppercase text-brand font-bold">Complete Travel System</span>
-              <h3 className="text-h3 font-semibold text-navy">Matched Travel Duo Sets</h3>
+              <span className="text-[10px] font-mono uppercase text-brand font-bold">{tr("Complete Travel System")}</span>
+              <h3 className="text-h3 font-semibold text-navy">{tr("Matched Travel Duo Sets")}</h3>
               <p className="mt-0.5 text-caption text-mid">
-                Cabin 55 + Check-In 68 · Synchronized TRACE Tracking
+                {tr("Cabin 55 + Check-In 68 · Synchronized TRACE Tracking")}
               </p>
             </div>
             <button
@@ -1209,7 +1211,7 @@ export default function ShopView() {
               }
               className="flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
-              <span>Reserve Set</span>
+              <span>{tr("Reserve Set")}</span>
             </button>
           </div>
         </article>

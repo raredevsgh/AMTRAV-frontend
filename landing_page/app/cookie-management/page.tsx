@@ -3,6 +3,7 @@
 import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowLeft, Cookie, ShieldCheck, Check, Sliders } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
 
 interface CookiePreferences {
   essential: boolean;
@@ -51,6 +52,7 @@ function getServerSnapshot(): CookiePreferences {
 }
 
 export default function CookieManagementPage() {
+  const { tr } = useI18n();
   const storedPrefs = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [draft, setDraft] = useState<CookiePreferences | null>(null);
   const [savedBanner, setSavedBanner] = useState(false);
@@ -77,60 +79,58 @@ export default function CookieManagementPage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
 
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <Link href="/cookies" className="hover:text-navy">Cookie Policy</Link>
+          <Link href="/cookies" className="hover:text-navy">{tr("Cookie Policy")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Cookie Management</span>
+          <span className="font-semibold text-navy">{tr("Cookie Management")}</span>
         </div>
       </div>
 
       <header className="max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full bg-navy/5 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-navy">
           <Sliders className="size-3.5 text-brand" />
-          <span>Privacy Preference Center</span>
+          <span>{tr("Privacy Preference Center")}</span>
         </div>
         <h1 className="text-display-m font-bold text-navy sm:text-h1 tracking-tight">
-          Cookie & Storage Management
+          {tr("Cookie & Storage Management")}
         </h1>
         <p className="text-body-m text-mid sm:text-body leading-relaxed">
-          AMORTRAV sets zero third-party advertising trackers. Manage which functional browser storage items this site uses to remember your shopping bag, currency, and language preferences.
+          {tr("AMORTRAV sets zero third-party advertising trackers. Manage which functional browser storage items this site uses to remember your shopping bag, currency, and language preferences.")}
         </p>
       </header>
 
       <div className="grid grid-cols-1 gap-4">
-        {/* Strictly Necessary */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-divider bg-surface/60 p-5 sm:flex-row sm:items-center">
           <div className="space-y-1 max-w-2xl">
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-emerald-600" />
-              <h2 className="text-small font-bold text-navy">Strictly Necessary Security & Cart Storage</h2>
+              <h2 className="text-small font-bold text-navy">{tr("Strictly Necessary Security & Cart Storage")}</h2>
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase text-emerald-800">
-                Always Active
+                {tr("Always Active")}
               </span>
             </div>
             <p className="text-caption text-mid">
-              Required for pre-order bag persistence, duplicate checkout protection, and console authentication cookies.
+              {tr("Required for pre-order bag persistence, duplicate checkout protection, and console authentication cookies.")}
             </p>
           </div>
           <div className="shrink-0">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 text-caption-m font-semibold text-white opacity-70 cursor-not-allowed">
               <Check className="size-3.5" />
-              Enabled
+              {tr("Enabled")}
             </span>
           </div>
         </div>
 
-        {/* Region & Currency */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-divider bg-white p-5 sm:flex-row sm:items-center">
           <div className="space-y-1 max-w-2xl">
-            <h2 className="text-small font-bold text-navy">Region, Currency & Language Preferences</h2>
+            <h2 className="text-small font-bold text-navy">{tr("Region, Currency & Language Preferences")}</h2>
             <p className="text-caption text-mid">
-              Remembers your selected country, local currency (NOK, EUR, USD, GBP), and preferred display language across visits.
+              {tr("Remembers your selected country, local currency (NOK, EUR, USD, GBP), and preferred display language across visits.")}
             </p>
           </div>
           <button
@@ -150,15 +150,14 @@ export default function CookieManagementPage() {
           </button>
         </div>
 
-        {/* Performance Telemetry */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-divider bg-white p-5 sm:flex-row sm:items-center">
           <div className="space-y-1 max-w-2xl">
             <div className="flex items-center gap-2">
               <Cookie className="size-4 text-brand" />
-              <h2 className="text-small font-bold text-navy">First-Party Performance Diagnostics</h2>
+              <h2 className="text-small font-bold text-navy">{tr("First-Party Performance Diagnostics")}</h2>
             </div>
             <p className="text-caption text-mid">
-              Optional aggregated, non-identifying diagnostics that help our engineering team verify 3D configurator rendering speed. Never shared with third-party ad networks.
+              {tr("Optional aggregated, non-identifying diagnostics that help our engineering team verify 3D configurator rendering speed. Never shared with third-party ad networks.")}
             </p>
           </div>
           <button
@@ -182,13 +181,13 @@ export default function CookieManagementPage() {
       {savedBanner && (
         <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-caption font-semibold text-emerald-800 animate-in fade-in duration-200">
           <Check className="size-4 text-emerald-600" />
-          <span>Your privacy preferences have been saved locally on this browser.</span>
+          <span>{tr("Your privacy preferences have been saved locally on this browser.")}</span>
         </div>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-6">
         <Link href="/cookies" className="text-caption font-semibold text-brand hover:text-navy underline">
-          Read full Cookie Policy
+          {tr("Read full Cookie Policy")}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -196,21 +195,21 @@ export default function CookieManagementPage() {
             onClick={() => savePreferences({ essential: true, sessionCheckout: true, regionCurrency: false, analyticsTelemetry: false })}
             className="rounded-full border border-divider px-5 py-2.5 text-caption font-semibold text-navy hover:bg-surface transition-colors"
           >
-            Essential Only
+            {tr("Essential Only")}
           </button>
           <button
             type="button"
             onClick={() => savePreferences(prefs)}
             className="rounded-full bg-navy px-6 py-2.5 text-caption font-bold text-white hover:bg-navy-deep transition-colors"
           >
-            Save Preferences
+            {tr("Save Preferences")}
           </button>
           <button
             type="button"
             onClick={() => savePreferences({ essential: true, sessionCheckout: true, regionCurrency: true, analyticsTelemetry: true })}
             className="rounded-full bg-brand px-6 py-2.5 text-caption font-bold text-white hover:bg-navy transition-colors"
           >
-            Accept All
+            {tr("Accept All")}
           </button>
         </div>
       </div>

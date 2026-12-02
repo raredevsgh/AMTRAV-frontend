@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check, AlertCircle, Download, ArrowRight, MapPin } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export default function RepairsPage() {
+  const { tr } = useI18n();
   const [serialNumber, setSerialNumber] = useState("");
   const [damageCategory, setDamageCategory] = useState("Wheels");
   const [description, setDescription] = useState("");
@@ -42,11 +44,11 @@ export default function RepairsPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Failed to submit repair claim.");
+        throw new Error(data.error || tr("Failed to submit repair claim."));
       }
       setClaimResult(data);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(err instanceof Error ? err.message : tr("Something went wrong."));
     } finally {
       setLoading(false);
     }
@@ -57,20 +59,20 @@ export default function RepairsPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="mb-6 flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-navy">Services</Link>
+          <Link href="/services" className="hover:text-navy">{tr("Services")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Repair Request Portal</span>
+          <span className="font-semibold text-navy">{tr("Repair Request Portal")}</span>
         </div>
 
         {/* Header */}
         <div className="border-b border-divider pb-8 text-center sm:text-left">
           <h1 className="text-display-m font-bold text-navy md:text-h1">
-            Request an Official Repair
+            {tr("Request an Official Repair")}
           </h1>
           <p className="mt-2 text-small text-mid max-w-2xl">
-            Under the AMTRAV Lifetime Functional Guarantee, all damages to wheels, handles, locks, and cracked shells are serviced by our certified craft technicians free of charge.
+            {tr("Under the AMTRAV Lifetime Functional Guarantee, all damages to wheels, handles, locks, and cracked shells are serviced by our certified craft technicians free of charge.")}
           </p>
         </div>
 
@@ -83,22 +85,22 @@ export default function RepairsPage() {
 
             <div className="space-y-2">
               <span className="text-caption font-mono uppercase text-emerald-700 font-bold">
-                Repair Claim Approved
+                {tr("Repair Claim Approved")}
               </span>
-              <h2 className="text-h2-m font-bold text-navy">Claim Reference: {claimResult.claimId}</h2>
+              <h2 className="text-h2-m font-bold text-navy">{tr("Claim Reference:")} {claimResult.claimId}</h2>
               <p className="text-small text-mid max-w-md mx-auto">
-                {claimResult.message}
+                {tr(claimResult.message)}
               </p>
             </div>
 
             <div className="mx-auto max-w-md rounded-2xl bg-surface border border-divider p-5 text-left text-small space-y-2">
               <div className="flex justify-between">
-                <span className="text-mid">Expected Turnaround:</span>
-                <span className="font-bold text-navy">{claimResult.estimatedTurnaround}</span>
+                <span className="text-mid">{tr("Expected Turnaround:")}</span>
+                <span className="font-bold text-navy">{tr(claimResult.estimatedTurnaround)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-mid">Return Shipping:</span>
-                <span className="font-bold text-emerald-600">Free Insured Courier</span>
+                <span className="text-mid">{tr("Return Shipping:")}</span>
+                <span className="font-bold text-emerald-600">{tr("Free Insured Courier")}</span>
               </div>
             </div>
 
@@ -108,13 +110,13 @@ export default function RepairsPage() {
                 onClick={() => window.print()}
                 className="flex items-center gap-2 rounded-full border border-divider px-5 py-2.5 text-small font-semibold text-navy hover:bg-surface"
               >
-                <Download className="size-4" /> Download Shipping Label (PDF)
+                <Download className="size-4" /> {tr("Download Shipping Label (PDF)")}
               </button>
               <Link
                 href="/services/tracking"
                 className="rounded-full bg-navy px-6 py-2.5 text-small font-semibold text-white hover:bg-navy-deep"
               >
-                Track Repair Status
+                {tr("Track Repair Status")}
               </Link>
             </div>
           </div>
@@ -131,44 +133,44 @@ export default function RepairsPage() {
 
               <div>
                 <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                  10-Digit Serial Number *
+                  {tr("10-Digit Serial Number *")}
                 </label>
                 <input
                   type="text"
                   required
                   value={serialNumber}
                   onChange={(e) => setSerialNumber(e.target.value.toUpperCase())}
-                  placeholder="e.g. AMT-9255-3004"
+                  placeholder={tr("e.g. AMT-9255-3004")}
                   className="w-full rounded-xl border border-divider px-4 py-2.5 font-mono text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none uppercase"
                 />
               </div>
 
               <div>
                 <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                  Affected Component *
+                  {tr("Affected Component *")}
                 </label>
                 <select
                   value={damageCategory}
                   onChange={(e) => setDamageCategory(e.target.value)}
                   className="w-full rounded-xl border border-divider px-4 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                 >
-                  <option value="Wheels">Multiwheel® System (Worn, stuck, or cracked wheel)</option>
-                  <option value="Handle">Telescopic Handle or Carrying Grip</option>
-                  <option value="Lock">TSA Combination Latch / Dial Mechanism</option>
-                  <option value="Shell">Aluminium or Polycarbonate Shell Dents / Cracks</option>
-                  <option value="Zipper">Zippers & Flex Divider Compression Straps</option>
+                  <option value="Wheels">{tr("Multiwheel® System (Worn, stuck, or cracked wheel)")}</option>
+                  <option value="Handle">{tr("Telescopic Handle or Carrying Grip")}</option>
+                  <option value="Lock">{tr("TSA Combination Latch / Dial Mechanism")}</option>
+                  <option value="Shell">{tr("Aluminium or Polycarbonate Shell Dents / Cracks")}</option>
+                  <option value="Zipper">{tr("Zippers & Flex Divider Compression Straps")}</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                  Description of Damage
+                  {tr("Description of Damage")}
                 </label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Please describe how the damage occurred (e.g. airport handling impact, baggage belt collision)..."
+                  placeholder={tr("Please describe how the damage occurred (e.g. airport handling impact, baggage belt collision)...")}
                   className="w-full rounded-xl border border-divider p-3 text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none"
                 />
               </div>
@@ -176,7 +178,7 @@ export default function RepairsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                    Your Name *
+                    {tr("Your Name *")}
                   </label>
                   <input
                     type="text"
@@ -189,7 +191,7 @@ export default function RepairsPage() {
                 </div>
                 <div>
                   <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                    Contact Email *
+                    {tr("Contact Email *")}
                   </label>
                   <input
                     type="email"
@@ -204,7 +206,7 @@ export default function RepairsPage() {
 
               <div>
                 <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-2">
-                  Service Method
+                  {tr("Service Method")}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
@@ -216,8 +218,8 @@ export default function RepairsPage() {
                         : "border-divider bg-white text-navy hover:bg-surface"
                     }`}
                   >
-                    <div className="font-semibold">Courier Pick-Up</div>
-                    <div className="text-[11px] text-mid">Prepaid label emailed to you</div>
+                    <div className="font-semibold">{tr("Courier Pick-Up")}</div>
+                    <div className="text-[11px] text-mid">{tr("Prepaid label emailed to you")}</div>
                   </button>
                   <button
                     type="button"
@@ -228,8 +230,8 @@ export default function RepairsPage() {
                         : "border-divider bg-white text-navy hover:bg-surface"
                     }`}
                   >
-                    <div className="font-semibold">Boutique Drop-Off</div>
-                    <div className="text-[11px] text-mid">In-store quick repair service</div>
+                    <div className="font-semibold">{tr("Boutique Drop-Off")}</div>
+                    <div className="text-[11px] text-mid">{tr("In-store quick repair service")}</div>
                   </button>
                 </div>
               </div>
@@ -239,7 +241,7 @@ export default function RepairsPage() {
                 disabled={loading}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 text-small font-semibold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all disabled:opacity-50"
               >
-                {loading ? "Submitting Claim..." : "Submit Free Repair Request"}
+                {loading ? tr("Submitting Claim...") : tr("Submit Free Repair Request")}
                 <ArrowRight className="size-4" />
               </button>
             </form>
@@ -248,27 +250,27 @@ export default function RepairsPage() {
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-2xl border border-divider bg-white p-5 shadow-xs space-y-3">
                 <span className="flex items-center gap-2 font-semibold text-small text-navy">
-                  <MapPin className="size-4 text-sky" /> Global Certified Service Hubs
+                  <MapPin className="size-4 text-sky" /> {tr("Global Certified Service Hubs")}
                 </span>
                 <ul className="text-caption text-mid space-y-2 divide-y divide-divider/60">
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">Oslo Flagship Atelier</span>
+                    <span className="font-semibold text-navy">{tr("Oslo Flagship Atelier")}</span>
                     <span>Karl Johans gate 22</span>
                   </li>
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">London Mayfair</span>
+                    <span className="font-semibold text-navy">{tr("London Mayfair")}</span>
                     <span>15 Old Bond Street</span>
                   </li>
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">Paris Saint-Honoré</span>
+                    <span className="font-semibold text-navy">{tr("Paris Saint-Honoré")}</span>
                     <span>73 Rue du Faubourg</span>
                   </li>
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">New York Madison Ave</span>
+                    <span className="font-semibold text-navy">{tr("New York Madison Ave")}</span>
                     <span>535 Madison Avenue</span>
                   </li>
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">Tokyo Ginza</span>
+                    <span className="font-semibold text-navy">{tr("Tokyo Ginza")}</span>
                     <span>6-10-1 Ginza, Chuo-ku</span>
                   </li>
                 </ul>

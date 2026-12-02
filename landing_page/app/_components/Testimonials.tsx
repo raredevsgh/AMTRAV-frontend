@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import useReducedMotion from "./useReducedMotion";
+import { useI18n } from "@/lib/i18n";
 
 export type Testimonial = {
   quote: string;
@@ -17,6 +18,7 @@ export type Testimonial = {
 // desktop, swipe on mobile, dots on both, and arrow keys while focus is inside. Autoplay loops
 // every four seconds while visible. Keyboard focus stops it until the user explicitly resumes.
 export default function Testimonials({ items }: { items: readonly Testimonial[] }) {
+  const { tr } = useI18n();
   const [index, setIndex] = useState(0);
   // 1 = moving to a later slide (content rises), -1 = earlier (content drops), 0 = first render.
   const [direction, setDirection] = useState(0);
@@ -91,7 +93,7 @@ export default function Testimonials({ items }: { items: readonly Testimonial[] 
 
       {/* Mobile */}
       <h2 id="testimonials-heading" data-reveal className="text-h1-m font-bold text-mid xl:hidden">
-        Why we’re obsessed with the problem
+        {tr("Why we’re obsessed with the problem")}
       </h2>
       <figure
         data-reveal
@@ -120,9 +122,9 @@ export default function Testimonials({ items }: { items: readonly Testimonial[] 
       <div data-stagger className="hidden items-center gap-12 xl:grid xl:grid-cols-[minmax(0,409px)_minmax(0,1fr)]">
         <div data-reveal className="flex min-w-0 flex-col gap-[102px]">
           <h2 className="text-[42px] leading-[1.1] font-bold tracking-[-0.03em] text-mid">
-            Why we’re obsessed
+            {tr("Why we’re obsessed")}
             <br />
-            with the problem
+            {tr("with the problem")}
           </h2>
           <Dots count={items.length} current={index} onSelect={go} size="desktop" />
         </div>

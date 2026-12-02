@@ -6,6 +6,7 @@ import { Rotate3d, Check, ChevronLeft, ChevronRight, Palette, ShoppingBag, Layer
 import type * as Three from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { useRegion } from "@/lib/region";
+import { useI18n } from "@/lib/i18n";
 import CartDrawer from "./CartDrawer";
 import ARProjectionModal from "./ARProjectionModal";
 import ReservationModal from "./ReservationModal";
@@ -133,6 +134,7 @@ export default function BagViewer({
 }: BagViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const { formatPrice, isEcommerce } = useRegion();
+  const { tr } = useI18n();
 
   // Tier (Essential, Pro, Executive, Flagship)
   const [selectedTier, setSelectedTier] = useState<LuggageTier>(defaultTier);
@@ -592,7 +594,7 @@ export default function BagViewer({
                 isLight ? "text-brand" : "text-sky"
               }`}
             >
-              Luggage Collection
+              {tr("Luggage Collection")}
             </span>
             <div
               className={`grid grid-cols-4 gap-1 rounded-full p-1 border w-full sm:w-auto ${
@@ -614,7 +616,7 @@ export default function BagViewer({
                       : "text-blue-pale/80 hover:text-white"
                   }`}
                 >
-                  {tier}
+                  {tr(tier)}
                 </button>
               ))}
             </div>
@@ -627,7 +629,7 @@ export default function BagViewer({
                 isLight ? "text-brand" : "text-sky"
               }`}
             >
-              Luggage Type
+              {tr("Luggage Type")}
             </span>
             <div
               className={`grid grid-cols-3 gap-1 rounded-full p-1 border w-full sm:w-auto ${
@@ -677,7 +679,7 @@ export default function BagViewer({
                     : "text-blue-pale/80 hover:text-white"
                 }`}
               >
-                Both (Duo)
+                {tr("Both (Duo)")}
               </button>
             </div>
           </div>
@@ -689,7 +691,7 @@ export default function BagViewer({
                 isLight ? "text-brand" : "text-sky"
               }`}
             >
-              Shell Material
+              {tr("Shell Material")}
             </span>
             {selectedTier === "essential" ? (
               <div
@@ -698,10 +700,10 @@ export default function BagViewer({
                     ? "border-slate-200 bg-slate-100/90 text-navy"
                     : "border-white/15 bg-white/10 text-white"
                 }`}
-                title="The Essential collection is exclusively constructed from high-impact resilient polycarbonate"
+                title={tr("The Essential collection is exclusively constructed from high-impact resilient polycarbonate")}
               >
                 <span className="size-1.5 rounded-full bg-emerald-500" />
-                <span>Polycarbonate</span>
+                <span>{tr("Polycarbonate")}</span>
               </div>
             ) : (
               <div
@@ -725,7 +727,7 @@ export default function BagViewer({
                       : "text-blue-pale/80 hover:text-white"
                   }`}
                 >
-                  Aluminium
+                  {tr("Aluminium")}
                 </button>
                 <button
                   type="button"
@@ -743,7 +745,7 @@ export default function BagViewer({
                       : "text-blue-pale/80 hover:text-white"
                   }`}
                 >
-                  Polycarbonate
+                  {tr("Polycarbonate")}
                 </button>
               </div>
             )}
@@ -767,10 +769,10 @@ export default function BagViewer({
                   ? "border-slate-200 bg-slate-100 text-slate-800 hover:border-slate-400 hover:bg-slate-200"
                   : "border-white/15 bg-white/10 text-white hover:border-white/30"
               }`}
-              title="Compare bag size against real traveller height (178 cm)"
+              title={tr("Compare bag size against real traveller height (178 cm)")}
             >
               <User className="size-3 sm:size-3.5 shrink-0" />
-              <span className="whitespace-nowrap">Size Guide</span>
+              <span className="whitespace-nowrap">{tr("Size Guide")}</span>
             </button>
 
             {/* WebAR Camera Room Projection */}
@@ -782,10 +784,10 @@ export default function BagViewer({
                   ? "border-slate-200 bg-slate-100 text-slate-800 hover:border-[#001f4d] hover:bg-[#001f4d] hover:text-white shadow-xs"
                   : "border-sky/40 bg-sky/15 text-sky hover:bg-sky hover:text-navy shadow-xs"
               }`}
-              title="Project 3D suitcase in your room via Camera (WebAR)"
+              title={tr("Project 3D suitcase in your room via Camera (WebAR)")}
             >
               <Camera className="size-3 sm:size-3.5 shrink-0" />
-              <span className="whitespace-nowrap">Room AR</span>
+              <span className="whitespace-nowrap">{tr("Room AR")}</span>
             </button>
           </div>
 
@@ -796,7 +798,7 @@ export default function BagViewer({
                 isLight ? "text-slate-600 font-semibold" : "text-blue-pale"
               }`}
             >
-              Studio:
+              {tr("Studio:")}
             </span>
             <div
               className={`flex items-center gap-0.5 rounded-full p-0.5 sm:p-1 border ${
@@ -810,7 +812,7 @@ export default function BagViewer({
                   isLight ? "bg-white text-slate-900 shadow-xs font-bold" : "text-blue-pale hover:text-white"
                 }`}
               >
-                Light
+                {tr("Light")}
               </button>
               <button
                 type="button"
@@ -819,7 +821,7 @@ export default function BagViewer({
                   !isLight ? "bg-[#001f4d] text-white shadow-xs font-bold" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                Dark
+                {tr("Dark")}
               </button>
             </div>
           </div>
@@ -853,7 +855,7 @@ export default function BagViewer({
                   isLight ? "text-navy" : "text-sky"
                 }`}
               >
-                Initializing 3D Interactive Model...
+                {tr("Initializing 3D Interactive Model...")}
               </span>
             )}
           </div>
@@ -872,7 +874,7 @@ export default function BagViewer({
             }`}
           >
             <Layers className={`size-3.5 ${isLight ? "text-brand" : "text-sky"}`} />
-            <span className="font-bold tracking-tight">The Pair Duo · Cabin 55 + Check-In 68</span>
+            <span className="font-bold tracking-tight">{tr("The Pair Duo · Cabin 55 + Check-In 68")}</span>
             <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
           </div>
         )}
@@ -887,7 +889,7 @@ export default function BagViewer({
                 ? "border-divider/60 bg-white/90 text-navy shadow-sm hover:bg-navy hover:text-white"
                 : "border-white/10 bg-navy-deep/80 text-white hover:bg-sky hover:text-navy"
             }`}
-            aria-label="Rotate left"
+            aria-label={tr("Rotate left")}
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -900,8 +902,8 @@ export default function BagViewer({
             } ${touched ? "opacity-75" : "opacity-100"}`}
           >
             <Rotate3d className="size-3.5 animate-pulse" />
-            <span className="hidden sm:inline">Drag or swipe to rotate 360°</span>
-            <span className="sm:hidden">Swipe to rotate 360°</span>
+            <span className="hidden sm:inline">{tr("Drag or swipe to rotate 360°")}</span>
+            <span className="sm:hidden">{tr("Swipe to rotate 360°")}</span>
           </div>
 
           <button
@@ -912,7 +914,7 @@ export default function BagViewer({
                 ? "border-divider/60 bg-white/90 text-navy shadow-sm hover:bg-navy hover:text-white"
                 : "border-white/10 bg-navy-deep/80 text-white hover:bg-sky hover:text-navy"
             }`}
-            aria-label="Rotate right"
+            aria-label={tr("Rotate right")}
           >
             <ChevronRight className="size-5" />
           </button>
@@ -944,7 +946,7 @@ export default function BagViewer({
                 {/* 105 cm Ergonomic Handle Label */}
                 <div className="absolute top-[41%] left-full ml-1 whitespace-nowrap">
                   <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand text-white shadow-xs">
-                    105 cm Handle
+                    {tr("105 cm Handle")}
                   </span>
                 </div>
 
@@ -952,10 +954,10 @@ export default function BagViewer({
                 <div className="absolute bottom-[28%] left-full ml-1 whitespace-nowrap">
                   <span className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border shadow-xs ${isLight ? "bg-white text-navy border-brand" : "bg-navy-deep text-sky border-sky"}`}>
                     {selectedLuggageType === "both"
-                      ? "Pair: 55 cm + 68 cm"
+                      ? tr("Pair: 55 cm + 68 cm")
                       : activeModel === "carry-on"
-                      ? "55 cm Cabin"
-                      : "68 cm Check-In"}
+                      ? tr("55 cm Cabin")
+                      : tr("68 cm Check-In")}
                   </span>
                 </div>
               </div>
@@ -968,18 +970,18 @@ export default function BagViewer({
                   <Check className="size-2.5 sm:size-3 text-emerald-600 shrink-0" />
                   <span className="truncate">
                     {selectedLuggageType === "both"
-                      ? "Dual Travel System (100L)"
+                      ? tr("Dual Travel System (100L)")
                       : activeModel === "carry-on"
-                      ? "Overhead Bin Compliant"
-                      : "Maximum Checked Standard"}
+                      ? tr("Overhead Bin Compliant")
+                      : tr("Maximum Checked Standard")}
                   </span>
                 </div>
                 <p className="text-[9.5px] sm:text-[10.5px] leading-tight text-mid">
                   {selectedLuggageType === "both"
-                    ? "Complete pairing: 35L Cabin 55 fits overhead bins, 65L Check-In 68 holds full-week wardrobe."
+                    ? tr("Complete pairing: 35L Cabin 55 fits overhead bins, 65L Check-In 68 holds full-week wardrobe.")
                     : activeModel === "carry-on"
-                    ? "55 × 40 × 23 cm complies with IATA guidelines for global airlines (Lufthansa, British Airways, Air France, Delta & United)."
-                    : "68 × 45 × 28 cm full week capacity with 65L packing volume and built-in drop impact sensors."}
+                    ? tr("55 × 40 × 23 cm complies with IATA guidelines for global airlines (Lufthansa, British Airways, Air France, Delta & United).")
+                    : tr("68 × 45 × 28 cm full week capacity with 65L packing volume and built-in drop impact sensors.")}
                 </p>
               </div>
             </div>
@@ -1003,14 +1005,14 @@ export default function BagViewer({
               style={{ backgroundColor: activeColor }}
             />
             <span className={`text-small font-semibold ${isLight ? "text-navy" : "text-white"}`}>
-              {isCustomColor ? `Custom Finish (${activeColor.toUpperCase()})` : selectedFinish.name}
+              {isCustomColor ? tr("Custom Finish ({hex})", { hex: activeColor.toUpperCase() }) : tr(selectedFinish.name)}
             </span>
             <span
               className={`text-[11px] font-mono capitalize ${
                 isLight ? "text-mid" : "text-blue-pale/80"
               }`}
             >
-              · {selectedTier} Finish
+              · {tr(selectedTier)} {tr("Finish")}
             </span>
           </div>
 
@@ -1024,7 +1026,7 @@ export default function BagViewer({
                 <button
                   key={finish.id}
                   type="button"
-                  title={finish.name}
+                  title={tr(finish.name)}
                   onClick={() => {
                     setIsCustomColor(false);
                     setSelectedFinish(finish);
@@ -1067,7 +1069,7 @@ export default function BagViewer({
               }`}
             >
               <Palette className="size-3.5" />
-              <span>Custom Palette</span>
+              <span>{tr("Custom Palette")}</span>
             </button>
           </div>
         </div>
@@ -1088,10 +1090,10 @@ export default function BagViewer({
                     isLight ? "text-brand" : "text-sky"
                   }`}
                 >
-                  Bespoke Color Configurator
+                  {tr("Bespoke Color Configurator")}
                 </h4>
                 <p className={`text-[12px] ${isLight ? "text-mid" : "text-light-white"}`}>
-                  Pick any custom shade for the aerospace shell. Real-time 3D updates live.
+                  {tr("Pick any custom shade for the aerospace shell. Real-time 3D updates live.")}
                 </p>
               </div>
 
@@ -1133,13 +1135,13 @@ export default function BagViewer({
                   isLight ? "text-mid" : "text-blue-pale"
                 }`}
               >
-                Curated Shades:
+                {tr("Curated Shades:")}
               </span>
               {LUXURY_PALETTE_PRESETS.map((p) => (
                 <button
                   key={p.name}
                   type="button"
-                  title={p.name}
+                  title={tr(p.name)}
                   onClick={() => {
                     setCustomHex(p.hex);
                     setIsCustomColor(true);
@@ -1155,7 +1157,7 @@ export default function BagViewer({
                   }`}
                 >
                   <span className="size-2.5 rounded-full" style={{ backgroundColor: p.hex }} />
-                  <span>{p.name}</span>
+                  <span>{tr(p.name)}</span>
                 </button>
               ))}
             </div>
@@ -1175,24 +1177,24 @@ export default function BagViewer({
               {formatPrice(basePriceMinor)}
             </span>
             <span className={`text-[11px] ${isLight ? "text-mid" : "text-blue-pale"}`}>
-              incl. VAT & global shipping
+              {tr("incl. VAT & global shipping")}
             </span>
           </div>
           <span className={`text-[12px] ${isLight ? "text-mid" : "text-light-white"}`}>
-            {`${selectedTier.toUpperCase()} · ${activeMaterial.toUpperCase()} · ${
+            {`${tr(selectedTier).toUpperCase()} · ${tr(activeMaterial).toUpperCase()} · ${
               selectedLuggageType === "both"
-                ? "Cabin 55 + Check-In 68 Duo Set (100L)"
+                ? tr("Cabin 55 + Check-In 68 Duo Set (100L)")
                 : selectedLuggageType === "checkin"
                 ? "Check-In 68 (65L)"
                 : "Cabin 55 (35L)"
-            } · Lifetime Guarantee`}
+            } · ${tr("Lifetime Guarantee")}`}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           {addedNotice && (
             <span className="text-caption font-semibold text-success animate-in fade-in">
-              ✓ Added to Cart!
+              {tr("✓ Added to Cart!")}
             </span>
           )}
           <button
@@ -1206,7 +1208,7 @@ export default function BagViewer({
           >
             <ShoppingBag className="size-4" />
             <span>
-              {isEcommerce ? "Reserve Luggage" : "Inquire Now"}
+              {isEcommerce ? tr("Reserve Luggage") : tr("Inquire Now")}
             </span>
           </button>
         </div>

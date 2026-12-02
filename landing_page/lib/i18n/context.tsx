@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useSyncExternalStore } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { en } from "./messages/en";
 import { de } from "./messages/de";
 import { es } from "./messages/es";
@@ -19,7 +19,7 @@ import { da } from "./messages/da";
 import { fi } from "./messages/fi";
 import { ru } from "./messages/ru";
 import { hi } from "./messages/hi";
-import { tr } from "./messages/tr";
+import { tr as trLocale } from "./messages/tr";
 import { pl } from "./messages/pl";
 
 export type Locale =
@@ -67,7 +67,6 @@ export const LOCALES: Record<Locale, { label: string; flag: string }> = {
   pl: { label: "Polski", flag: "🇵🇱" },
 };
 
-// Messages mapping: supports full and partial dictionaries with automatic fallback to English
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const MESSAGES: Record<Locale, Record<string, any>> = {
   en,
@@ -88,9 +87,46 @@ const MESSAGES: Record<Locale, Record<string, any>> = {
   fi,
   ru,
   hi,
-  tr,
+  tr: trLocale,
   pl,
 };
+
+type PhraseBundle = Record<string, string>;
+const BUNDLE_CACHE: Partial<Record<Locale, PhraseBundle>> = {};
+const INFLIGHT_LOADS: Partial<Record<Locale, Promise<void>>> = {};
+const bundleListeners = new Set<() => void>();
+let bundleVersion = 0;
+
+function subscribeBundle(callback: () => void) {
+  bundleListeners.add(callback);
+  return () => {
+    bundleListeners.delete(callback);
+  };
+}
+
+function getBundleSnapshot() {
+  return bundleVersion;
+}
+
+function getBundleServerSnapshot() {
+  return 0;
+}
+
+function ensureBundleLoaded(loc: Locale) {
+  if (loc === "en" || BUNDLE_CACHE[loc] || INFLIGHT_LOADS[loc]) return;
+  INFLIGHT_LOADS[loc] = import(`./bundles/${loc}.json`)
+    .then((mod) => {
+      BUNDLE_CACHE[loc] = (mod.default || mod) as PhraseBundle;
+      bundleVersion += 1;
+      bundleListeners.forEach((l) => l());
+    })
+    .catch(() => {
+      BUNDLE_CACHE[loc] = {};
+    })
+    .finally(() => {
+      delete INFLIGHT_LOADS[loc];
+    });
+}
 
 const listeners = new Set<() => void>();
 let currentLocale: Locale = "en";
@@ -126,6 +162,7 @@ function subscribeLocale(callback: () => void) {
 
 function updateLocale(newLocale: Locale) {
   currentLocale = newLocale;
+  ensureBundleLoaded(newLocale);
   try {
     localStorage.setItem("amortrav.locale", newLocale);
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
@@ -144,6 +181,7 @@ interface I18nContextType {
   setLocale: (locale: Locale) => void;
   messages: typeof en;
   t: (keyPath: string, fallback?: string, vars?: Record<string, string | number>) => string;
+  tr: (text: string, vars?: Record<string, string | number>) => string;
 }
 
 const I18nContext = createContext<I18nContextType>({
@@ -151,11 +189,42 @@ const I18nContext = createContext<I18nContextType>({
   setLocale: () => {},
   messages: en,
   t: (_path, fallback) => fallback ?? _path,
+  tr: (text) => text,
 });
+
+function interpolate(str: string, vars?: Record<string, string | number>): string {
+  if (!vars) return str;
+  let res = str;
+  for (const [k, v] of Object.entries(vars)) {
+    res = res.replaceAll(`{${k}}`, String(v));
+  }
+  return res;
+}
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getLocaleServerSnapshot);
+  useSyncExternalStore(subscribeBundle, getBundleSnapshot, getBundleServerSnapshot);
+
+  useEffect(() => {
+    if (locale !== "en") {
+      ensureBundleLoaded(locale);
+    }
+  }, [locale]);
+
   const currentMessages = (MESSAGES[locale] ?? en) as typeof en;
+  const activeBundle = locale === "en" ? undefined : BUNDLE_CACHE[locale];
+
+  const translatePhrase = (text: string, vars?: Record<string, string | number>): string => {
+    if (!text) return text;
+    if (locale === "en") return interpolate(text, vars);
+    const localized = activeBundle?.[text];
+    if (localized) return interpolate(localized, vars);
+    const trimmed = text.trim();
+    if (trimmed !== text && activeBundle?.[trimmed]) {
+      return interpolate(activeBundle[trimmed], vars);
+    }
+    return interpolate(text, vars);
+  };
 
   const t = (keyPath: string, fallback?: string, vars?: Record<string, string | number>): string => {
     const parts = keyPath.split(".");
@@ -168,30 +237,39 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
         break;
       }
     }
-    // Fall back to English dictionary if key was missing in current locale
-    if (val === undefined) {
-      let enVal: unknown = en;
-      for (const part of parts) {
-        if (enVal && typeof enVal === "object" && part in (enVal as Record<string, unknown>)) {
-          enVal = (enVal as Record<string, unknown>)[part];
-        } else {
-          enVal = undefined;
-          break;
-        }
-      }
-      val = enVal;
+
+    if (typeof val === "string") {
+      return interpolate(val, vars);
     }
-    let res = typeof val === "string" ? val : fallback ?? keyPath;
-    if (vars) {
-      for (const [k, v] of Object.entries(vars)) {
-        res = res.replaceAll(`{${k}}`, String(v));
+
+    let enVal: unknown = en;
+    for (const part of parts) {
+      if (enVal && typeof enVal === "object" && part in (enVal as Record<string, unknown>)) {
+        enVal = (enVal as Record<string, unknown>)[part];
+      } else {
+        enVal = undefined;
+        break;
       }
     }
-    return res;
+
+    const baseText = typeof enVal === "string" ? enVal : fallback ?? keyPath;
+    if (locale !== "en") {
+      const fromBundle = activeBundle?.[baseText] ?? (fallback ? activeBundle?.[fallback] : undefined);
+      if (fromBundle) return interpolate(fromBundle, vars);
+    }
+    return interpolate(baseText, vars);
   };
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale: updateLocale, messages: currentMessages, t }}>
+    <I18nContext.Provider
+      value={{
+        locale,
+        setLocale: updateLocale,
+        messages: currentMessages,
+        t,
+        tr: translatePhrase,
+      }}
+    >
       {children}
     </I18nContext.Provider>
   );

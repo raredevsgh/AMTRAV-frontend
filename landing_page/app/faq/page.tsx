@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
 import FaqList from "../_components/FaqList";
+import { useI18n } from "@/lib/i18n/context";
 
 interface FaqEntry {
   category: "Smart Core & App" | "Airline & Locks" | "Orders & Returns" | "Materials & Care";
@@ -65,6 +66,7 @@ const FAQS: FaqEntry[] = [
 const CATEGORIES = ["All", "Smart Core & App", "Airline & Locks", "Materials & Care", "Orders & Returns"] as const;
 
 export default function FaqPage() {
+  const { tr } = useI18n();
   const [category, setCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
 
@@ -72,7 +74,11 @@ export default function FaqPage() {
     const matchesCat = category === "All" || item.category === category;
     const q = query.trim().toLowerCase();
     const matchesQuery =
-      !q || item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q);
+      !q ||
+      tr(item.question).toLowerCase().includes(q) ||
+      tr(item.answer).toLowerCase().includes(q) ||
+      item.question.toLowerCase().includes(q) ||
+      item.answer.toLowerCase().includes(q);
     return matchesCat && matchesQuery;
   });
 
@@ -84,25 +90,25 @@ export default function FaqPage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">FAQ</span>
+          <span className="font-semibold text-navy">{tr("FAQ")}</span>
         </div>
       </div>
 
       <header className="flex flex-col justify-between gap-6 border-b border-divider pb-8 lg:flex-row lg:items-end">
         <div className="max-w-2xl space-y-2">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-            Knowledge Base
+            {tr("Knowledge Base")}
           </span>
           <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-            Frequently Asked Questions
+            {tr("Frequently Asked Questions")}
           </h1>
           <p className="text-body-m text-mid sm:text-body">
-            Clear answers on TRACE smart telemetry, airline compliance, shell materials, locks, and global shipping.
+            {tr("Clear answers on TRACE smart telemetry, airline compliance, shell materials, locks, and global shipping.")}
           </p>
         </div>
 
@@ -112,7 +118,7 @@ export default function FaqPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search questions..."
+            placeholder={tr("Search questions...")}
             className="w-full rounded-full border border-divider bg-white py-2.5 pr-4 pl-10 text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none"
           />
         </div>
@@ -131,7 +137,7 @@ export default function FaqPage() {
                   : "border border-divider bg-white text-mid hover:text-navy"
               }`}
             >
-              {cat}
+              {tr(cat)}
             </button>
           ))}
         </div>
@@ -140,16 +146,16 @@ export default function FaqPage() {
           <FaqList items={filtered} initialOpen={0} className="w-full max-w-4xl" />
         ) : (
           <p className="py-6 text-small text-mid">
-            No questions matched &ldquo;{query}&rdquo;. Clear your search or{" "}
-            <Link href="/client-service" className="text-navy underline">contact Client Service</Link>.
+            {tr("No questions matched your search. Clear your filter or")}{" "}
+            <Link href="/client-service" className="text-navy underline">{tr("contact Client Service")}</Link>.
           </p>
         )}
       </div>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8 text-small text-mid">
-        <span>Need direct assistance? Call +47 22 41 80 00 or reach our concierge desk.</span>
+        <span>{tr("Need direct assistance? Call +47 22 41 80 00 or reach our concierge desk.")}</span>
         <Link href="/client-service" className="font-semibold text-navy underline underline-offset-4 hover:text-brand">
-          Contact Client Service →
+          {tr("Contact Client Service →")}
         </Link>
       </footer>
     </article>
