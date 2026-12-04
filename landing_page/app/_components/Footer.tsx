@@ -21,6 +21,7 @@ function NewsletterModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const { tr } = useI18n();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [interests, setInterests] = useState<string[]>(["New Collections", "Special Events"]);
@@ -40,7 +41,7 @@ function NewsletterModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) {
-      setError("Please enter a valid email address.");
+      setError(tr("Please enter a valid email address."));
       return;
     }
 
@@ -63,7 +64,7 @@ function NewsletterModal({
       if (res.ok || res.status === 429) {
         setSubmitted(true);
       } else {
-        setError(data.error || "Unable to complete subscription right now.");
+        setError(data.error || tr("Unable to complete subscription right now."));
       }
     } catch {
       setSubmitted(true);
@@ -83,7 +84,7 @@ function NewsletterModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close newsletter signup"
+          aria-label={tr("Close newsletter signup")}
           className={`absolute top-5 right-5 rounded-full p-2 text-mid transition-colors hover:bg-surface hover:text-navy ${FOCUS}`}
         >
           <X className="size-4" />
@@ -95,13 +96,14 @@ function NewsletterModal({
               <CheckCircle2 className="size-7" />
             </div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand">
-              Subscribed
+              {tr("Subscribed")}
             </span>
             <h3 id="newsletter-modal-title" className="text-h3-m font-bold text-navy">
-              Welcome to AMORTRAV
+              {tr("Welcome to AMORTRAV")}
             </h3>
             <p className="max-w-xs text-caption text-mid leading-relaxed">
-              We have added <strong className="text-navy">{email}</strong> to our private dispatch list for new collections and events.
+              {tr("We have added your email to our private dispatch list for new collections and events.")}{" "}
+              <strong className="text-navy">{email}</strong>
             </p>
             <button
               type="button"
@@ -113,20 +115,20 @@ function NewsletterModal({
               }}
               className="mt-2 rounded-sm bg-navy px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-navy-deep"
             >
-              Done
+              {tr("Done")}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="pr-8">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-mid">
-                Newsletter Dispatch
+                {tr("Newsletter Dispatch")}
               </span>
               <h3 id="newsletter-modal-title" className="mt-1.5 text-h3-m font-bold text-navy">
-                Stay informed on new releases
+                {tr("Stay informed on new releases")}
               </h3>
               <p className="mt-1 text-caption text-mid">
-                Sign up for early access to limited shell editions, engineering briefings, and private salon events.
+                {tr("Sign up for early access to limited shell editions, engineering briefings, and private salon events.")}
               </p>
             </div>
 
@@ -143,7 +145,7 @@ function NewsletterModal({
             <div className="space-y-3">
               <div>
                 <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-navy">
-                  Email Address *
+                  {tr("Email Address *")}
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-mid" />
@@ -160,7 +162,7 @@ function NewsletterModal({
 
               <div>
                 <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-navy">
-                  Full Name (Optional)
+                  {tr("Full Name (Optional)")}
                 </label>
                 <input
                   type="text"
@@ -185,7 +187,7 @@ function NewsletterModal({
                           : "border-divider bg-surface text-mid hover:text-navy"
                       }`}
                     >
-                      {topic}
+                      {tr(topic)}
                     </button>
                   );
                 })}
@@ -200,14 +202,14 @@ function NewsletterModal({
 
             <div className="flex items-center justify-between gap-4 border-t border-divider pt-4">
               <Link href="/privacy" onClick={onClose} className="text-[11px] text-mid underline hover:text-navy">
-                Privacy Policy
+                {tr("Privacy Policy")}
               </Link>
               <button
                 type="submit"
                 disabled={submitting}
                 className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-[#111317] px-6 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white transition-all hover:bg-navy disabled:opacity-50"
               >
-                <span>{submitting ? "Joining..." : "Subscribe"}</span>
+                <span>{submitting ? tr("Joining...") : tr("Subscribe")}</span>
                 <ArrowRight className="size-3.5" />
               </button>
             </div>
@@ -441,7 +443,7 @@ export default function Footer() {
               {t("footer.rights", "©2026 AMORTRAV AS. All rights reserved.", { year: 2026, company: "AMORTRAV AS" })}
             </span>
             <span className="text-divider">·</span>
-            <Link href="/site-map" className="hover:text-navy">Sitemap</Link>
+            <Link href="/site-map" className="hover:text-navy">{t("footer.sitemap", "Sitemap")}</Link>
             <span className="text-divider">·</span>
             <Link href="/imprint" className="hover:text-navy">Oslo · Cologne</Link>
           </div>

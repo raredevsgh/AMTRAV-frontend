@@ -4,6 +4,7 @@ import React, { Suspense, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search, CheckCircle, AlertCircle, Package, MapPin, Tag, RefreshCw } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface Milestone {
   step: string;
@@ -79,6 +80,7 @@ function getServerReservationsSnapshot(): LocalReservation[] {
 }
 
 function TrackingContent() {
+  const { tr } = useI18n();
   const searchParams = useSearchParams();
   const urlMode = searchParams.get("mode") === "return" ? "return" : "order";
   const [mode, setMode] = useState<"order" | "return">(urlMode);
@@ -108,7 +110,7 @@ function TrackingContent() {
     const targetEmail = (emailOverride || email).trim();
 
     if (!targetRef) {
-      setError("Please enter a valid reference number.");
+      setError(tr("Please enter a valid reference number."));
       return;
     }
 
@@ -139,11 +141,11 @@ function TrackingContent() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Order not found.");
+        throw new Error(data.error || tr("Order not found."));
       }
       setResult(data);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to track shipment.");
+      setError(err instanceof Error ? err.message : tr("Failed to track shipment."));
     } finally {
       setLoading(false);
     }
@@ -162,12 +164,12 @@ function TrackingContent() {
       <div className="w-full">
         {/* Breadcrumb */}
         <div className="mb-6 flex items-center gap-2 text-caption text-mid border-b border-divider pb-5">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-navy">Services</Link>
+          <Link href="/services" className="hover:text-navy">{tr("Services")}</Link>
           <span>/</span>
           <span className="font-semibold text-navy">
-            {isReturnMode ? "Return & Exchange Tracking" : "Order & Reservation Tracking"}
+            {isReturnMode ? tr("Return & Exchange Tracking") : tr("Order & Reservation Tracking")}
           </span>
         </div>
 
@@ -175,12 +177,12 @@ function TrackingContent() {
         <div className="flex flex-col justify-between gap-4 border-b border-divider pb-8 sm:flex-row sm:items-end">
           <div>
             <h1 className="text-display-m font-bold text-navy md:text-h1">
-              {isReturnMode ? "Track Your Return" : "Track Your Order & Reservation"}
+              {isReturnMode ? tr("Track Your Return") : tr("Track Your Order & Reservation")}
             </h1>
             <p className="mt-2 text-small text-mid max-w-2xl">
               {isReturnMode
-                ? "Follow your insured DHL return pickup, Oslo/Cologne atelier inspection, and refund or exchange dispatch status."
-                : "Check the real-time allocation, atelier assembly, customs clearance, and white-glove courier delivery of your AMTRAV luggage."}
+                ? tr("Follow your insured DHL return pickup, Oslo/Cologne atelier inspection, and refund or exchange dispatch status.")
+                : tr("Check the real-time allocation, atelier assembly, customs clearance, and white-glove courier delivery of your AMTRAV luggage.")}
             </p>
           </div>
 
@@ -196,7 +198,7 @@ function TrackingContent() {
               }`}
             >
               <Package className="size-3.5" />
-              <span>Track Order</span>
+              <span>{tr("Track Order")}</span>
             </button>
             <button
               type="button"
@@ -209,7 +211,7 @@ function TrackingContent() {
               }`}
             >
               <RefreshCw className="size-3.5" />
-              <span>Track Return</span>
+              <span>{tr("Track Return")}</span>
             </button>
           </div>
         </div>
@@ -218,7 +220,7 @@ function TrackingContent() {
         {!isReturnMode && savedReservations.length > 0 && (
           <div className="mt-6 rounded-2xl border border-sky/30 bg-sky/5 p-4">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-mid block mb-2">
-              Recent Reservations on this Device:
+              {tr("Recent Reservations on this Device:")}
             </span>
             <div className="flex flex-wrap gap-2">
               {savedReservations.map((item) => (
@@ -231,7 +233,7 @@ function TrackingContent() {
                   <Package className="size-3.5 text-brand" />
                   <span>{item.reservation_id}</span>
                   <span className="text-[11px] font-normal text-mid font-mono">
-                    ({item.product?.name || "Luggage"})
+                    ({tr(item.product?.name || "Luggage")})
                   </span>
                 </button>
               ))}
@@ -244,7 +246,7 @@ function TrackingContent() {
           <form onSubmit={handleTrack} className="grid grid-cols-1 gap-4 sm:grid-cols-12 items-end">
             <div className="sm:col-span-5">
               <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                {isReturnMode ? "Return / RMA Reference ID *" : "Reference Number (Order or Reservation ID) *"}
+                {isReturnMode ? tr("Return / RMA Reference ID *") : tr("Reference Number (Order or Reservation ID) *")}
               </label>
               <input
                 type="text"
@@ -258,7 +260,7 @@ function TrackingContent() {
 
             <div className="sm:col-span-5">
               <label className="block text-caption-m font-semibold uppercase tracking-wider text-navy mb-1.5">
-                Email Address on Record *
+                {tr("Email Address on Record *")}
               </label>
               <input
                 type="email"
@@ -276,7 +278,7 @@ function TrackingContent() {
                 disabled={loading}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy py-2.5 text-small font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all disabled:opacity-50"
               >
-                {loading ? "Checking..." : "Verify & Track"}
+                {loading ? tr("Checking...") : tr("Verify & Track")}
                 <Search className="size-4" />
               </button>
             </div>
@@ -284,9 +286,9 @@ function TrackingContent() {
 
           {isReturnMode && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-divider/60 pt-4 text-caption text-mid">
-              <span>Haven&rsquo;t generated your return label yet?</span>
+              <span>{tr("Haven’t generated your return label yet?")}</span>
               <Link href="/returns-exchange" className="font-semibold text-brand hover:text-navy underline">
-                Initiate Return or Exchange →
+                {tr("Initiate Return or Exchange →")}
               </Link>
             </div>
           )}
@@ -306,25 +308,25 @@ function TrackingContent() {
               <div>
                 <span className="text-caption font-mono uppercase text-sky font-bold">
                   {result.isReturn
-                    ? "Return Shipment Active"
+                    ? tr("Return Shipment Active")
                     : result.isReservation
-                    ? "Atelier Allocation Verified"
-                    : "Direct Order Dispatched"}{" "}
+                    ? tr("Atelier Allocation Verified")
+                    : tr("Direct Order Dispatched")}{" "}
                   · {result.carrier}
                 </span>
                 <h3 className="text-h3-m font-bold text-navy mt-1">
-                  Reference: {result.orderReference}
+                  {tr("Reference:")} {result.orderReference}
                 </h3>
                 <span className="text-caption font-mono text-mid">
-                  Courier Tracking: {result.trackingNumber}
+                  {tr("Courier Tracking:")} {result.trackingNumber}
                 </span>
               </div>
 
               <div className="text-right">
                 <span className="text-[11px] uppercase tracking-wider text-mid">
-                  {result.isReturn ? "Settlement Timeline" : "Estimated Delivery"}
+                  {result.isReturn ? tr("Settlement Timeline") : tr("Estimated Delivery")}
                 </span>
-                <p className="text-small font-bold text-emerald-600">{result.estimatedDelivery}</p>
+                <p className="text-small font-bold text-emerald-600">{tr(result.estimatedDelivery)}</p>
               </div>
             </div>
 
@@ -332,19 +334,19 @@ function TrackingContent() {
               <div className="rounded-2xl bg-surface border border-divider p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-mid font-bold flex items-center gap-1.5">
-                    <Package className="size-3.5 text-brand" /> Reserved Item Details
+                    <Package className="size-3.5 text-brand" /> {tr("Reserved Item Details")}
                   </span>
                   <p className="text-small font-bold text-navy">
-                    {matchedReservation.product?.name || "AMTRAV Luggage"}
+                    {tr(matchedReservation.product?.name || "AMTRAV Luggage")}
                   </p>
                   <p className="text-caption text-mid">
-                    Size: {matchedReservation.product?.size} · Color: {matchedReservation.product?.color}
+                    {tr("Size:")} {matchedReservation.product?.size} · {tr("Color:")} {matchedReservation.product?.color}
                   </p>
                   {matchedReservation.product?.tag_addon && (
                     <div className="mt-2 flex items-center gap-2 rounded-lg bg-white border border-divider px-3 py-1.5 text-caption text-navy">
                       <Tag className="size-3.5 text-brand" />
                       <span>
-                        Tag: {matchedReservation.product.tag_addon.color} · {matchedReservation.product.tag_addon.foil}
+                        {tr("Tag:")} {matchedReservation.product.tag_addon.color} · {matchedReservation.product.tag_addon.foil}
                       </span>
                       <span className="font-bold font-mono">
                         [{matchedReservation.product.tag_addon.initials}]
@@ -355,7 +357,7 @@ function TrackingContent() {
 
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-mid font-bold flex items-center gap-1.5">
-                    <MapPin className="size-3.5 text-brand" /> Delivery Destination
+                    <MapPin className="size-3.5 text-brand" /> {tr("Delivery Destination")}
                   </span>
                   <p className="text-small font-bold text-navy">
                     {matchedReservation.customer_name}
@@ -387,19 +389,19 @@ function TrackingContent() {
 
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-3">
-                      <h4 className="text-small font-bold text-navy">{m.step}</h4>
+                      <h4 className="text-small font-bold text-navy">{tr(m.step)}</h4>
                       <span className="text-caption font-mono text-mid">{m.date}</span>
                     </div>
-                    <p className="text-caption text-mid">{m.detail}</p>
+                    <p className="text-caption text-mid">{tr(m.detail)}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="border-t border-divider pt-4 flex items-center justify-between text-caption text-mid">
-              <span>Need help with delivery, return pickup, or rescheduling?</span>
+              <span>{tr("Need help with delivery, return pickup, or rescheduling?")}</span>
               <Link href="/client-service" className="font-semibold text-brand hover:text-navy">
-                Contact Client Concierge →
+                {tr("Contact Client Concierge →")}
               </Link>
             </div>
           </div>
@@ -411,7 +413,7 @@ function TrackingContent() {
 
 export default function TrackingPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-small text-mid">Loading tracking portal...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-small text-mid">...</div>}>
       <TrackingContent />
     </Suspense>
   );

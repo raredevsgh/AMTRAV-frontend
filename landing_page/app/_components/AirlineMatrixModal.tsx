@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Search, X, CheckCircle, AlertCircle, Plane } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export interface AirlineSpec {
   name: string;
@@ -45,6 +46,7 @@ interface AirlineMatrixModalProps {
 }
 
 export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixModalProps) {
+  const { tr } = useI18n();
   const [query, setQuery] = useState("");
   const [unit, setUnit] = useState<"metric" | "imperial">("metric");
 
@@ -85,10 +87,10 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
             </div>
             <div className="min-w-0">
               <h2 id="airline-modal-title" className="text-body font-bold text-navy sm:text-h3-m leading-tight">
-                Airline Hand-Luggage Compatibility Matrix
+                {tr("Airline Hand-Luggage Compatibility Matrix")}
               </h2>
               <p className="text-[11px] sm:text-caption text-mid line-clamp-2 mt-0.5">
-                Compare AMTRAV Cabin 55 (55 × 40 × 23 cm) against global airline overhead bin restrictions.
+                {tr("Compare AMTRAV Cabin 55 (55 × 40 × 23 cm) against global airline overhead bin restrictions.")}
               </p>
             </div>
           </div>
@@ -96,7 +98,7 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
             type="button"
             onClick={onClose}
             className="flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-full bg-surface text-mid hover:bg-navy hover:text-white transition-all active:scale-90"
-            aria-label="Close"
+            aria-label={tr("Close")}
           >
             <X className="size-4 sm:size-5" />
           </button>
@@ -110,7 +112,7 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search airline (e.g. SAS, Lufthansa, Delta, Emirates)..."
+              placeholder={tr("Search airline (e.g. SAS, Lufthansa, Delta, Emirates)...")}
               className="w-full rounded-full border border-divider bg-white py-2 pl-9 pr-4 text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none"
             />
           </div>
@@ -123,7 +125,7 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
                 unit === "metric" ? "bg-navy text-white shadow-xs font-bold" : "text-mid hover:text-navy"
               }`}
             >
-              Metric (cm / kg)
+              {tr("Metric (cm / kg)")}
             </button>
             <button
               type="button"
@@ -132,7 +134,7 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
                 unit === "imperial" ? "bg-navy text-white shadow-xs font-bold" : "text-mid hover:text-navy"
               }`}
             >
-              Imperial (in / lbs)
+              {tr("Imperial (in / lbs)")}
             </button>
           </div>
         </div>
@@ -142,11 +144,11 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
           <table className="w-full text-left border-collapse text-small">
             <thead className="sticky top-0 bg-surface border-b border-divider text-caption-m uppercase tracking-wider text-mid font-semibold">
               <tr>
-                <th className="px-6 py-3">Airline</th>
-                <th className="px-4 py-3">Max Overhead Sizer</th>
-                <th className="px-4 py-3">Max Weight</th>
-                <th className="px-4 py-3">Cabin 55 Status</th>
-                <th className="px-6 py-3">Guidelines</th>
+                <th className="px-6 py-3">{tr("Airline")}</th>
+                <th className="px-4 py-3">{tr("Max Overhead Sizer")}</th>
+                <th className="px-4 py-3">{tr("Max Weight")}</th>
+                <th className="px-4 py-3">{tr("Cabin 55 Status")}</th>
+                <th className="px-6 py-3">{tr("Guidelines")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-divider/70">
@@ -160,21 +162,21 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
                     {unit === "metric" ? airline.maxDimensionsCm : airline.maxDimensionsIn}
                   </td>
                   <td className="px-4 py-3.5 font-mono text-caption text-navy">
-                    {airline.maxWeightKg}
+                    {tr(airline.maxWeightKg)}
                   </td>
                   <td className="px-4 py-3.5">
                     {airline.cabin55Compatible ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 text-caption font-semibold">
-                        <CheckCircle className="size-3.5" /> Compliant
+                        <CheckCircle className="size-3.5" /> {tr("Compliant")}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 text-caption font-semibold">
-                        <AlertCircle className="size-3.5" /> Check sizer
+                        <AlertCircle className="size-3.5" /> {tr("Check sizer")}
                       </span>
                     )}
                   </td>
                   <td className="px-6 py-3.5 text-caption text-mid">
-                    {airline.notes}
+                    {tr(airline.notes)}
                   </td>
                 </tr>
               ))}
@@ -184,8 +186,8 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
 
         {/* Footer Note */}
         <div className="border-t border-divider bg-surface px-6 py-3.5 flex items-center justify-between text-caption text-mid">
-          <span>Showing {filteredAirlines.length} international airlines</span>
-          <span className="font-medium text-navy">AMTRAV Travel Assurance</span>
+          <span>{tr("Showing {count} international airlines", { count: filteredAirlines.length })}</span>
+          <span className="font-medium text-navy">{tr("AMTRAV Travel Assurance")}</span>
         </div>
       </div>
     </div>,

@@ -4,12 +4,14 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { AppleAppStoreBadge, GooglePlayBadge } from "../_components/AppStoreBadges";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function AccountPage() {
+  const { tr } = useI18n();
   const [mode, setMode] = useState<"create" | "signin">("create");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [country, setCountry] = useState("Norway");
+  const [country, setCountry] = useState("United States");
   const [over18, setOver18] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -46,12 +48,12 @@ export default function AccountPage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Account</span>
+          <span className="font-semibold text-navy">{tr("Account")}</span>
         </div>
       </div>
 
@@ -59,19 +61,19 @@ export default function AccountPage() {
         <header className="space-y-6 lg:col-span-5">
           <div className="space-y-3">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-              Digital Passport
+              {tr("Digital Passport")}
             </span>
             <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-              Your AMORTRAV Account
+              {tr("Your AMORTRAV Account")}
             </h1>
             <p className="text-body-m leading-relaxed text-mid sm:text-body">
-              Centralize serialized luggage, TRACE QR pairing, lifetime guarantee certificates, and order updates under one private account.
+              {tr("Centralize serialized luggage, TRACE QR pairing, lifetime guarantee certificates, and order updates under one private account.")}
             </p>
           </div>
 
           <div className="border-t border-divider pt-6 space-y-2.5">
             <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-mid block">
-              Companion App
+              {tr("Companion App")}
             </span>
             <div className="flex flex-wrap gap-2">
               <AppleAppStoreBadge variant="dark" size="sm" />
@@ -92,7 +94,7 @@ export default function AccountPage() {
                 mode === "create" ? "bg-navy text-white shadow-xs" : "text-mid hover:text-navy"
               }`}
             >
-              Create Account
+              {tr("Create Account")}
             </button>
             <button
               type="button"
@@ -104,7 +106,7 @@ export default function AccountPage() {
                 mode === "signin" ? "bg-navy text-white shadow-xs" : "text-mid hover:text-navy"
               }`}
             >
-              Sign In Link
+              {tr("Sign In Link")}
             </button>
           </div>
 
@@ -112,21 +114,21 @@ export default function AccountPage() {
             <div className="mt-6 space-y-3 border-t border-b border-divider py-6">
               <div className="flex items-center gap-2 font-bold text-emerald-700 text-small">
                 <CheckCircle2 className="size-5 text-emerald-600" />
-                <span>{mode === "create" ? "Verification Sent" : "Sign-In Pass Sent"}</span>
+                <span>{mode === "create" ? tr("Verification Sent") : tr("Sign-In Pass Sent")}</span>
               </div>
               <p className="text-small text-mid leading-relaxed">
-                We sent an encrypted onboarding link to <strong className="text-navy">{email}</strong>. You can also register your bag serial directly under{" "}
+                {tr("We sent an encrypted onboarding link to your email.")}{" "}
+                <strong className="text-navy">{email}</strong> ·{" "}
                 <Link href="/services/registration" className="font-semibold underline text-navy">
-                  Register my AMORTRAV
+                  {tr("Register my AMORTRAV")}
                 </Link>
-                .
               </p>
               <button
                 type="button"
                 onClick={() => setSuccess(false)}
                 className="rounded-full border border-divider px-5 py-2 text-caption font-semibold text-navy"
               >
-                Use Another Email
+                {tr("Use Another Email")}
               </button>
             </div>
           ) : (
@@ -135,7 +137,7 @@ export default function AccountPage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">
-                      Full Name *
+                      {tr("Full Name *")}
                     </label>
                     <input
                       type="text"
@@ -148,19 +150,19 @@ export default function AccountPage() {
                   </div>
                   <div>
                     <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">
-                      Country
+                      {tr("Region / Country")}
                     </label>
                     <select
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       className="w-full rounded-xl border border-divider bg-white px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                     >
-                      <option>Norway</option>
-                      <option>United Kingdom</option>
-                      <option>Germany</option>
-                      <option>France</option>
-                      <option>United States</option>
-                      <option>Japan</option>
+                      <option value="United States">{tr("America (United States)")}</option>
+                      <option value="Canada">{tr("Canada")}</option>
+                      <option value="Australia">{tr("Australia")}</option>
+                      <option value="Asia">{tr("Asia")}</option>
+                      <option value="EEA">{tr("European Economic Area (EEA)")}</option>
+                      <option value="United Kingdom">{tr("United Kingdom")}</option>
                     </select>
                   </div>
                 </div>
@@ -168,7 +170,7 @@ export default function AccountPage() {
 
               <div>
                 <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase text-navy">
-                  Email Address *
+                  {tr("Email Address *")}
                 </label>
                 <input
                   type="email"
@@ -190,10 +192,10 @@ export default function AccountPage() {
                     className="mt-1 size-4 accent-navy"
                   />
                   <span>
-                    I am 18 or older and accept the{" "}
-                    <Link href="/terms" className="underline text-navy">Terms</Link>{" "}
-                    and{" "}
-                    <Link href="/privacy" className="underline text-navy">Privacy Policy</Link>.
+                    {tr("I am 18 or older and accept the")}{" "}
+                    <Link href="/terms" className="underline text-navy">{tr("Terms")}</Link>{" "}
+                    {tr("and")}{" "}
+                    <Link href="/privacy" className="underline text-navy">{tr("Privacy Policy")}</Link>.
                   </span>
                 </label>
               )}
@@ -205,10 +207,10 @@ export default function AccountPage() {
               >
                 <span>
                   {submitting
-                    ? "Sending..."
+                    ? tr("Sending...")
                     : mode === "create"
-                    ? "Create Account"
-                    : "Send Sign-In Link"}
+                    ? tr("Create Account")
+                    : tr("Send Sign-In Link")}
                 </span>
                 <ArrowRight className="size-3.5" />
               </button>

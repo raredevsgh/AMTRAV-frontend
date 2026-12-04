@@ -9,6 +9,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { useRegion } from "@/lib/region";
+import { useI18n } from "@/lib/i18n";
 import CartDrawer from "../_components/CartDrawer";
 import BagViewer, { type LuggageTier } from "../_components/BagViewer";
 import ReservationModal from "../_components/ReservationModal";
@@ -80,6 +81,7 @@ const WHEEL_SETS = [
 export default function ConfiguratorClient() {
   const router = useRouter();
   const { formatPrice, isEcommerce } = useRegion();
+  const { tr } = useI18n();
 
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedShell, setSelectedShell] = useState<ShellOption>(SHELLS[0]);
@@ -151,10 +153,10 @@ export default function ConfiguratorClient() {
         {/* Studio Header */}
         <div className="border-b border-divider pb-4 sm:pb-6 text-center">
           <h1 className="text-display-m font-bold text-navy md:text-h1 tracking-tight">
-            Build Your Bespoke Silhouette
+            {tr("Build Your Bespoke Silhouette")}
           </h1>
           <p className="mt-2 text-small text-mid max-w-xl mx-auto">
-            Configure your case shell, personalized leather tag monogram, handle accents, and customized Multiwheel® sets in real time.
+            {tr("Configure your case shell, personalized leather tag monogram, handle accents, and customized Multiwheel® sets in real time.")}
           </p>
         </div>
 
@@ -191,7 +193,7 @@ export default function ConfiguratorClient() {
                     isCurrent ? "text-navy" : "text-mid"
                   }`}
                 >
-                  {step.label}
+                  {tr(step.label)}
                 </span>
               </button>
             );
@@ -235,21 +237,21 @@ export default function ConfiguratorClient() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] uppercase font-bold tracking-wider text-mid">
-                          Personalized Luggage Tag (Add-On Accessory)
+                          {tr("Personalized Luggage Tag (Add-On Accessory)")}
                         </span>
                         <span className="rounded-full bg-brand/10 text-brand px-2 py-0.5 text-[10px] font-mono font-bold">
                           +{formatPrice(selectedTag.priceUsdMinor)}
                         </span>
                       </div>
                       <p className="text-small font-semibold text-navy">
-                        {selectedTag.name} · {monogramFoil.name}
+                        {tr(selectedTag.name)} · {tr(monogramFoil.name)}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <span className="text-caption font-mono text-mid">Initial Stamp</span>
+                      <span className="text-caption font-mono text-mid">{tr("Initial Stamp")}</span>
                       <p className="text-small font-bold text-navy uppercase tracking-widest">{monogramText || "AMT"}</p>
                     </div>
                     <button
@@ -257,7 +259,7 @@ export default function ConfiguratorClient() {
                       onClick={() => setIncludeTag(false)}
                       className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-red-600 border border-red-200 hover:bg-red-50 transition-colors ml-1"
                     >
-                      Remove
+                      {tr("Remove")}
                     </button>
                   </div>
                 </div>
@@ -265,10 +267,10 @@ export default function ConfiguratorClient() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span className="text-[11px] uppercase font-bold tracking-wider text-mid block">
-                      Optional Luggage Tag Add-On
+                      {tr("Optional Luggage Tag Add-On")}
                     </span>
                     <span className="text-small font-semibold text-navy">
-                      No personalized luggage tag selected
+                      {tr("No personalized luggage tag selected")}
                     </span>
                   </div>
                   <button
@@ -279,7 +281,7 @@ export default function ConfiguratorClient() {
                     }}
                     className="inline-flex items-center justify-center rounded-full bg-navy px-4 py-1.5 text-caption font-bold text-white hover:bg-navy-deep active:scale-95 transition-all shadow-xs"
                   >
-                    + Add Leather Tag (+{formatPrice(selectedTag.priceUsdMinor)})
+                    + {tr("Add Leather Tag")} (+{formatPrice(selectedTag.priceUsdMinor)})
                   </button>
                 </div>
               )}
@@ -292,10 +294,10 @@ export default function ConfiguratorClient() {
             {currentStep === 1 && (
               <div className="space-y-5 animate-in fade-in duration-200">
                 <div>
-                  <span className="text-caption font-mono text-sky uppercase">Step 1 of 4</span>
-                  <h3 className="text-h3-m font-bold text-navy">Select Base Shell & Size</h3>
+                  <span className="text-caption font-mono text-sky uppercase">{tr("Step 1 of 4")}</span>
+                  <h3 className="text-h3-m font-bold text-navy">{tr("Select Base Shell & Size")}</h3>
                   <p className="text-caption text-mid mt-0.5">
-                    Choose your case capacity (Cabin, Check-In, or Both) and aerospace finish.
+                    {tr("Choose your case capacity (Cabin, Check-In, or Both) and aerospace finish.")}
                   </p>
                 </div>
 
@@ -317,7 +319,7 @@ export default function ConfiguratorClient() {
                           : "text-mid hover:text-navy"
                       }`}
                     >
-                      {tab.label}
+                      {tr(tab.label)}
                     </button>
                   ))}
                 </div>
@@ -348,12 +350,12 @@ export default function ConfiguratorClient() {
                           />
                           <div className="min-w-0 flex-1">
                             <div className="text-small text-navy flex flex-wrap items-center gap-1.5 sm:gap-2">
-                              <span className="truncate">{shell.name}</span>
+                              <span className="truncate">{tr(shell.name)}</span>
                               <span className="rounded-full bg-navy/5 px-2 py-0.5 text-[10px] font-mono text-mid shrink-0">
-                                {shell.size}
+                                {tr(shell.size)}
                               </span>
                             </div>
-                            <div className="text-caption text-mid font-normal truncate">{shell.finish}</div>
+                            <div className="text-caption text-mid font-normal truncate">{tr(shell.finish)}</div>
                           </div>
                         </div>
                         <span className="text-small font-bold text-navy shrink-0 ml-2">
@@ -368,27 +370,27 @@ export default function ConfiguratorClient() {
                 <div className="rounded-2xl border border-divider bg-surface/60 p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-navy">
-                      Shell Material Architecture
+                      {tr("Shell Material Architecture")}
                     </span>
                     {selectedShell.tier === "Essential" ? (
                       <span className="rounded-full bg-navy/5 border border-navy/10 px-2.5 py-0.5 text-[10px] font-mono font-bold text-navy">
-                        Polycarbonate (Fixed)
+                        {tr("Polycarbonate (Fixed)")}
                       </span>
                     ) : (
                       <span className="text-[10px] font-mono font-bold text-brand">
-                        {selectedMaterial}
+                        {tr(selectedMaterial)}
                       </span>
                     )}
                   </div>
 
                   {selectedShell.tier === "Essential" ? (
                     <p className="text-[11px] text-mid">
-                      The Essential collection is exclusively engineered in high-impact virgin polycarbonate for lightweight durability and flex.
+                      {tr("The Essential collection is exclusively engineered in high-impact virgin polycarbonate for lightweight durability and flex.")}
                     </p>
                   ) : (
                     <>
                       <p className="text-[11px] text-mid">
-                        Select between aerospace aluminium alloy and high-impact resilient polycarbonate for your custom build:
+                        {tr("Select between aerospace aluminium alloy and high-impact resilient polycarbonate for your custom build:")}
                       </p>
                       <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-white p-1 border border-divider">
                         <button
@@ -400,7 +402,7 @@ export default function ConfiguratorClient() {
                               : "text-mid hover:text-navy hover:bg-surface"
                           }`}
                         >
-                          Aerospace Aluminium
+                          {tr("Aerospace Aluminium")}
                         </button>
                         <button
                           type="button"
@@ -411,7 +413,7 @@ export default function ConfiguratorClient() {
                               : "text-mid hover:text-navy hover:bg-surface"
                           }`}
                         >
-                          High-Impact Polycarbonate
+                          {tr("High-Impact Polycarbonate")}
                         </button>
                       </div>
                     </>
@@ -422,7 +424,7 @@ export default function ConfiguratorClient() {
                 <div className="rounded-2xl border border-divider bg-surface/60 p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-navy">
-                      Bespoke Shell Hue
+                      {tr("Bespoke Shell Hue")}
                     </span>
                     <label className="relative flex cursor-pointer items-center gap-2 rounded-lg border border-divider bg-white px-2.5 py-1 text-xs font-mono font-bold text-navy hover:border-navy shadow-xs">
                       <span
@@ -442,7 +444,7 @@ export default function ConfiguratorClient() {
                     </label>
                   </div>
                   <p className="text-[11px] text-mid">
-                    Click the color chip to choose any custom RAL/hex shade for your aerospace shell.
+                    {tr("Click the color chip to choose any custom RAL/hex shade for your aerospace shell.")}
                   </p>
                 </div>
               </div>
@@ -452,10 +454,10 @@ export default function ConfiguratorClient() {
             {currentStep === 2 && (
               <div className="space-y-5 animate-in fade-in duration-200">
                 <div>
-                  <span className="text-caption font-mono text-sky uppercase">Step 2 of 4</span>
-                  <h3 className="text-h3-m font-bold text-navy">Leather Tag & Monogram</h3>
+                  <span className="text-caption font-mono text-sky uppercase">{tr("Step 2 of 4")}</span>
+                  <h3 className="text-h3-m font-bold text-navy">{tr("Leather Tag & Monogram")}</h3>
                   <p className="text-caption text-mid mt-0.5">
-                    Optional Italian calfskin luggage tag with custom monogram debossing.
+                    {tr("Optional Italian calfskin luggage tag with custom monogram debossing.")}
                   </p>
                 </div>
 
@@ -464,14 +466,14 @@ export default function ConfiguratorClient() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-small font-bold text-navy">
-                        Include Leather Luggage Tag
+                        {tr("Include Leather Luggage Tag")}
                       </span>
                       <span className="rounded-full bg-brand/10 text-brand px-2 py-0.5 text-[10px] font-mono font-bold">
                         +{formatPrice(selectedTag.priceUsdMinor)}
                       </span>
                     </div>
                     <p className="text-[11px] text-mid mt-0.5">
-                      Handcrafted in Florence with solid titanium screw clasp.
+                      {tr("Handcrafted in Florence with solid titanium screw clasp.")}
                     </p>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
@@ -490,7 +492,7 @@ export default function ConfiguratorClient() {
                     {/* Monogram Input */}
                     <div>
                       <label className="block text-caption-m font-semibold uppercase text-mid mb-1">
-                        Your Initials (Up to 3 letters)
+                        {tr("Your Initials (Up to 3 letters)")}
                       </label>
                       <input
                         type="text"
@@ -505,7 +507,7 @@ export default function ConfiguratorClient() {
                     {/* Foil Finish */}
                     <div>
                       <label className="block text-caption-m font-semibold uppercase text-mid mb-2">
-                        Embossing Foil
+                        {tr("Embossing Foil")}
                       </label>
                       <div className="grid grid-cols-1 gap-2">
                         {FOIL_TYPES.map((foil) => {
@@ -521,7 +523,7 @@ export default function ConfiguratorClient() {
                                   : "border-divider bg-white text-navy hover:bg-surface"
                               }`}
                             >
-                              <span>{foil.name}</span>
+                              <span>{tr(foil.name)}</span>
                               {isSelected && <Check className="size-4" />}
                             </button>
                           );
@@ -532,7 +534,7 @@ export default function ConfiguratorClient() {
                     {/* Tag Colorway */}
                     <div>
                       <label className="block text-caption-m font-semibold uppercase text-mid mb-2">
-                        Leather Color
+                        {tr("Leather Color")}
                       </label>
                       <div className="grid grid-cols-1 gap-2">
                         {TAG_COLORS.map((tag) => {
@@ -553,7 +555,7 @@ export default function ConfiguratorClient() {
                                   className="size-4.5 rounded-full border border-black/20"
                                   style={{ backgroundColor: tag.hex }}
                                 />
-                                <span className="text-small">{tag.name}</span>
+                                <span className="text-small">{tr(tag.name)}</span>
                               </div>
                               <span className="text-caption font-bold text-navy">
                                 +{formatPrice(tag.priceUsdMinor)}
@@ -566,7 +568,7 @@ export default function ConfiguratorClient() {
                   </>
                 ) : (
                   <div className="rounded-xl border border-dashed border-divider p-6 text-center text-mid text-caption">
-                    Luggage tag omitted. Your case will be delivered with its native aerospace aesthetic. Toggle ON above to personalize.
+                    {tr("Luggage tag omitted. Your case will be delivered with its native aerospace aesthetic. Toggle ON above to personalize.")}
                   </div>
                 )}
               </div>
@@ -576,10 +578,10 @@ export default function ConfiguratorClient() {
             {currentStep === 3 && (
               <div className="space-y-5 animate-in fade-in duration-200">
                 <div>
-                  <span className="text-caption font-mono text-sky uppercase">Step 3 of 4</span>
-                  <h3 className="text-h3-m font-bold text-navy">Handle Accent Colors</h3>
+                  <span className="text-caption font-mono text-sky uppercase">{tr("Step 3 of 4")}</span>
+                  <h3 className="text-h3-m font-bold text-navy">{tr("Handle Accent Colors")}</h3>
                   <p className="text-caption text-mid mt-0.5">
-                    Customize the top and side carrying handles with colored Italian leather.
+                    {tr("Customize the top and side carrying handles with colored Italian leather.")}
                   </p>
                 </div>
 
@@ -602,10 +604,10 @@ export default function ConfiguratorClient() {
                             className="size-5 rounded-full border border-black/20"
                             style={{ backgroundColor: handle.hex }}
                           />
-                          <span className="text-small">{handle.name}</span>
+                          <span className="text-small">{tr(handle.name)}</span>
                         </div>
                         <span className="text-caption font-bold text-navy">
-                          {handle.priceUsdMinor > 0 ? `+${formatPrice(handle.priceUsdMinor)}` : "Included"}
+                          {handle.priceUsdMinor > 0 ? `+${formatPrice(handle.priceUsdMinor)}` : tr("Included")}
                         </span>
                       </button>
                     );
@@ -618,10 +620,10 @@ export default function ConfiguratorClient() {
             {currentStep === 4 && (
               <div className="space-y-5 animate-in fade-in duration-200">
                 <div>
-                  <span className="text-caption font-mono text-sky uppercase">Step 4 of 4</span>
-                  <h3 className="text-h3-m font-bold text-navy">Multiwheel® Accent Set</h3>
+                  <span className="text-caption font-mono text-sky uppercase">{tr("Step 4 of 4")}</span>
+                  <h3 className="text-h3-m font-bold text-navy">{tr("Multiwheel® Accent Set")}</h3>
                   <p className="text-caption text-mid mt-0.5">
-                    Select matching or high-contrast ball-bearing wheel caps.
+                    {tr("Select matching or high-contrast ball-bearing wheel caps.")}
                   </p>
                 </div>
 
@@ -644,10 +646,10 @@ export default function ConfiguratorClient() {
                             className="size-5 rounded-full border border-black/20"
                             style={{ backgroundColor: wheel.hex }}
                           />
-                          <span className="text-small">{wheel.name}</span>
+                          <span className="text-small">{tr(wheel.name)}</span>
                         </div>
                         <span className="text-caption font-bold text-navy">
-                          {wheel.priceUsdMinor > 0 ? `+${formatPrice(wheel.priceUsdMinor)}` : "Standard"}
+                          {wheel.priceUsdMinor > 0 ? `+${formatPrice(wheel.priceUsdMinor)}` : tr("Standard")}
                         </span>
                       </button>
                     );
@@ -668,7 +670,7 @@ export default function ConfiguratorClient() {
                     : "text-navy hover:bg-surface"
                 }`}
               >
-                <ChevronLeft className="size-4" /> Previous
+                <ChevronLeft className="size-4" /> {tr("Previous")}
               </button>
 
               {currentStep < 4 ? (
@@ -677,17 +679,17 @@ export default function ConfiguratorClient() {
                   onClick={() => setCurrentStep((prev) => Math.min(4, prev + 1) as typeof currentStep)}
                   className="flex items-center gap-1.5 rounded-full bg-navy px-5 py-2 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
                 >
-                  Next Step <ChevronRight className="size-4" />
+                  {tr("Next Step")} <ChevronRight className="size-4" />
                 </button>
               ) : (
-                <span className="text-caption font-bold text-emerald-600">Configuration Ready ✓</span>
+                <span className="text-caption font-bold text-emerald-600">{tr("Configuration Ready ✓")}</span>
               )}
             </div>
 
             {/* Configuration Summary & Add to Bag */}
             <div className="rounded-2xl bg-surface p-4 border border-divider space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-caption text-mid">Total Custom Build</span>
+                <span className="text-caption text-mid">{tr("Total Custom Build")}</span>
                 <span className="text-h3-m font-bold text-navy">{formatPrice(totalMinor)}</span>
               </div>
 
@@ -697,10 +699,10 @@ export default function ConfiguratorClient() {
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 text-small font-semibold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all"
               >
                 <ShoppingBag className="size-4" />
-                <span>{isEcommerce ? "Reserve Custom Build" : "Store Appointment"}</span>
+                <span>{isEcommerce ? tr("Reserve Custom Build") : tr("Store Appointment")}</span>
               </button>
               <p className="text-[10px] text-center text-mid">
-                Includes Lifetime Functional Guarantee & priority atelier allocation.
+                {tr("Includes Lifetime Functional Guarantee & priority atelier allocation.")}
               </p>
             </div>
           </div>

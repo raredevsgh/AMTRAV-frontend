@@ -61,7 +61,7 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
   restoreFocus: () => void;
   isNegative?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const { currency, country } = useRegion();
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -87,8 +87,8 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
     { href: "/how-it-works", label: t("nav.how", "How it works") },
     { href: "/for-brands", label: t("nav.brands", "For brands") },
     { href: "/shop", label: t("nav.shop", "Shop now") },
-    { href: "/customise", label: "AMTRAV UNIQUE Studio", badge: "3D" },
-    { href: "/services", label: "Client Services" },
+    { href: "/customise", label: tr("AMTRAV UNIQUE Studio"), badge: "3D" },
+    { href: "/services", label: tr("Client Services") },
   ];
 
   useEffect(() => {
@@ -274,7 +274,7 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
                   isNegative ? "text-blue-pale/70" : "text-mid"
                 }`}
               >
-                Currency & Region
+                {tr("Currency & Region")}
               </span>
               <span className={`text-xs font-bold ${isNegative ? "text-white" : "text-navy"}`}>
                 {currency.code} ({currency.symbol}) · {country.name}

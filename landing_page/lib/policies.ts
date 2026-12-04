@@ -196,12 +196,12 @@ export const imprintDoc: LegalDocument = {
 export const withdrawalRightDoc: LegalDocument = {
   title: "Right of Withdrawal",
   intro:
-    "If you are purchasing as a consumer within the European Economic Area (EEA), the United Kingdom, or Norway, you hold a statutory right to withdraw from your online purchase contract without giving any reason.",
+    "If you are purchasing as a consumer within the European Economic Area (EEA), the United Kingdom, America, Canada, Australia, or Asia, you hold the right to withdraw from or return your eligible online purchase contract without giving any reason.",
   sections: [
     {
-      heading: "Statutory Withdrawal Period",
+      heading: "Statutory & Policy Withdrawal Period",
       paragraphs: [
-        "Under consumer protection directives, you have 14 days from the day you (or a third party indicated by you, other than the carrier) acquire physical possession of the goods to exercise your statutory withdrawal right. AMORTRAV voluntarily extends this return window to 30 calendar days for unused standard catalog purchases.",
+        "For purchases delivered across the European Economic Area (EEA), the United Kingdom, America, Canada, Australia, and Asia, you have 14 days from the day you (or a third party indicated by you, other than the carrier) acquire physical possession of the goods to exercise your withdrawal right where applicable. AMORTRAV voluntarily extends this return window to 30 calendar days for unused standard catalog purchases.",
       ],
     },
     {
@@ -237,8 +237,8 @@ export const legalGuaranteeDoc: LegalDocument = {
     {
       heading: "1. Statutory Consumer Guarantee (Legal Rights)",
       bullets: [
-        "Under EU Directive (EU) 2019/771, you are entitled to a minimum 2-year legal guarantee of conformity from the date of delivery for all products purchased from AMORTRAV.",
-        "Under the Norwegian Consumer Purchases Act (Forbrukerkjøpsloven), consumers in Norway hold statutory complaint rights up to 2 years, and up to 5 years for durable goods intended to last significantly longer (including luggage frames, locks, and core hardware).",
+        "Under EU/EEA Directive (EU) 2019/771, you are entitled to a minimum 2-year legal guarantee of conformity from the date of delivery for all products purchased from AMORTRAV.",
+        "For orders delivered across America, Canada, Australia, the United Kingdom, and Asia, mandatory statutory consumer protections and implied merchantability guarantees under your local jurisdiction apply in full alongside our global coverage.",
         "If a product lacks conformity at delivery, you are entitled free of charge to repair, replacement, an appropriate price reduction, or contract rescission under statutory rules.",
       ],
     },

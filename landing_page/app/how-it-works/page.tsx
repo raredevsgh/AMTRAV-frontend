@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Check, Plane } from "lucide-react";
 import FaqList from "../_components/FaqList";
 import { AppleAppStoreBadge, GooglePlayBadge } from "../_components/AppStoreBadges";
+import { useI18n } from "@/lib/i18n";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -66,29 +67,30 @@ const FAQ = [
 ] as const;
 
 function HowItWorksHero() {
+  const { tr } = useI18n();
   return (
     <section className="relative overflow-clip rounded-3xl bg-white border border-divider p-6 sm:p-10 xl:p-14 shadow-xs">
       <div className="grid grid-cols-1 items-center gap-8 xl:grid-cols-2 xl:gap-14">
         {/* Left Column: Breadcrumb, Copy & Actions */}
         <div className="flex flex-col items-start gap-4 sm:gap-6">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-mid">
+          <nav aria-label={tr("Breadcrumb")} className="flex items-center gap-2 text-caption text-mid">
             <Link href="/" className="hover:text-brand transition-colors">
-              Home
+              {tr("Home")}
             </Link>
             <span className="text-line" aria-hidden>
               /
             </span>
             <span className="text-navy font-semibold" aria-current="page">
-              How it works
+              {tr("How it works")}
             </span>
           </nav>
 
           <h1 className="text-3xl font-bold tracking-tight text-[#0B1B3D] sm:text-5xl xl:text-[54px] xl:leading-[1.08]">
-            Box to boarding in three simple steps.
+            {tr("Box to boarding in three simple steps.")}
           </h1>
 
           <p className="max-w-lg text-base font-normal leading-relaxed text-[#4A5266] sm:text-lg">
-            An engraved metal claim card and our streamlined companion app eliminate Bluetooth pairing dances. No complex setup menus—just pure Swiss-German precision.
+            {tr("An engraved metal claim card and our streamlined companion app eliminate Bluetooth pairing dances. No complex setup menus—just pure Swiss-German precision.")}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
@@ -101,7 +103,7 @@ function HowItWorksHero() {
               href="#steps"
               className="inline-flex h-12 items-center gap-2 rounded-xl border border-divider bg-white px-5 text-[14px] font-bold text-navy shadow-xs hover:bg-surface hover:text-[#0047AD] active:scale-95 transition-all group"
             >
-              <span>See the steps</span>
+              <span>{tr("See the steps")}</span>
               <svg
                 width="16"
                 height="16"
@@ -124,7 +126,7 @@ function HowItWorksHero() {
         <div className="relative mx-auto w-full flex items-center justify-center">
           <div
             role="img"
-            aria-label="An Amortrav claim card next to a phone showing the Pair Luggage screen"
+            aria-label={tr("An Amortrav claim card next to a phone showing the Pair Luggage screen")}
             className="relative mx-auto aspect-[540/460] w-full max-w-[420px] sm:max-w-[480px] xl:max-w-[500px]"
           >
             {/* Subtle Ambient Flight Path SVG */}
@@ -161,10 +163,10 @@ function HowItWorksHero() {
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-[#E8ECF2] pb-1.5">
                   <span className="text-[11px] sm:text-xs font-bold tracking-tight text-[#0B1B3D]">
-                    Pair Luggage
+                    {tr("Pair Luggage")}
                   </span>
                   <span className="rounded-full bg-[#2A4BD7]/10 px-2 py-0.5 text-[8px] sm:text-[9.5px] font-bold text-[#2A4BD7] whitespace-nowrap">
-                    Step 2 of 3
+                    {tr("Step 2 of 3")}
                   </span>
                 </div>
 
@@ -172,7 +174,7 @@ function HowItWorksHero() {
                 <div className="flex flex-col gap-2 my-auto">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[8.5px] sm:text-[9.5px] font-mono font-bold tracking-wider text-[#4A5266] uppercase">
-                      Case Serial Number
+                      {tr("Case Serial Number")}
                     </span>
                     <div className="rounded-lg border border-[#DCE1EA] bg-white px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#0B1B3D]">
                       AMT-C055-80F3A1
@@ -181,7 +183,7 @@ function HowItWorksHero() {
 
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[8.5px] sm:text-[9.5px] font-mono font-bold tracking-wider text-[#4A5266] uppercase">
-                      Encrypted Claim Code
+                      {tr("Encrypted Claim Code")}
                     </span>
                     <div className="rounded-lg border border-[#0B1B3D] bg-white px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#0B1B3D]">
                       7KQ2-••••••••
@@ -194,7 +196,7 @@ function HowItWorksHero() {
                       <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
                     </svg>
                     <span className="truncate uppercase font-mono font-semibold text-[8px]">
-                      Cryptographically verified
+                      {tr("Cryptographically verified")}
                     </span>
                   </div>
                 </div>
@@ -204,7 +206,7 @@ function HowItWorksHero() {
                   type="button"
                   className="w-full rounded-lg bg-[#0B1B3D] py-2 text-center text-[10px] sm:text-[11px] font-bold text-white shadow-xs hover:bg-[#0047AD] transition-colors"
                 >
-                  Add to My Account
+                  {tr("Add to My Account")}
                 </button>
               </div>
 
@@ -228,13 +230,13 @@ function HowItWorksHero() {
                   </span>
                 </div>
                 <span className="text-[8px] sm:text-[9px] font-mono font-medium text-[#A9B6D3] uppercase tracking-wider">
-                  Claim Card
+                  {tr("Claim Card")}
                 </span>
               </div>
 
               <div className="flex flex-col gap-0.5">
                 <span className="text-[7.5px] sm:text-[8.5px] font-mono text-[#A9B6D3] uppercase tracking-wider">
-                  Unique Serial
+                  {tr("Unique Serial")}
                 </span>
                 <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider text-white">
                   AMT-C055-80F3A1
@@ -272,19 +274,20 @@ function HalfPhoneMockup({
 
 function Steps() {
   const [flightSafe, setFlightSafe] = useState(true);
+  const { tr } = useI18n();
 
   return (
     <section id="steps" className="scroll-mt-24 flex flex-col gap-8 pt-8 pb-16 xl:gap-10 xl:py-20 border-t border-divider">
       <div className="flex flex-col gap-3">
         <span className="flex items-center gap-3 text-xs font-semibold tracking-wider text-[#2A4BD7] uppercase">
           <span aria-hidden="true" className="h-[2px] w-6 bg-[#2A4BD7]" />
-          The steps
+          {tr("The steps")}
         </span>
         <h2 className="text-3xl font-semibold tracking-tight text-[#0B1B3D] sm:text-4xl xl:text-[42px]">
-          From the box to the airport.
+          {tr("From the box to the airport.")}
         </h2>
         <p className="max-w-lg text-base text-[#4A5266]">
-          Three simple steps to effortless ownership, permanent security, and flight compliance.
+          {tr("Three simple steps to effortless ownership, permanent security, and flight compliance.")}
         </p>
       </div>
 
@@ -294,10 +297,10 @@ function Steps() {
           <div className="flex flex-col gap-3 xl:max-w-[480px]">
             <span className="font-mono text-xs font-bold tracking-wider text-[#2A4BD7]">01</span>
             <div className="flex items-center gap-3">
-              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">Unbox</h3>
+              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">{tr("Unbox")}</h3>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              Every bag ships with an engraved serialized claim card. The one-time cryptographic code hides securely under a scratch strip.
+              {tr("Every bag ships with an engraved serialized claim card. The one-time cryptographic code hides securely under a scratch strip.")}
             </p>
           </div>
 
@@ -311,10 +314,10 @@ function Steps() {
                   height={23}
                   className="h-4.5 sm:h-5 w-auto object-contain brightness-0 invert"
                 />
-                <span className="text-[10px] sm:text-[11px] font-mono font-medium text-[#A9B6D3]">Claim card</span>
+                <span className="text-[10px] sm:text-[11px] font-mono font-medium text-[#A9B6D3]">{tr("Claim card")}</span>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="text-[9px] font-mono text-[#A9B6D3] uppercase">Serial</span>
+                <span className="text-[9px] font-mono text-[#A9B6D3] uppercase">{tr("Serial")}</span>
                 <span className="font-mono text-xs sm:text-sm tracking-wide text-white">AMT-C055-00F3A1</span>
                 <div className="mt-1.5 sm:mt-2 h-4 sm:h-5 rounded bg-[repeating-linear-gradient(135deg,#2B4479_0_6px,#1A2F60_6px_12px)] shadow-inner" />
               </div>
@@ -327,10 +330,10 @@ function Steps() {
           <div className="flex flex-col gap-3 xl:max-w-[480px] xl:pb-8">
             <span className="font-mono text-xs font-bold tracking-wider text-[#2A4BD7]">02</span>
             <div className="flex items-center gap-3">
-              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">Pair</h3>
+              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">{tr("Pair")}</h3>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              Sign in with your account and enter both serial and code. The bag is permanently yours, and the setup key is deactivated forever.
+              {tr("Sign in with your account and enter both serial and code. The bag is permanently yours, and the setup key is deactivated forever.")}
             </p>
           </div>
 
@@ -338,19 +341,19 @@ function Steps() {
             <HalfPhoneMockup>
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between border-b border-[#E4E7EE] pb-2.5">
-                  <span className="text-sm font-bold tracking-tight text-[#0B1B3D]">Claim a bag</span>
+                  <span className="text-sm font-bold tracking-tight text-[#0B1B3D]">{tr("Claim a bag")}</span>
                   <span className="rounded-full bg-[#EEF2FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#2A4BD7]">
-                    Pairing
+                    {tr("Pairing")}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1 pt-0.5">
-                  <span className="text-[11px] font-medium text-[#5A6377]">Serial number</span>
+                  <span className="text-[11px] font-medium text-[#5A6377]">{tr("Serial number")}</span>
                   <span className="rounded-xl border border-[#DCE1EA] bg-[#F6F7F9] px-3.5 py-2 font-mono text-xs font-medium text-[#0B1B3D]">
                     AMT-C055-00F3A1
                   </span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-[11px] font-medium text-[#5A6377]">Claim code</span>
+                  <span className="text-[11px] font-medium text-[#5A6377]">{tr("Claim code")}</span>
                   <span className="rounded-xl border border-[#DCE1EA] bg-[#F6F7F9] px-3.5 py-2 font-mono text-xs font-medium tracking-wider text-[#0B1B3D]">
                     7KQ2-9XHM-4RTA
                   </span>
@@ -358,7 +361,7 @@ function Steps() {
                 <div className="mt-1 flex items-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E3F5EA] px-3 py-1.5 text-xs font-semibold text-[#11683B]">
                     <Check className="size-3.5 stroke-[3]" />
-                    Paired to you
+                    {tr("Paired to you")}
                   </span>
                 </div>
               </div>
@@ -371,13 +374,13 @@ function Steps() {
           <div className="flex flex-col gap-3 xl:max-w-[480px] xl:pb-8">
             <span className="font-mono text-xs font-bold tracking-wider text-[#2A4BD7]">03</span>
             <div className="flex items-center gap-3">
-              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">Fly</h3>
+              <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">{tr("Fly")}</h3>
               <span className="rounded-full bg-blue-pale px-3 py-0.5 text-xs font-semibold text-brand">
-                Flight-Safe
+                {tr("Flight-Safe")}
               </span>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              Switch to flight-safe at the departure gate. Cellular and wireless radios sleep automatically until you touch down.
+              {tr("Switch to flight-safe at the departure gate. Cellular and wireless radios sleep automatically until you touch down.")}
             </p>
           </div>
 
@@ -388,7 +391,7 @@ function Steps() {
                   <span className="text-sm font-bold tracking-tight text-[#0B1B3D]">Cabin 55</span>
                   <span className={`flex items-center gap-1.5 text-[11px] font-semibold ${flightSafe ? "text-[#11683B]" : "text-mid"}`}>
                     <span className={`size-2 rounded-full ${flightSafe ? "bg-[#11683B] animate-pulse" : "bg-mid/40"}`} />
-                    {flightSafe ? "Flight-Safe On" : "Standby Active"}
+                    {flightSafe ? tr("Flight-Safe On") : tr("Standby Active")}
                   </span>
                 </div>
 
@@ -399,7 +402,7 @@ function Steps() {
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/10">
                         <Plane className="size-4 text-white" />
                       </span>
-                      <span className="text-sm font-bold text-white">Flight-safe</span>
+                      <span className="text-sm font-bold text-white">{tr("Flight-safe")}</span>
                     </div>
 
                     {/* Interactive Switch */}
@@ -407,7 +410,7 @@ function Steps() {
                       type="button"
                       role="switch"
                       aria-checked={flightSafe}
-                      aria-label="Toggle flight-safe mode"
+                      aria-label={tr("Toggle flight-safe mode")}
                       onClick={() => setFlightSafe(!flightSafe)}
                       className={`relative h-6 w-11 rounded-full p-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-sky ${
                         flightSafe ? "bg-[#4a91f2]" : "bg-white/20"
@@ -421,13 +424,13 @@ function Steps() {
                     </button>
                   </div>
                   <span className="text-[11px] text-[#A9B6D3]">
-                    {flightSafe ? "Radios sleeping until you land." : "Cellular & GPS tracking online."}
+                    {flightSafe ? tr("Radios sleeping until you land.") : tr("Cellular & GPS tracking online.")}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between rounded-xl bg-[#F6F7F9] px-3.5 py-2 text-xs text-[#5A6377]">
-                  <span>Status</span>
-                  <span className="font-semibold text-[#11683B]">FAA & ICAO Compliant</span>
+                  <span>{tr("Status")}</span>
+                  <span className="font-semibold text-[#11683B]">{tr("FAA & ICAO Compliant")}</span>
                 </div>
               </div>
             </HalfPhoneMockup>
@@ -486,18 +489,19 @@ const HOOD_POINTS = [
 ];
 
 function UnderTheHood() {
+  const { tr } = useI18n();
   return (
     <section className="flex flex-col gap-8 border-t border-divider py-12 xl:py-20">
       <div className="flex flex-col gap-3">
         <span className="flex items-center gap-3 text-xs font-semibold tracking-wider text-[#2A4BD7] uppercase">
           <span aria-hidden="true" className="h-[2px] w-6 bg-[#2A4BD7]" />
-          Under the hood
+          {tr("Under the hood")}
         </span>
         <h2 className="text-3xl font-semibold tracking-tight text-[#0B1B3D] sm:text-4xl xl:text-[42px]">
-          Built so the bag stays yours.
+          {tr("Built so the bag stays yours.")}
         </h2>
         <p className="max-w-lg text-base text-[#4A5266]">
-          Zero-knowledge cryptographic security engineered directly into the hardware and pairing protocol.
+          {tr("Zero-knowledge cryptographic security engineered directly into the hardware and pairing protocol.")}
         </p>
       </div>
 
@@ -522,8 +526,8 @@ function UnderTheHood() {
                 {pt.icon}
               </svg>
             </div>
-            <h3 className="text-lg font-bold tracking-tight text-[#0B1B3D]">{pt.title}</h3>
-            <p className="text-base font-normal leading-relaxed text-[#4A5266]">{pt.text}</p>
+            <h3 className="text-lg font-bold tracking-tight text-[#0B1B3D]">{tr(pt.title)}</h3>
+            <p className="text-base font-normal leading-relaxed text-[#4A5266]">{tr(pt.text)}</p>
           </div>
         ))}
       </div>
@@ -532,15 +536,16 @@ function UnderTheHood() {
 }
 
 function Faq() {
+  const { tr } = useI18n();
   return (
     <section className="flex flex-col gap-6 overflow-clip rounded-3xl bg-white border border-divider p-6 sm:p-10 xl:flex-row xl:items-start xl:gap-12 xl:p-14 shadow-sm mb-12">
       <div className="flex flex-col gap-2 xl:w-[400px] xl:shrink-0">
-        <span className="text-xs font-mono font-bold tracking-wider text-[#2A4BD7] uppercase">Support & Questions</span>
+        <span className="text-xs font-mono font-bold tracking-wider text-[#2A4BD7] uppercase">{tr("Support & Questions")}</span>
         <h2 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">
-          Questions people actually ask
+          {tr("Questions people actually ask")}
         </h2>
         <p className="text-sm text-[#4A5266] mt-1">
-          Everything you need to know about the claim card, pairing, and second-hand transfers.
+          {tr("Everything you need to know about the claim card, pairing, and second-hand transfers.")}
         </p>
       </div>
       <FaqList items={FAQ} initialOpen={0} className="xl:min-w-0 xl:flex-1" />

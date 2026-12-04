@@ -2,8 +2,10 @@
 
 import React, { useRef, useState } from "react";
 import { Play, Pause, Volume2, VolumeX, Maximize } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export default function StoryFilmPlayer() {
+  const { tr } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -93,14 +95,14 @@ export default function StoryFilmPlayer() {
         <button
           type="button"
           onClick={togglePlay}
-          aria-label="Play AMORTRAV Company Story Film"
+          aria-label={tr("Play AMORTRAV Company Story Film")}
           className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-navy-deep/35 transition-colors hover:bg-navy-deep/25"
         >
           <span className="flex size-16 items-center justify-center rounded-full bg-white text-navy shadow-lifted transition-transform duration-300 group-hover:scale-108">
             <Play className="ml-1 size-6 fill-navy" />
           </span>
           <span className="rounded-full bg-navy/80 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-            {hasStarted ? "Resume Brand Story" : "Watch Our Story Film"}
+            {hasStarted ? tr("Resume Brand Story") : tr("Watch Our Story Film")}
           </span>
         </button>
       )}
@@ -120,7 +122,7 @@ export default function StoryFilmPlayer() {
               <button
                 type="button"
                 onClick={togglePlay}
-                aria-label={isPlaying ? "Pause film" : "Play film"}
+                aria-label={isPlaying ? tr("Pause film") : tr("Play film")}
                 className="flex size-8 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white hover:text-navy transition-colors"
               >
                 {isPlaying ? <Pause className="size-3.5" /> : <Play className="ml-0.5 size-3.5" />}
@@ -128,7 +130,7 @@ export default function StoryFilmPlayer() {
               <button
                 type="button"
                 onClick={toggleMute}
-                aria-label={isMuted ? "Unmute" : "Mute"}
+                aria-label={isMuted ? tr("Unmute") : tr("Mute")}
                 className="flex size-8 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white hover:text-navy transition-colors"
               >
                 {isMuted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
@@ -141,7 +143,7 @@ export default function StoryFilmPlayer() {
             <button
               type="button"
               onClick={toggleFullscreen}
-              aria-label="Fullscreen"
+              aria-label={tr("Fullscreen")}
               className="flex size-8 items-center justify-center rounded-full bg-white/15 hover:bg-white hover:text-navy transition-colors"
             >
               <Maximize className="size-3.5" />

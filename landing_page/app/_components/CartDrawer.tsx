@@ -16,7 +16,7 @@ export default function CartDrawer({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   const { formatPrice, currency } = useRegion();
   const { cart, totalItems, subtotalMinor, addToCart, removeFromCart, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -51,14 +51,14 @@ export default function CartDrawer({
       if (res.ok) {
         setOrderConfirmation({
           id: data.order_id || "AMR-" + Math.floor(100000 + Math.random() * 900000),
-          message: data.message || "Your pre-order has been secured!",
+          message: data.message || tr("Your pre-order has been secured!"),
         });
         clearCart();
       } else {
-        alert(data.error || "Unable to proceed to checkout.");
+        alert(data.error || tr("Unable to proceed to checkout."));
       }
     } catch {
-      alert("Network error connecting to checkout.");
+      alert(tr("Network error connecting to checkout."));
     } finally {
       setIsSubmitting(false);
     }
@@ -83,9 +83,9 @@ export default function CartDrawer({
               href="/shop"
               onClick={onClose}
               className="inline-flex items-center gap-1 rounded-full bg-blue-pale/80 hover:bg-blue-pale px-2.5 py-1 text-[11px] font-bold text-brand transition-colors uppercase tracking-wider font-mono"
-              title="Browse Full Shop Collection"
+              title={tr("Browse Full Shop Collection")}
             >
-              <span>Shop</span>
+              <span>{tr("Shop")}</span>
               <ArrowUpRight className="size-3" />
             </Link>
             <button
@@ -106,13 +106,13 @@ export default function CartDrawer({
               <div className="flex size-16 items-center justify-center rounded-full bg-success/10 text-success">
                 <CheckCircle2 className="size-10" />
               </div>
-              <h3 className="text-h3 font-bold text-navy">Reservation Confirmed!</h3>
-              <p className="text-body-m text-mid">{orderConfirmation.message}</p>
+              <h3 className="text-h3 font-bold text-navy">{tr("Reservation Confirmed!")}</h3>
+              <p className="text-body-m text-mid">{tr(orderConfirmation.message)}</p>
               <div className="rounded-2xl border border-line bg-surface p-4 font-mono text-caption text-navy">
-                Reference ID: <span className="font-bold text-brand">{orderConfirmation.id}</span>
+                {tr("Reference ID:")} <span className="font-bold text-brand">{orderConfirmation.id}</span>
               </div>
               <p className="max-w-xs text-[13px] text-mid">
-                We have reserved your bag from the initial production run. You will receive updates as shipping dates approach.
+                {tr("We have reserved your bag from the initial production run. You will receive updates as shipping dates approach.")}
               </p>
               <Link
                 href="/shop"
@@ -160,14 +160,14 @@ export default function CartDrawer({
                     <div className="flex flex-1 flex-col justify-between min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-caption font-bold text-navy truncate">{item.name}</h4>
+                          <h4 className="text-caption font-bold text-navy truncate">{tr(item.name)}</h4>
                           <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                             <span className="rounded-full bg-navy/5 border border-navy/10 px-2 py-0.5 text-[10px] font-semibold text-navy">
-                              {item.selectedSize}
+                              {tr(item.selectedSize)}
                             </span>
                             {item.selectedMaterial && (
                               <span className="rounded-full bg-brand/10 border border-brand/20 px-2 py-0.5 text-[10px] font-semibold text-brand">
-                                {item.selectedMaterial}
+                                {tr(item.selectedMaterial)}
                               </span>
                             )}
                             <div className="flex items-center gap-1 text-[11px] text-mid">
@@ -175,7 +175,7 @@ export default function CartDrawer({
                                 className="size-2.5 rounded-full border border-black/20 shrink-0 shadow-xs"
                                 style={{ backgroundColor: item.selectedColorHex }}
                               />
-                              <span className="truncate max-w-[110px]">{item.selectedColorName}</span>
+                              <span className="truncate max-w-[110px]">{tr(item.selectedColorName)}</span>
                             </div>
                           </div>
                         </div>
@@ -183,7 +183,7 @@ export default function CartDrawer({
                           type="button"
                           onClick={() => removeFromCart(sku)}
                           className="p-1 text-mid/60 hover:text-danger transition-colors shrink-0"
-                          title="Remove item"
+                          title={tr("Remove item")}
                         >
                           <Trash2 className="size-4" />
                         </button>
@@ -228,7 +228,7 @@ export default function CartDrawer({
             </div>
             <div className="mb-4 flex items-center gap-2 rounded-xl bg-blue-pale/60 p-2.5 text-[12px] text-brand">
               <ShieldCheck className="size-4 shrink-0" />
-              <span>Complimentary worldwide priority delivery & Lifetime Functional Guarantee (Free Repairs Anytime) included.</span>
+              <span>{tr("Complimentary worldwide priority delivery & Lifetime Functional Guarantee (Free Repairs Anytime) included.")}</span>
             </div>
             <button
               type="button"
@@ -236,7 +236,7 @@ export default function CartDrawer({
               onClick={handleCheckout}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy py-3.5 text-caption font-bold text-white transition-colors hover:bg-navy-deep disabled:opacity-50"
             >
-              <span>{isSubmitting ? "Securing Reservation..." : t("shop.checkout", "Check out")}</span>
+              <span>{isSubmitting ? tr("Securing Reservation...") : t("shop.checkout", "Check out")}</span>
               <ArrowRight className="size-4" />
             </button>
             <Link

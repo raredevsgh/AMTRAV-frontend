@@ -1,18 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
 
 const MODES = ["Normal", "Economy", "Flight safe", "Backup", "Recovery sync"] as const;
 
-// Figma "Power modes" (2045:1428): single-select picker. Tapping a chip selects it.
-// The Features page shows "Flight safe" selected.
 export default function PowerModes() {
+  const { tr } = useI18n();
   const [mode, setMode] = useState<(typeof MODES)[number]>("Flight safe");
 
   return (
     <div
       role="radiogroup"
-      aria-label="Power mode preview"
+      aria-label={tr("Power mode preview")}
       className="flex min-h-[156px] w-full shrink-0 flex-wrap content-center items-center gap-2 rounded-[20px] bg-surface p-4"
       onKeyDown={(event) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
@@ -35,7 +35,7 @@ export default function PowerModes() {
             mode === m ? "bg-brand text-white" : "bg-white text-mid hover:text-navy"
           }`}
         >
-          {m}
+          {tr(m)}
         </button>
       ))}
     </div>

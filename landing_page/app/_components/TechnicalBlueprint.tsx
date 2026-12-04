@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Plane, Check, Scale, Compass } from "lucide-react";
 import { ShopProduct } from "@/lib/shop";
 import AirlineMatrixModal from "./AirlineMatrixModal";
+import { useI18n } from "@/lib/i18n";
 
 interface TechnicalBlueprintProps {
   product?: ShopProduct;
@@ -12,6 +13,7 @@ interface TechnicalBlueprintProps {
 type SilhouetteTab = "cabin" | "checkin" | "both";
 
 export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps) {
+  const { tr } = useI18n();
   const defaultSilhouette: SilhouetteTab =
     product?.sizeCategory === "Check-In"
       ? "checkin"
@@ -111,18 +113,18 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-brand font-bold">
-              Engineering Specifications
+              {tr("Engineering Specifications")}
             </span>
             <span className="size-1 rounded-full bg-divider" />
             <span className="text-[11px] font-mono text-mid uppercase">
-              Swiss-German Precision
+              {tr("Swiss-German Precision")}
             </span>
           </div>
           <h2 className="mt-1 text-h2-m font-bold text-navy md:text-h2">
-            Size, Weight & Technical Geometry
+            {tr("Size, Weight & Technical Geometry")}
           </h2>
           <p className="mt-1 max-w-xl text-small text-mid">
-            Exact tolerances measured with wheels and handle retracted in accordance with IATA airline guidelines.
+            {tr("Exact tolerances measured with wheels and handle retracted in accordance with IATA airline guidelines.")}
           </p>
         </div>
 
@@ -147,7 +149,7 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
                     : "text-mid hover:text-navy"
                 }`}
               >
-                {tab.label}
+                {tr(tab.label)}
               </button>
             ))}
           </div>
@@ -161,7 +163,7 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
                 isMetric ? "bg-navy text-white shadow-xs" : "text-mid hover:text-navy"
               }`}
             >
-              Metric
+              {tr("Metric")}
             </button>
             <button
               type="button"
@@ -170,7 +172,7 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
                 !isMetric ? "bg-navy text-white shadow-xs" : "text-mid hover:text-navy"
               }`}
             >
-              Imperial
+              {tr("Imperial")}
             </button>
           </div>
         </div>
@@ -184,11 +186,11 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
             <div className="flex items-center gap-2">
               <Compass className="size-4 text-brand" />
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-navy">
-                CAD Orthogonal Projection
+                {tr("CAD Orthogonal Projection")}
               </span>
             </div>
             <span className="font-mono text-[11px] font-semibold text-sky bg-navy px-2 py-0.5 rounded-full">
-              Scale 1:10
+              {tr("Scale 1:10")}
             </span>
           </div>
 
@@ -378,11 +380,11 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
           {/* Bottom Callout & Compliance Badge */}
           <div className="flex flex-col gap-2 border-t border-divider/60 pt-3 text-[11.5px]">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-mid">Telescopic Extension:</span>
+              <span className="font-mono text-mid">{tr("Telescopic Extension:")}</span>
               <span className="font-mono font-semibold text-navy">105 cm / 41.3 in</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-mono text-mid">Ground Clearance:</span>
+              <span className="font-mono text-mid">{tr("Ground Clearance:")}</span>
               <span className="font-mono font-semibold text-navy">5.5 cm (Lisof 360°)</span>
             </div>
           </div>
@@ -394,38 +396,38 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div className="rounded-2xl border border-divider bg-white p-4.5 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-mid block mb-1">
-                External Dimensions
+                {tr("External Dimensions")}
               </span>
               <span className="text-lead font-bold font-mono text-navy block">
                 {measurementStr}
               </span>
               <span className="text-[11px] text-mid mt-1 block">
-                {isMetric ? `Linear: ${currentSpec.linearSumCm} cm` : `Linear: ${currentSpec.linearSumIn} in`}
+                {isMetric ? `${tr("Linear:")} ${currentSpec.linearSumCm} cm` : `${tr("Linear:")} ${currentSpec.linearSumIn} in`}
               </span>
             </div>
 
             <div className="rounded-2xl border border-divider bg-white p-4.5 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-mid block mb-1">
-                Net Tare Weight
+                {tr("Net Tare Weight")}
               </span>
               <span className="text-lead font-bold font-mono text-navy block">
                 {weightStr}
               </span>
               <span className="text-[11px] text-brand font-semibold mt-1 block flex items-center gap-1">
                 <Scale className="size-3" />
-                TRACE Core Calibrated
+                {tr("TRACE Core Calibrated")}
               </span>
             </div>
 
             <div className="rounded-2xl border border-divider bg-white p-4.5 shadow-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-mid block mb-1">
-                Packing Volume
+                {tr("Packing Volume")}
               </span>
               <span className="text-lead font-bold font-mono text-navy block">
                 {volumeStr}
               </span>
               <span className="text-[11px] text-mid mt-1 block">
-                {currentSpec.subtitle.split("·")[1]?.trim() || "Multi-day capacity"}
+                {tr(currentSpec.subtitle.split("·")[1]?.trim() || "Multi-day capacity")}
               </span>
             </div>
           </div>
@@ -433,46 +435,46 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
           {/* Detailed Engineering Specifications Table */}
           <div className="rounded-2xl border border-divider bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-3">
             <h3 className="text-caption font-mono uppercase tracking-wider text-navy font-bold border-b border-divider/70 pb-2.5">
-              Material & Hardware Architecture
+              {tr("Material & Hardware Architecture")}
             </h3>
 
             <div className="divide-y divide-divider/60 text-[13px]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Shell Composition</span>
-                <span className="font-semibold text-navy sm:text-right">{currentSpec.shellMaterial}</span>
+                <span className="text-mid font-medium shrink-0">{tr("Shell Composition")}</span>
+                <span className="font-semibold text-navy sm:text-right">{tr(currentSpec.shellMaterial)}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Wheel System</span>
-                <span className="font-semibold text-navy sm:text-right">{currentSpec.wheelSystem}</span>
+                <span className="text-mid font-medium shrink-0">{tr("Wheel System")}</span>
+                <span className="font-semibold text-navy sm:text-right">{tr(currentSpec.wheelSystem)}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Locking System</span>
-                <span className="font-semibold text-navy sm:text-right">{currentSpec.lockSystem}</span>
+                <span className="text-mid font-medium shrink-0">{tr("Locking System")}</span>
+                <span className="font-semibold text-navy sm:text-right">{tr(currentSpec.lockSystem)}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Handle Engineering</span>
-                <span className="font-semibold text-navy sm:text-right">{currentSpec.handle}</span>
+                <span className="text-mid font-medium shrink-0">{tr("Handle Engineering")}</span>
+                <span className="font-semibold text-navy sm:text-right">{tr(currentSpec.handle)}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Digital Intelligence</span>
-                <span className="font-semibold text-brand font-mono text-[12px] sm:text-right">{currentSpec.sensor}</span>
+                <span className="text-mid font-medium shrink-0">{tr("Digital Intelligence")}</span>
+                <span className="font-semibold text-brand font-mono text-[12px] sm:text-right">{tr(currentSpec.sensor)}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2 gap-1">
-                <span className="text-mid font-medium shrink-0">Airline Clearance</span>
+                <span className="text-mid font-medium shrink-0">{tr("Airline Clearance")}</span>
                 <span className="font-bold text-emerald-600 flex items-center gap-1.5 sm:text-right">
                   <Check className="size-3.5 stroke-[3] shrink-0" />
-                  {currentSpec.iataStatus}
+                  {tr(currentSpec.iataStatus)}
                 </span>
               </div>
             </div>
 
             <p className="text-[11px] text-mid italic pt-1">
-              * Measurements include handles and silent-run wheels in strict conformance with International Air Transport Association (IATA) guidelines.
+              {tr("* Measurements include handles and silent-run wheels in strict conformance with International Air Transport Association (IATA) guidelines.")}
             </p>
           </div>
 
@@ -484,10 +486,10 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
               </div>
               <div>
                 <span className="text-small font-bold text-navy block">
-                  Global Airline Compatibility
+                  {tr("Global Airline Compatibility")}
                 </span>
                 <span className="text-[12px] text-mid block">
-                  Verify dimensional compatibility with 50+ airlines (Lufthansa, BA, SAS, Delta, etc.)
+                  {tr("Verify dimensional compatibility with 50+ airlines (Lufthansa, BA, SAS, Delta, etc.)")}
                 </span>
               </div>
             </div>
@@ -497,7 +499,7 @@ export default function TechnicalBlueprint({ product }: TechnicalBlueprintProps)
               onClick={() => setMatrixOpen(true)}
               className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
-              <span>Inspect Matrix (50+ Airlines)</span>
+              <span>{tr("Inspect Matrix (50+ Airlines)")}</span>
             </button>
           </div>
         </div>

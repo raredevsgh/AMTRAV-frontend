@@ -318,7 +318,7 @@ function Explore() {
             <p className={`text-body-m xl:text-body ${dark ? "text-blue-pale" : "text-mid"}`}>{text}</p>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (
-                <Tag key={tag} label={tag} tone={dark ? "navy" : "light"} />
+                <Tag key={tag} label={t(`tag.${tag}`, tag)} tone={dark ? "navy" : "light"} />
               ))}
             </div>
             <div className="hidden flex-1 xl:block" />

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Coins, ChevronDown, Check, RefreshCw, Calculator, Search } from "lucide-react";
 import { useRegion } from "@/lib/region";
+import { useI18n } from "@/lib/i18n";
 
 export default function CurrencySwitcher({
   className = "",
@@ -22,6 +23,7 @@ export default function CurrencySwitcher({
     rateVsUsd,
     syncLiveRates,
   } = useRegion();
+  const { tr } = useI18n();
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -80,7 +82,7 @@ export default function CurrencySwitcher({
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label={`Current currency ${currency.code}. Click to open real-time currency converter.`}
+        aria-label={tr("Current currency {code}. Click to open real-time currency converter.", { code: currency.code })}
         className={`flex h-9 items-center gap-1.5 rounded-full px-2.5 sm:px-3 text-caption font-semibold backdrop-blur-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky active:scale-95 ${
           isNegative
             ? "border border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 shadow-xs"
@@ -107,7 +109,7 @@ export default function CurrencySwitcher({
       {isOpen && (
         <div
           role="dialog"
-          aria-label="Real-time currency converter"
+          aria-label={tr("Real-time currency converter")}
           className={`absolute right-0 z-50 ${
             direction === "up" ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right"
           } w-[300px] sm:w-[400px] max-w-[90vw] rounded-3xl border border-divider bg-white p-4 sm:p-5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 text-navy`}
@@ -120,10 +122,10 @@ export default function CurrencySwitcher({
               </div>
               <div>
                 <h3 className="text-caption font-bold text-navy">
-                  Real-Time Currency & Forex
+                  {tr("Real-Time Currency & Forex")}
                 </h3>
                 <p className="text-[11px] font-mono text-mid">
-                  1 USD = {rateVsUsd} {currency.code} · Live
+                  {tr("1 USD = {rate} {code} · Live", { rate: String(rateVsUsd), code: currency.code })}
                 </p>
               </div>
             </div>
@@ -131,7 +133,7 @@ export default function CurrencySwitcher({
             <button
               type="button"
               onClick={handleRefresh}
-              title="Refresh live market exchange rates"
+              title={tr("Refresh live market exchange rates")}
               className="flex size-7 items-center justify-center rounded-full border border-divider bg-surface text-mid hover:text-navy hover:bg-white transition-all active:scale-90"
             >
               <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin text-brand" : ""}`} />
@@ -142,17 +144,17 @@ export default function CurrencySwitcher({
           <div className="my-3 rounded-2xl bg-surface/80 border border-divider p-3.5">
             <div className="flex items-center justify-between mb-2">
               <span className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-mid">
-                <Calculator className="size-3 text-brand" /> Live Converter Tool
+                <Calculator className="size-3 text-brand" /> {tr("Live Converter Tool")}
               </span>
               <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                Live Rates Active
+                {tr("Live Rates Active")}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 items-center">
               {/* Input: Base USD */}
               <div className="flex flex-col gap-1 rounded-xl bg-white p-2 border border-divider shadow-inner">
-                <span className="text-[10px] font-mono text-mid uppercase">USD Amount ($)</span>
+                <span className="text-[10px] font-mono text-mid uppercase">{tr("USD Amount ($)")}</span>
                 <div className="flex items-center gap-1">
                   <span className="font-mono text-sm font-bold text-navy">$</span>
                   <input
@@ -181,7 +183,7 @@ export default function CurrencySwitcher({
 
             {/* Quick Luggage Price Presets */}
             <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
-              <span className="text-[10px] text-mid shrink-0 mr-1">Presets:</span>
+              <span className="text-[10px] text-mid shrink-0 mr-1">{tr("Presets:")}</span>
               {[
                 { label: "Cabin 55", usd: "349" },
                 { label: "Check-In 68", usd: "429" },
@@ -198,7 +200,7 @@ export default function CurrencySwitcher({
                       : "border-divider bg-white text-navy hover:bg-surface"
                   }`}
                 >
-                  {p.label} (${p.usd})
+                  {tr(p.label)} (${p.usd})
                 </button>
               ))}
             </div>
@@ -211,7 +213,7 @@ export default function CurrencySwitcher({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter 24 currencies (e.g. NOK, EUR, GBP, JPY, kr)..."
+              placeholder={tr("Filter 24 currencies (e.g. NOK, EUR, GBP, JPY, kr)...")}
               className="w-full rounded-xl border border-divider bg-surface py-1.5 pl-8 pr-3 text-caption text-navy placeholder:text-mid focus:border-navy focus:bg-white focus:outline-none transition-colors"
             />
           </div>
@@ -244,7 +246,7 @@ export default function CurrencySwitcher({
                         </span>
                       </div>
                       <span className={`text-[11px] truncate max-w-[170px] ${isSelected ? "text-blue-pale" : "text-mid"}`}>
-                        {c.name}
+                        {tr(c.name)}
                       </span>
                     </div>
                   </div>
@@ -262,8 +264,8 @@ export default function CurrencySwitcher({
 
           {/* Footer note */}
           <div className="mt-3 pt-2.5 border-t border-divider flex items-center justify-between text-[11px] text-mid">
-            <span>All shop prices convert instantly</span>
-            <span className="font-semibold text-brand">Auto-Converted</span>
+            <span>{tr("All shop prices convert instantly")}</span>
+            <span className="font-semibold text-brand">{tr("Auto-Converted")}</span>
           </div>
         </div>
       )}

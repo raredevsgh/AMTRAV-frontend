@@ -5,8 +5,10 @@ import Link from "next/link";
 import { CheckCircle2, FileText, ArrowRight } from "lucide-react";
 import { withdrawalRightDoc } from "@/lib/policies";
 import LegalView from "../_components/LegalView";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function WithdrawalRightPage() {
+  const { tr } = useI18n();
   const [orderRef, setOrderRef] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -47,29 +49,30 @@ export default function WithdrawalRightPage() {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-navy/5 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-navy">
             <FileText className="size-3.5 text-brand" />
-            <span>Model Withdrawal Form</span>
+            <span>{tr("Model Withdrawal Form")}</span>
           </div>
           <h2 className="mt-3 text-h2-m font-bold text-navy sm:text-h2">
-            Submit Statutory Withdrawal Notice
+            {tr("Submit Statutory Withdrawal Notice")}
           </h2>
           <p className="mt-2 text-small text-mid">
-            Complete this form to notify Amortrav AS of your decision to withdraw from a purchase contract. We will email your prepaid insured return label within 1 business day.
+            {tr("Complete this form to notify Amortrav AS of your decision to withdraw from a purchase contract. We will email your prepaid insured return label within 1 business day.")}
           </p>
 
           {submittedRef ? (
             <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 space-y-3">
               <div className="flex items-center gap-2 text-emerald-800 font-bold text-small">
                 <CheckCircle2 className="size-5 text-emerald-600" />
-                <span>Withdrawal Notice Recorded ({submittedRef})</span>
+                <span>{tr("Withdrawal Notice Recorded")} ({submittedRef})</span>
               </div>
               <p className="text-caption text-emerald-900/80">
-                Confirmation and a complimentary DHL Express insured return label for order <strong className="font-mono">{orderRef.toUpperCase()}</strong> have been dispatched to <strong>{email}</strong>.
+                {tr("Confirmation and a complimentary DHL Express insured return label have been dispatched to your email.")}{" "}
+                <strong>{email}</strong>
               </p>
               <Link
                 href="/services/tracking?mode=return"
                 className="inline-flex items-center gap-1.5 text-caption font-semibold text-navy underline hover:text-brand"
               >
-                <span>Track return status</span>
+                <span>{tr("Track return status")}</span>
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>
@@ -77,7 +80,7 @@ export default function WithdrawalRightPage() {
             <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-caption-m font-semibold uppercase tracking-wider text-navy">
-                  Order Reference *
+                  {tr("Order Reference *")}
                 </label>
                 <input
                   type="text"
@@ -90,7 +93,7 @@ export default function WithdrawalRightPage() {
               </div>
               <div>
                 <label className="mb-1.5 block text-caption-m font-semibold uppercase tracking-wider text-navy">
-                  Date Received
+                  {tr("Date Received")}
                 </label>
                 <input
                   type="date"
@@ -101,7 +104,7 @@ export default function WithdrawalRightPage() {
               </div>
               <div>
                 <label className="mb-1.5 block text-caption-m font-semibold uppercase tracking-wider text-navy">
-                  Full Name *
+                  {tr("Full Name *")}
                 </label>
                 <input
                   type="text"
@@ -114,7 +117,7 @@ export default function WithdrawalRightPage() {
               </div>
               <div>
                 <label className="mb-1.5 block text-caption-m font-semibold uppercase tracking-wider text-navy">
-                  Order Email Address *
+                  {tr("Order Email Address *")}
                 </label>
                 <input
                   type="email"
@@ -127,13 +130,13 @@ export default function WithdrawalRightPage() {
               </div>
               <div className="sm:col-span-2">
                 <label className="mb-1.5 block text-caption-m font-semibold uppercase tracking-wider text-navy">
-                  Optional Notes
+                  {tr("Optional Notes")}
                 </label>
                 <textarea
                   rows={3}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Optional details or pickup preference..."
+                  placeholder={tr("Optional details or pickup preference...")}
                   className="w-full rounded-xl border border-divider px-4 py-2.5 text-small text-navy placeholder:text-mid focus:border-navy focus:outline-none"
                 />
               </div>
@@ -143,7 +146,7 @@ export default function WithdrawalRightPage() {
                   disabled={submitting}
                   className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3 text-caption font-bold text-white shadow-xs transition-all hover:bg-navy-deep active:scale-95 disabled:opacity-50"
                 >
-                  <span>{submitting ? "Submitting..." : "Submit Withdrawal Notice"}</span>
+                  <span>{submitting ? tr("Submitting...") : tr("Submit Withdrawal Notice")}</span>
                   <ArrowRight className="size-4" />
                 </button>
               </div>

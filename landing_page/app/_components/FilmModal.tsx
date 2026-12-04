@@ -184,7 +184,7 @@ export default function FilmModal({
                 <button
                   type="button"
                   onClick={toggleMute}
-                  aria-label={isMuted ? "Unmute" : "Mute"}
+                  aria-label={isMuted ? t("landing.unmute", "Unmute") : t("landing.mute", "Mute")}
                   className="flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-sky hover:text-navy active:scale-95"
                 >
                   {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
@@ -196,12 +196,12 @@ export default function FilmModal({
 
               <div className="flex items-center gap-3">
                 <span className="hidden sm:inline-block font-mono text-[11px] text-white/70">
-                  Concept & Brand Film
+                  {t("landing.filmLabel", "Concept & Brand Film")}
                 </span>
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  aria-label="Fullscreen"
+                  aria-label={t("landing.fullscreen", "Fullscreen")}
                   className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all"
                 >
                   <Maximize className="size-4" />

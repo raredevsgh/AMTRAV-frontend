@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, X } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
 
 interface Role {
   id: string;
@@ -59,6 +60,7 @@ const ROLES: Role[] = [
 const DEPARTMENTS = ["All", "Hardware & Telemetry", "Industrial Design", "Software & Cloud", "Atelier & Retail"] as const;
 
 export default function CareersPage() {
+  const { tr } = useI18n();
   const [filter, setFilter] = useState<string>("All");
   const [applyingRole, setApplyingRole] = useState<Role | null>(null);
   const [name, setName] = useState("");
@@ -102,31 +104,31 @@ export default function CareersPage() {
           className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Home</span>
+          <span>{tr("Back to Home")}</span>
         </Link>
         <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
           <span>/</span>
-          <span className="font-semibold text-navy">Careers</span>
+          <span className="font-semibold text-navy">{tr("Careers")}</span>
         </div>
       </div>
 
       <header className="max-w-3xl space-y-3">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-          Join AMORTRAV
+          {tr("Join AMORTRAV")}
         </span>
         <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-          Craft the future of intelligent travel.
+          {tr("Craft the future of intelligent travel.")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          Teams across Oslo, Cologne, London, Paris, New York, and Tokyo uniting industrial metallurgy, low-power wireless engineering, and atelier hospitality.
+          {tr("Teams across Oslo, Cologne, London, Paris, New York, and Tokyo uniting industrial metallurgy, low-power wireless engineering, and atelier hospitality.")}
         </p>
       </header>
 
       <section className="border-t border-divider pt-8">
         <div className="flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-center">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-            {visibleRoles.length} Open Positions
+            {visibleRoles.length} {tr("Open Positions")}
           </span>
           <div className="flex flex-wrap gap-2">
             {DEPARTMENTS.map((dept) => (
@@ -140,7 +142,7 @@ export default function CareersPage() {
                     : "border border-divider bg-white text-mid hover:text-navy"
                 }`}
               >
-                {dept}
+                {tr(dept)}
               </button>
             ))}
           </div>
@@ -154,10 +156,10 @@ export default function CareersPage() {
             >
               <div className="max-w-2xl space-y-1.5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mid">
-                  {role.department} · {role.location} · {role.type}
+                  {tr(role.department)} · {tr(role.location)} · {tr(role.type)}
                 </p>
-                <h2 className="text-h3-m font-bold text-navy">{role.title}</h2>
-                <p className="text-small text-mid leading-relaxed">{role.summary}</p>
+                <h2 className="text-h3-m font-bold text-navy">{tr(role.title)}</h2>
+                <p className="text-small text-mid leading-relaxed">{tr(role.summary)}</p>
               </div>
               <button
                 type="button"
@@ -167,7 +169,7 @@ export default function CareersPage() {
                 }}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-navy bg-white px-5 py-2 text-caption font-semibold text-navy transition-all hover:bg-navy hover:text-white"
               >
-                <span>Apply</span>
+                <span>{tr("Apply")}</span>
                 <ArrowRight className="size-3.5" />
               </button>
             </div>
@@ -185,7 +187,7 @@ export default function CareersPage() {
             <button
               type="button"
               onClick={() => setApplyingRole(null)}
-              aria-label="Close application modal"
+              aria-label={tr("Close application modal")}
               className="absolute top-5 right-5 rounded-full p-2 text-mid hover:bg-surface hover:text-navy"
             >
               <X className="size-5" />
@@ -196,29 +198,30 @@ export default function CareersPage() {
                 <div className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                   <CheckCircle2 className="size-7" />
                 </div>
-                <h3 className="text-h3-m font-bold text-navy">Application Received</h3>
+                <h3 className="text-h3-m font-bold text-navy">{tr("Application Received")}</h3>
                 <p className="text-small text-mid">
-                  Thank you, <strong>{name}</strong>. Our People team in Oslo will review your profile for <strong>{applyingRole.title}</strong> and follow up via <strong>{email}</strong>.
+                  {tr("Thank you. Our People team in Oslo will review your profile and follow up shortly.")}{" "}
+                  <strong>{email}</strong>
                 </p>
                 <button
                   type="button"
                   onClick={() => setApplyingRole(null)}
                   className="mt-2 rounded-full bg-navy px-6 py-2.5 text-caption font-bold text-white"
                 >
-                  Done
+                  {tr("Done")}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleApply} className="space-y-4">
                 <div className="pr-8">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-mid">
-                    {applyingRole.department} · {applyingRole.location}
+                    {tr(applyingRole.department)} · {tr(applyingRole.location)}
                   </span>
-                  <h3 className="mt-1 text-h3-m font-bold text-navy">{applyingRole.title}</h3>
+                  <h3 className="mt-1 text-h3-m font-bold text-navy">{tr(applyingRole.title)}</h3>
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">Full Name *</label>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">{tr("Full Name *")}</label>
                   <input
                     type="text"
                     required
@@ -229,7 +232,7 @@ export default function CareersPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">Email Address *</label>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">{tr("Email Address *")}</label>
                   <input
                     type="email"
                     required
@@ -240,7 +243,7 @@ export default function CareersPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">LinkedIn / Portfolio URL</label>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">{tr("LinkedIn / Portfolio URL")}</label>
                   <input
                     type="url"
                     value={portfolio}
@@ -250,12 +253,12 @@ export default function CareersPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">Brief Note</label>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-navy">{tr("Brief Note")}</label>
                   <textarea
                     rows={3}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder="Share a short note on your craft..."
+                    placeholder={tr("Share a short note on your craft...")}
                     className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                   />
                 </div>
@@ -265,7 +268,7 @@ export default function CareersPage() {
                     disabled={submitting}
                     className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-caption font-bold text-white hover:bg-navy-deep disabled:opacity-50"
                   >
-                    <span>{submitting ? "Submitting..." : "Submit Application"}</span>
+                    <span>{submitting ? tr("Submitting...") : tr("Submit Application")}</span>
                     <ArrowRight className="size-3.5" />
                   </button>
                 </div>

@@ -16,6 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import type * as Three from "three";
+import { useI18n } from "@/lib/i18n";
 import type { Active3DModel } from "./BagViewer";
 import {
   createInteriorOpenSuitcase,
@@ -76,6 +77,7 @@ export default function ARProjectionModal({
   metalness = 0.5,
   roughness = 0.35,
 }: ARProjectionModalProps) {
+  const { tr } = useI18n();
   const [model, setModel] = useState<ARModelType>(
     initialModel === "both" ? "both" : initialModel === "check-in" ? "check-in" : "carry-on"
   );
@@ -685,12 +687,12 @@ export default function ARProjectionModal({
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[9.5px] font-mono font-bold uppercase tracking-widest text-sky">
-                  WebAR Spatial Lens
+                  {tr("WebAR Spatial Lens")}
                 </span>
                 <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
               </div>
               <h2 className="text-[13px] sm:text-lead font-bold text-white">
-                Project Bag in Room
+                {tr("Project Bag in Room")}
               </h2>
             </div>
           </div>
@@ -744,7 +746,7 @@ export default function ARProjectionModal({
               model === "both" ? "bg-white text-navy shadow-xs font-bold" : "text-white/75 hover:text-white"
             }`}
           >
-            The Pair (Duo)
+            {tr("The Pair (Duo)")}
           </button>
         </div>
 
@@ -753,7 +755,7 @@ export default function ARProjectionModal({
           type="button"
           onClick={onClose}
           className="hidden sm:flex size-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 active:scale-95 transition-all"
-          aria-label="Close AR projection"
+          aria-label={tr("Close AR projection")}
         >
           <X className="size-5" />
         </button>
@@ -790,10 +792,10 @@ export default function ARProjectionModal({
               <div className="relative z-10 max-w-md rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md text-white mb-6">
                 <div className="flex items-center gap-2 text-sky text-caption font-bold mb-1">
                   <Smartphone className="size-4" />
-                  <span>Real-World Camera Simulation Mode</span>
+                  <span>{tr("Real-World Camera Simulation Mode")}</span>
                 </div>
                 <p className="text-[12px] text-white/80">
-                  Camera feed active in virtual testing mode. Use touch or mouse gestures to position, rotate 360° (pitch & yaw), extend the handle, and open the case directly in physical space.
+                  {tr("Camera feed active in virtual testing mode. Use touch or mouse gestures to position, rotate 360° (pitch & yaw), extend the handle, and open the case directly in physical space.")}
                 </p>
               </div>
             )}
@@ -803,7 +805,7 @@ export default function ARProjectionModal({
         {/* 360° Spherical Angle Preset Quick Selector Pill Bar */}
         <div className="absolute top-20 sm:top-24 z-30 flex items-center gap-1.5 p-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md text-white shadow-xl max-w-[95vw] overflow-x-auto">
           <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-sky px-2 hidden sm:inline">
-            360° Angle:
+            {tr("360° Angle:")}
           </span>
           {ANGLE_PRESETS.map((p) => (
             <button
@@ -816,7 +818,7 @@ export default function ARProjectionModal({
                   : "text-white/75 hover:text-white hover:bg-white/10"
               }`}
             >
-              {p.label}
+              {tr(p.label)}
             </button>
           ))}
         </div>
@@ -889,7 +891,7 @@ export default function ARProjectionModal({
               {/* Interactive Packing Simulator Presets */}
               <div className="flex flex-col gap-1.5">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-white/70">
-                  Simulate Packing Contents:
+                  {tr("Simulate Packing Contents:")}
                 </span>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                   {PACK_TIERS.map((tier) => (
@@ -906,8 +908,8 @@ export default function ARProjectionModal({
                           : "bg-white/5 text-white/80 border-white/10 hover:bg-white/15"
                       }`}
                     >
-                      <div className="text-[10px] font-bold truncate">{tier.label.split(" ")[0]}</div>
-                      <div className="text-[9px] opacity-75 font-mono">{tier.addedKg > 0 ? `+${tier.addedKg}kg` : "Tare"}</div>
+                      <div className="text-[10px] font-bold truncate">{tr(tier.label.split(" ")[0])}</div>
+                      <div className="text-[9px] opacity-75 font-mono">{tier.addedKg > 0 ? `+${tier.addedKg}kg` : tr("Tare")}</div>
                     </button>
                   ))}
                 </div>
@@ -915,7 +917,7 @@ export default function ARProjectionModal({
 
               {/* Airline Rule Comparison Selector */}
               <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[10px]">
-                <span className="font-mono text-white/60">Airline Limits:</span>
+                <span className="font-mono text-white/60">{tr("Airline Limits:")}</span>
                 <div className="flex items-center gap-1">
                   {AIRLINE_LIMITS.slice(0, 4).map((air) => (
                     <button
@@ -953,7 +955,7 @@ export default function ARProjectionModal({
             }`}
           >
             <FolderOpen className="size-3 sm:size-3.5" />
-            <span>{isCaseOpen ? "Close Interior" : "Open Case (Zip)"}</span>
+            <span>{isCaseOpen ? tr("Close Interior") : tr("Open Case (Zip)")}</span>
           </button>
 
           {/* Telescopic Handle Extension Toggle */}
@@ -967,7 +969,7 @@ export default function ARProjectionModal({
             }`}
           >
             <Maximize2 className="size-3 sm:size-3.5" />
-            <span>{isHandleExtended ? "Retract Handle" : "Extend Handle"}</span>
+            <span>{isHandleExtended ? tr("Retract Handle") : tr("Extend Handle")}</span>
           </button>
 
           {/* Digital Scale Weighing HUD Toggle with Lift Simulation */}
@@ -981,7 +983,7 @@ export default function ARProjectionModal({
             }`}
           >
             <Scale className="size-3 sm:size-3.5" />
-            <span>{isWeighingActive ? "Hide Scale" : "Weigh Bag (TRACE)"}</span>
+            <span>{isWeighingActive ? tr("Hide Scale") : tr("Weigh Bag (TRACE)")}</span>
           </button>
         </div>
 
@@ -990,7 +992,7 @@ export default function ARProjectionModal({
           {/* Scale Slider */}
           <div className="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2">
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-white/70">
-              Scale:
+              {tr("Scale:")}
             </span>
             <input
               type="range"
@@ -1006,7 +1008,7 @@ export default function ARProjectionModal({
               className="flex-1 sm:w-32 accent-sky cursor-pointer"
             />
             <span className="font-mono text-[10.5px] sm:text-[11px] font-bold text-sky shrink-0">
-              {scale === 1.0 ? "1:1 True Scale" : `${Math.round(scale * 100)}%`}
+              {scale === 1.0 ? tr("1:1 True Scale") : `${Math.round(scale * 100)}%`}
             </span>
           </div>
 
@@ -1030,7 +1032,7 @@ export default function ARProjectionModal({
               className="flex items-center gap-1 rounded-xl bg-white/10 px-3 py-1.5 text-[10.5px] sm:text-[11px] font-semibold text-white hover:bg-white/20 active:scale-95 transition-all"
             >
               <RefreshCw className="size-3" />
-              <span>Reset</span>
+              <span>{tr("Reset")}</span>
             </button>
 
             {/* Photo Shutter Button */}
@@ -1041,7 +1043,7 @@ export default function ARProjectionModal({
               className="flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-1.5 text-[10.5px] sm:text-[11px] font-bold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all disabled:opacity-50"
             >
               <Camera className="size-3.5" />
-              <span>Capture Photo</span>
+              <span>{tr("Capture Photo")}</span>
             </button>
           </div>
         </div>
@@ -1053,7 +1055,7 @@ export default function ARProjectionModal({
           <div className="relative max-w-lg w-full rounded-3xl border border-white/20 bg-[#0B1B3D] p-5 text-white shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <span className="font-mono text-caption text-sky font-bold uppercase">
-                AMORTRAV Spatial Snapshot
+                {tr("AMORTRAV Spatial Snapshot")}
               </span>
               <button
                 type="button"
@@ -1075,9 +1077,8 @@ export default function ARProjectionModal({
             <div className="flex items-center justify-between pt-1">
               <span className="text-[11px] text-white/75">
                 {model === "carry-on"
-                  ? "Cabin 55 (55 × 40 × 23 cm)"
-                  : "Check-In 68 (68 × 45 × 28 cm)"}{" "}
-                in physical room scale
+                  ? tr("Cabin 55 (55 × 40 × 23 cm) in physical room scale")
+                  : tr("Check-In 68 (68 × 45 × 28 cm) in physical room scale")}
               </span>
               <a
                 href={capturedPhotoUrl}
@@ -1085,7 +1086,7 @@ export default function ARProjectionModal({
                 className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-[12px] font-bold text-navy shadow-md hover:bg-sky transition-colors"
               >
                 <Download className="size-3.5" />
-                <span>Save Image</span>
+                <span>{tr("Save Image")}</span>
               </a>
             </div>
           </div>
