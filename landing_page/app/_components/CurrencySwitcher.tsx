@@ -175,7 +175,7 @@ export default function CurrencySwitcher({
                   <span>{currency.code} ({currency.symbol})</span>
                   <span>{rateVsUsd}x</span>
                 </div>
-                <div className="font-mono text-sm font-bold text-sky truncate">
+                <div className="font-mono text-sm font-bold text-sky [overflow-wrap:anywhere]">
                   {convertedResult.formatted}
                 </div>
               </div>
@@ -245,7 +245,7 @@ export default function CurrencySwitcher({
                           ({c.symbol})
                         </span>
                       </div>
-                      <span className={`text-[11px] truncate max-w-[170px] ${isSelected ? "text-blue-pale" : "text-mid"}`}>
+                      <span className={`max-w-[170px] text-[11px] [overflow-wrap:anywhere] ${isSelected ? "text-blue-pale" : "text-mid"}`}>
                         {tr(c.name)}
                       </span>
                     </div>

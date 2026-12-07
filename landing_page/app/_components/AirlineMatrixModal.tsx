@@ -89,7 +89,7 @@ export default function AirlineMatrixModal({ isOpen, onClose }: AirlineMatrixMod
               <h2 id="airline-modal-title" className="text-body font-bold text-navy sm:text-h3-m leading-tight">
                 {tr("Airline Hand-Luggage Compatibility Matrix")}
               </h2>
-              <p className="text-[11px] sm:text-caption text-mid line-clamp-2 mt-0.5">
+              <p className="text-[11px] sm:text-caption text-mid [overflow-wrap:anywhere] mt-0.5">
                 {tr("Compare AMTRAV Cabin 55 (55 × 40 × 23 cm) against global airline overhead bin restrictions.")}
               </p>
             </div>

@@ -31,7 +31,7 @@ export default function BrandSignupForm() {
         </label>
         <button
           type="submit"
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-brand px-6 text-sm font-medium text-white shadow-sm transition-[background-color,transform] duration-200 hover:bg-sky hover:text-navy active:scale-[0.98] sm:h-[50px] sm:px-7 sm:text-base whitespace-nowrap"
+          className="inline-flex min-h-12 max-w-full items-center justify-center rounded-xl bg-brand px-6 py-2 text-center text-sm font-medium leading-tight whitespace-normal [overflow-wrap:anywhere] text-white shadow-sm transition-[background-color,transform] duration-200 hover:bg-sky hover:text-navy active:scale-[0.98] sm:min-h-[50px] sm:px-7 sm:text-base"
         >
           {tr("Join the Experience")}
         </button>

@@ -160,7 +160,7 @@ export default function CartDrawer({
                     <div className="flex flex-1 flex-col justify-between min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-caption font-bold text-navy truncate">{tr(item.name)}</h4>
+                        <h4 className="min-w-0 text-caption font-bold text-navy [overflow-wrap:anywhere]">{tr(item.name)}</h4>
                           <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                             <span className="rounded-full bg-navy/5 border border-navy/10 px-2 py-0.5 text-[10px] font-semibold text-navy">
                               {tr(item.selectedSize)}
@@ -175,7 +175,7 @@ export default function CartDrawer({
                                 className="size-2.5 rounded-full border border-black/20 shrink-0 shadow-xs"
                                 style={{ backgroundColor: item.selectedColorHex }}
                               />
-                              <span className="truncate max-w-[110px]">{tr(item.selectedColorName)}</span>
+                              <span className="max-w-[130px] [overflow-wrap:anywhere]">{tr(item.selectedColorName)}</span>
                             </div>
                           </div>
                         </div>

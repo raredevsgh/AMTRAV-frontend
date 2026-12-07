@@ -40,7 +40,7 @@ function Hero({ onWatchFilm }: { onWatchFilm: () => void }) {
       <div className="absolute inset-0 bg-linear-to-r from-[rgba(0,31,77,0.94)] via-[rgba(0,31,77,0.82)] via-45% to-[rgba(0,31,77,0.55)]" />
 
       <div data-stagger className="relative flex w-full flex-col items-start gap-5 xl:max-w-[588px] xl:min-w-0 xl:flex-1 xl:gap-[26px]">
-        <p data-enter className="flex h-9 items-center gap-2.5 rounded-full bg-navy-deep pr-4 pl-2 text-caption-m whitespace-nowrap text-blue-pale xl:text-caption">
+        <p data-enter className="flex min-h-9 max-w-full flex-wrap items-center gap-2.5 rounded-full bg-navy-deep py-1 pr-4 pl-2 text-caption-m text-blue-pale xl:text-caption">
           <Image src="/icons/eyebrow-new.svg" alt="" width={26} height={24} />
           {t("landing.heroEyebrow", "Smart luggage, paired to your phone")}
         </p>
@@ -203,7 +203,7 @@ function Experience() {
   return (
     <section data-backdrop="blue-pale" className="flex flex-col items-center overflow-hidden max-w-full px-4 sm:px-5 py-8 xl:px-[140px] xl:py-2.5">
       <div className="flex w-full max-w-full flex-col items-center gap-6 xl:gap-8 xl:py-[66px]">
-        <div data-reveal className="flex w-full flex-col items-center gap-2 text-center xl:w-auto xl:min-w-[505px] xl:gap-5 xl:whitespace-nowrap">
+        <div data-reveal className="flex w-full min-w-0 flex-col items-center gap-2 text-center xl:w-auto xl:max-w-[505px] xl:gap-5">
           <p className="text-caption-m text-brand font-semibold uppercase xl:text-small">
             {t("landing.expEyebrow", "THE EXPERIENCE")}
           </p>

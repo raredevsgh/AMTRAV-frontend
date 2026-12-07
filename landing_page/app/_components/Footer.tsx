@@ -461,7 +461,7 @@ export default function Footer() {
         {/* Oversized wordmark, cropped cleanly by the card's bottom edge */}
         <p
           aria-hidden="true"
-          className="pointer-events-none mt-5 -mb-[0.2em] bg-linear-to-b from-blue-pale to-white bg-clip-text text-center text-[clamp(48px,17vw,232px)] leading-none font-bold tracking-[-0.05em] whitespace-nowrap text-transparent select-none xl:mt-8"
+          className="pointer-events-none mt-5 -mb-[0.2em] bg-linear-to-b from-blue-pale to-white bg-clip-text text-center text-[clamp(48px,13vw,190px)] leading-none font-bold tracking-[-0.05em] whitespace-nowrap text-transparent select-none xl:mt-8"
         >
           AMORTRAV
         </p>

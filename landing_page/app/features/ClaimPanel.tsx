@@ -19,7 +19,7 @@ export default function ClaimPanel() {
         type="button"
         aria-pressed={claimed}
         onClick={() => setClaimed(!claimed)}
-        className={`flex h-11 w-full items-center justify-center gap-2 rounded-full text-caption-m whitespace-nowrap text-white transition-[background-color,scale] duration-200 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-safe:active:scale-[0.98] xl:h-12 xl:text-caption ${
+        className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-full py-2 text-center text-caption-m whitespace-normal leading-tight text-white transition-[background-color,scale] duration-200 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-safe:active:scale-[0.98] xl:min-h-12 xl:text-caption ${
           claimed ? "bg-navy" : "bg-brand hover:bg-navy"
         }`}
       >

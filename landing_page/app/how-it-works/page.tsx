@@ -165,7 +165,7 @@ function HowItWorksHero() {
                   <span className="text-[11px] sm:text-xs font-bold tracking-tight text-[#0B1B3D]">
                     {tr("Pair Luggage")}
                   </span>
-                  <span className="rounded-full bg-[#2A4BD7]/10 px-2 py-0.5 text-[8px] sm:text-[9.5px] font-bold text-[#2A4BD7] whitespace-nowrap">
+                  <span className="max-w-[46%] rounded-full bg-[#2A4BD7]/10 px-2 py-0.5 text-center text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#2A4BD7] whitespace-normal [overflow-wrap:anywhere]">
                     {tr("Step 2 of 3")}
                   </span>
                 </div>
@@ -176,7 +176,7 @@ function HowItWorksHero() {
                     <span className="text-[8.5px] sm:text-[9.5px] font-mono font-bold tracking-wider text-[#4A5266] uppercase">
                       {tr("Case Serial Number")}
                     </span>
-                    <div className="rounded-lg border border-[#DCE1EA] bg-white px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold text-[#0B1B3D]">
+                    <div className="rounded-lg border border-[#DCE1EA] bg-white px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-bold [overflow-wrap:anywhere] text-[#0B1B3D]">
                       AMT-C055-80F3A1
                     </div>
                   </div>
@@ -195,7 +195,7 @@ function HowItWorksHero() {
                     <svg className="size-2.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
                     </svg>
-                    <span className="truncate uppercase font-mono font-semibold text-[8px]">
+                    <span className="[overflow-wrap:anywhere] uppercase font-mono font-semibold text-[8px]">
                       {tr("Cryptographically verified")}
                     </span>
                   </div>
@@ -204,7 +204,7 @@ function HowItWorksHero() {
                 {/* Action Button */}
                 <button
                   type="button"
-                  className="w-full rounded-lg bg-[#0B1B3D] py-2 text-center text-[10px] sm:text-[11px] font-bold text-white shadow-xs hover:bg-[#0047AD] transition-colors"
+                  className="w-full rounded-lg bg-[#0B1B3D] px-2 py-2 text-center text-[10px] sm:text-[11px] font-bold leading-tight whitespace-normal [overflow-wrap:anywhere] text-white shadow-xs hover:bg-[#0047AD] transition-colors"
                 >
                   {tr("Add to My Account")}
                 </button>

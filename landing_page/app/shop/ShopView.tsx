@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown } from "lucide-react";
+import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown, X, Info, ArrowRight } from "lucide-react";
 import Button from "../_components/Button";
 import ProductVideo from "../_components/ProductVideo";
 import BagViewer, { LUXURY_PALETTE_PRESETS } from "../_components/BagViewer";
@@ -27,6 +27,13 @@ import { useI18n } from "@/lib/i18n/context";
 type SizeOption = "cabin" | "checkin" | "both";
 type FilterType = "all" | "cabin" | "checkin" | "both";
 type SortOption = "top-sellers" | "price-asc" | "price-desc" | "volume";
+
+interface ProductDetailSelection {
+  product: ShopProduct;
+  colorName: string;
+  colorHex: string;
+  onPurchase: () => void;
+}
 
 interface CollectionCardData {
   tier: "essential" | "pro" | "executive" | "flagship";
@@ -68,7 +75,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   // 1. Essential (Photo 1: Midnight Black, Space Grey, Navy Blue)
   {
     tier: "essential",
-    name: "AMTRAV Essential",
+    name: "AMORTRAV Essential",
     tagline: "High-impact resilient polycarbonate with ultra-silent Multiwheels and built-in TRACE Smart Core.",
     material: "Polycarbonate",
     availableMaterials: ["Polycarbonate"],
@@ -111,7 +118,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   // 2. Pro (Photo 2: Graphite Black, Midnight Blue, Titanium Silver, Pearl White, Champagne Gold, Forest Green)
   {
     tier: "pro",
-    name: "AMTRAV Pro",
+    name: "AMORTRAV Pro",
     tagline: "Available in Aerospace Aluminium or High-Impact Polycarbonate with reinforced corners and impact verification.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
@@ -154,7 +161,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   // 3. Executive (Photo 2 swatches + Custom Palette)
   {
     tier: "executive",
-    name: "AMTRAV Executive",
+    name: "AMORTRAV Executive",
     tagline: "Obsidian anodized alloy or stealth resilient polycarbonate designed for seamless high-frequency global executive transit.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
@@ -196,7 +203,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   // 4. Flagship (Photo 2 swatches + Custom Palette)
   {
     tier: "flagship",
-    name: "AMTRAV Flagship",
+    name: "AMORTRAV Flagship",
     tagline: "Our peak engineering achievement with luxury custom milled hardware, integrated load cells, in hand-finished alloy or ultra-light resilient polycarbonate.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
@@ -237,15 +244,84 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   },
 ];
 
+type LuggageFamilyKey = "essential" | "pro" | "one" | "executive" | "flagship" | "family";
+type LuggageTypeKey = "cabin-small" | "cabin-normal" | "cabin-plus" | "checkin-medium" | "checkin-large" | "trunk" | "trunk-small" | "trunk-plus" | "trunk-xl" | "family-3" | "family-4" | "family-5" | "family-6";
+
+// Only formats with a real, purchasable product are sent to the bag grid.
+// Other requested formats go to the concierge instead of silently mapping to
+// a different size or inventing a product variant.
+const CATALOG_SIZE_BY_FORMAT: Partial<Record<LuggageTypeKey, SizeOption>> = {
+  "cabin-small": "cabin",
+  "cabin-normal": "cabin",
+  "checkin-medium": "checkin",
+};
+
+const LUGGAGE_FAMILY_LABELS: Record<LuggageFamilyKey, string> = {
+  essential: "Essential",
+  pro: "AMORTRAV Pro",
+  one: "AMORTRAV One",
+  executive: "AMORTRAV Executive",
+  flagship: "AMORTRAV Flagship",
+  family: "Family bundle",
+};
+
+const LUGGAGE_TYPE_OPTIONS: Record<"essential" | "collection" | "family", { id: LuggageTypeKey; description: string }[]> = {
+  essential: [
+    { id: "cabin-small", description: "Compact carry-on for short trips. Cabin limits vary by airline." },
+    { id: "cabin-normal", description: "Cabin 55 Smart Carry-On" },
+    { id: "checkin-medium", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
+    { id: "checkin-large", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
+    { id: "trunk", description: "Deep iconic silhouette designed for bulky gear, ski wear, and longer stays." },
+  ],
+  collection: [
+    { id: "cabin-small", description: "Compact carry-on for short trips. Cabin limits vary by airline." },
+    { id: "cabin-normal", description: "Cabin 55 Smart Carry-On" },
+    { id: "cabin-plus", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
+    { id: "checkin-medium", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
+    { id: "checkin-large", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
+    { id: "trunk-small", description: "Mid-Sized Travel · 5–8 Days" },
+    { id: "trunk-plus", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
+    { id: "trunk-xl", description: "86L large volume. Built-in weighing handle avoids excess fees." },
+  ],
+  family: [
+    { id: "family-3", description: "Complete matching travel set with bundle savings and TRACE Core included." },
+    { id: "family-4", description: "Complete matching travel set with bundle savings and TRACE Core included." },
+    { id: "family-5", description: "Complete matching travel set with bundle savings and TRACE Core included." },
+    { id: "family-6", description: "Complete matching travel set with bundle savings and TRACE Core included." },
+  ],
+};
+
+const LUGGAGE_TYPE_LABEL_PARTS: Partial<Record<LuggageTypeKey, { base: string; size?: string }>> = {
+  "cabin-small": { base: "Cabin 55", size: "Small" },
+  "cabin-normal": { base: "Cabin 55", size: "Standard" },
+  "cabin-plus": { base: "Cabin 55", size: "Plus" },
+  "checkin-medium": { base: "Check-In M", size: "Medium" },
+  "checkin-large": { base: "Check-In 76", size: "Large" },
+  trunk: { base: "Trunk" },
+  "trunk-small": { base: "Trunk", size: "Small" },
+  "trunk-plus": { base: "Trunk", size: "Plus" },
+  "trunk-xl": { base: "Trunk", size: "XL" },
+};
+
+function luggageTypeLabel(id: LuggageTypeKey, translate: (text: string, vars?: Record<string, string | number>) => string) {
+  const familySize = id.match(/^family-(\d)$/)?.[1];
+  if (familySize) return translate("Family of {count}", { count: familySize });
+  const parts = LUGGAGE_TYPE_LABEL_PARTS[id];
+  if (!parts) return translate("Luggage Type");
+  return parts.size ? `${translate(parts.base)} · ${translate(parts.size)}` : translate(parts.base);
+}
+
 function InteractiveLuggageCard({
   collection,
   onSelectForSpecs,
+  onViewDetails,
   onAddToCart,
   onReserve,
   initialSize = "cabin",
 }: {
   collection: CollectionCardData;
   onSelectForSpecs: (product: ShopProduct) => void;
+  onViewDetails: (selection: ProductDetailSelection) => void;
   onAddToCart: (compoundSku: string) => void;
   onReserve?: (product: ReservationProductProps) => void;
   initialSize?: SizeOption;
@@ -307,17 +383,39 @@ function InteractiveLuggageCard({
     document.getElementById("technical-specs")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const handleViewDetails = () => {
+    const baseSku = collection.baseSkus[selectedSize];
+    const resolved = CATALOG.find((p) => p.sku === baseSku) || CATALOG[0];
+    const sizeName = selectedSize === "both" ? "Travel Duo Set" : selectedSize === "checkin" ? "Check-In 68" : "Cabin 55";
+    onViewDetails({
+      product: {
+        ...resolved,
+        name: `${collection.name} ${sizeName}`,
+        subtitle: `${currentMaterial} · ${resolved.subtitle}`,
+        description: resolved.description,
+        price_minor: currentPrice,
+        material: currentMaterial,
+        features: collection.features,
+      },
+      colorName: activeColorName,
+      colorHex: activeColorHex,
+      onPurchase: handleReserve,
+    });
+  };
+
   return (
     <article className="group flex flex-col justify-between rounded-3xl bg-white p-4 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
       {/* Product Image Frame */}
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-surface/50 p-4 transition-colors group-hover:bg-surface/80">
-        <Image
-          src={displayImage}
-          alt={`${collection.name} in ${activeColorName}`}
-          fill
-          sizes="(min-width: 1024px) 380px, 90vw"
-          className="object-contain transition-transform duration-300 group-hover:scale-104"
-        />
+        <button type="button" onClick={handleViewDetails} className="absolute inset-0 z-0" aria-label={`${tr("Details")} ${collection.name}`}>
+          <Image
+            src={displayImage}
+            alt={`${collection.name} in ${activeColorName}`}
+            fill
+            sizes="(min-width: 1024px) 380px, 90vw"
+            className="object-contain transition-transform duration-300 group-hover:scale-104"
+          />
+        </button>
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5">
@@ -342,29 +440,29 @@ function InteractiveLuggageCard({
       <div className="flex flex-1 flex-col justify-between pt-4">
         <div>
           {/* Header & Material */}
-          <div className="flex items-start justify-between gap-2">
-            <div>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-mid">
+                <span className="max-w-full text-[11px] font-mono uppercase leading-snug tracking-wider text-mid [overflow-wrap:anywhere]">
                   {tr(currentMaterial)} {tr("Precision")}
                 </span>
                 {collection.tier === "essential" ? (
-                  <span className="rounded-full bg-navy/5 border border-navy/10 px-2 py-0.2 text-[9.5px] font-mono font-bold text-navy">
+                  <span className="max-w-full rounded-full bg-navy/5 border border-navy/10 px-2 py-0.5 text-center text-[9.5px] font-mono font-bold leading-tight text-navy [overflow-wrap:anywhere]">
                     {tr("Polycarbonate Only")}
                   </span>
                 ) : (
-                  <span className="rounded-full bg-brand/10 border border-brand/20 px-2 py-0.2 text-[9.5px] font-mono font-bold text-brand">
+                  <span className="max-w-full rounded-full bg-brand/10 border border-brand/20 px-2 py-0.5 text-center text-[9.5px] font-mono font-bold leading-tight text-brand [overflow-wrap:anywhere]">
                     {tr("Choice of Material")}
                   </span>
                 )}
               </div>
-              <h3 className="text-h3-m font-bold text-navy xl:text-[21px]">
+              <button type="button" onClick={handleViewDetails} className="max-w-full text-left text-h3-m font-bold leading-tight text-navy [overflow-wrap:anywhere] xl:text-[21px] hover:underline underline-offset-2">
                 {collection.name}
-              </h3>
+              </button>
             </div>
             <Link
               href="#3d-inspection"
-              className="flex items-center gap-1 rounded-full border border-divider px-2.5 py-1 text-[11px] font-semibold text-mid hover:text-navy hover:bg-surface transition-colors"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-divider px-2.5 py-1 text-[11px] font-semibold text-mid hover:text-navy hover:bg-surface transition-colors"
               title={tr("Examine in 3D")}
             >
               <Rotate3d className="size-3 text-brand" />
@@ -372,7 +470,7 @@ function InteractiveLuggageCard({
             </Link>
           </div>
 
-          <p className="mt-1 text-caption text-mid line-clamp-2">
+          <p className="mt-2 text-caption leading-relaxed text-mid [overflow-wrap:anywhere] [text-wrap:pretty]">
             {tr(collection.tagline)}
           </p>
 
@@ -385,7 +483,7 @@ function InteractiveLuggageCard({
               <button
                 type="button"
                 onClick={() => setSelectedSize("cabin")}
-                className={`rounded-lg py-1.5 text-center text-[11px] font-semibold transition-all ${
+                className={`min-w-0 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight whitespace-normal [overflow-wrap:anywhere] transition-all ${
                   selectedSize === "cabin"
                     ? "bg-navy text-white shadow-xs"
                     : "text-mid hover:text-navy"
@@ -396,7 +494,7 @@ function InteractiveLuggageCard({
               <button
                 type="button"
                 onClick={() => setSelectedSize("checkin")}
-                className={`rounded-lg py-1.5 text-center text-[11px] font-semibold transition-all ${
+                className={`min-w-0 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight whitespace-normal [overflow-wrap:anywhere] transition-all ${
                   selectedSize === "checkin"
                     ? "bg-navy text-white shadow-xs"
                     : "text-mid hover:text-navy"
@@ -407,7 +505,7 @@ function InteractiveLuggageCard({
               <button
                 type="button"
                 onClick={() => setSelectedSize("both")}
-                className={`rounded-lg py-1.5 text-center text-[11px] font-semibold transition-all ${
+                className={`min-w-0 rounded-lg px-1 py-1.5 text-center text-[11px] font-semibold leading-tight whitespace-normal [overflow-wrap:anywhere] transition-all ${
                   selectedSize === "both"
                     ? "bg-navy text-white shadow-xs"
                     : "text-mid hover:text-navy"
@@ -568,7 +666,7 @@ function InteractiveLuggageCard({
                     }`}
                   >
                     <span className="size-2 rounded-full" style={{ backgroundColor: p.hex }} />
-                    <span className="truncate max-w-[80px]">{tr(p.name)}</span>
+                    <span className="max-w-[100px] [overflow-wrap:anywhere]">{tr(p.name)}</span>
                   </button>
                 ))}
               </div>
@@ -585,7 +683,7 @@ function InteractiveLuggageCard({
         </div>
 
         {/* Price & Action Buttons */}
-        <div className="mt-5 flex items-center justify-between border-t border-divider/60 pt-3">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-divider/60 pt-3">
           <div>
             <span className="text-h3-m font-bold text-navy xl:text-[20px]">
               {formatPrice(currentPrice)}
@@ -593,7 +691,7 @@ function InteractiveLuggageCard({
             <span className="block text-[10px] text-mid">{tr("incl. tax & global shipping")}</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={handleSpecsClick}
@@ -604,11 +702,11 @@ function InteractiveLuggageCard({
 
             <button
               type="button"
-              onClick={handleReserve}
+              onClick={handleViewDetails}
               className="flex items-center gap-1.5 rounded-full bg-navy px-4 py-1.5 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
               <ShoppingBag className="size-3.5" />
-              <span>{tr("Reserve")}</span>
+              <span>{tr("Details")}</span>
             </button>
           </div>
         </div>
@@ -620,9 +718,11 @@ function InteractiveLuggageCard({
 function AccessoryCard({
   product,
   onAddToCart,
+  onViewDetails,
 }: {
   product: ShopProduct;
   onAddToCart: (compoundSku: string) => void;
+  onViewDetails: (selection: ProductDetailSelection) => void;
 }) {
   const { formatPrice } = useRegion();
   const { tr } = useI18n();
@@ -639,16 +739,27 @@ function AccessoryCard({
     setTimeout(() => setAddedNotice(false), 2000);
   };
 
+  const handleViewDetails = () => {
+    onViewDetails({
+      product,
+      colorName: selectedSwatch.name,
+      colorHex: selectedSwatch.color,
+      onPurchase: handleAdd,
+    });
+  };
+
   return (
     <article className="group flex flex-col justify-between rounded-3xl bg-white p-5 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
       {/* Real Product Image */}
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-white">
-        <AccessoryVisual
-          image={product.image}
-          swatchImage={selectedSwatch.image}
-          name={product.name}
-          colorName={selectedSwatch.name}
-        />
+        <button type="button" onClick={handleViewDetails} className="absolute inset-0 z-0" aria-label={`${tr("Details")} ${tr(product.name)}`}>
+          <AccessoryVisual
+            image={product.image}
+            swatchImage={selectedSwatch.image}
+            name={product.name}
+            colorName={selectedSwatch.name}
+          />
+        </button>
 
         {/* Badge */}
         {product.badge && (
@@ -666,10 +777,10 @@ function AccessoryCard({
           <span className="text-[10px] font-mono uppercase tracking-wider text-mid block">
             {tr(product.subtitle)}
           </span>
-          <h3 className="text-small font-bold text-navy leading-snug mt-0.5">
+          <button type="button" onClick={handleViewDetails} className="mt-0.5 text-left text-small font-bold text-navy leading-snug hover:underline underline-offset-2">
             {tr(product.name)}
-          </h3>
-          <p className="mt-1 text-caption text-mid line-clamp-2">
+          </button>
+          <p className="mt-1 text-caption text-mid [overflow-wrap:anywhere]">
             {tr(product.description)}
           </p>
         </div>
@@ -715,16 +826,72 @@ function AccessoryCard({
             )}
             <button
               type="button"
-              onClick={handleAdd}
+              onClick={handleViewDetails}
               className="flex items-center gap-1.5 rounded-full bg-navy px-3.5 py-1.5 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
               <ShoppingBag className="size-3.5" />
-              <span>{tr("Add to Bag")}</span>
+              <span>{tr("Details")}</span>
             </button>
           </div>
         </div>
       </div>
     </article>
+  );
+}
+
+function ProductDetailsModal({
+  selection,
+  onClose,
+}: {
+  selection: ProductDetailSelection;
+  onClose: () => void;
+}) {
+  const { tr } = useI18n();
+  const { formatPrice } = useRegion();
+  const { product } = selection;
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="product-details-title">
+      <button type="button" onClick={onClose} className="absolute inset-0 bg-ink/70 backdrop-blur-sm" aria-label={tr("Close")} />
+      <section className="relative z-10 grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-divider bg-white shadow-2xl md:grid-cols-2">
+        <div className="relative min-h-64 bg-surface p-5 sm:min-h-80">
+          <Image src={product.image} alt={tr(product.name)} fill sizes="(min-width: 768px) 400px, 90vw" className="object-contain p-5" />
+          <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-caption font-medium text-navy shadow-sm">
+            <span className="size-3 rounded-full border border-black/20" style={{ backgroundColor: selection.colorHex }} />
+            {tr(selection.colorName)}
+          </span>
+        </div>
+        <div className="flex flex-col p-6 sm:p-8">
+          <div className="mb-5 flex items-start justify-between gap-4">
+            <div>
+              <span className="text-caption font-mono uppercase tracking-wider text-brand">{tr(product.collection)}</span>
+              <h2 id="product-details-title" className="mt-1 text-h2-m font-bold text-navy">{tr(product.name)}</h2>
+              <p className="mt-1 text-caption text-mid">{tr(product.subtitle)}</p>
+            </div>
+            <button type="button" onClick={onClose} className="rounded-full p-2 text-mid hover:bg-surface hover:text-navy" aria-label={tr("Close")}><X className="size-5" /></button>
+          </div>
+          <p className="text-body-m leading-relaxed text-mid">{tr(product.description)}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-surface p-4 text-caption">
+            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Size")}</span><span className="font-semibold text-navy">{tr(product.sizeCategory)}</span></div>
+            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Shell Material")}</span><span className="font-semibold text-navy">{tr(product.material)}</span></div>
+            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Volume (Liters)")}</span><span className="font-semibold text-navy">{product.volumeL}L</span></div>
+            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Weight")}</span><span className="font-semibold text-navy">{product.weightKg} kg</span></div>
+          </div>
+          <div className="mt-5">
+            <h3 className="text-caption font-bold uppercase tracking-wider text-navy">{tr("Details")}</h3>
+            <ul className="mt-2 space-y-2">
+              {product.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-caption leading-relaxed text-mid"><Check className="mt-0.5 size-4 shrink-0 text-brand" />{tr(feature)}</li>)}
+            </ul>
+          </div>
+          <div className="mt-auto flex items-center justify-between gap-4 border-t border-divider pt-5">
+            <span className="text-h3-m font-bold text-navy">{formatPrice(product.price_minor)}</span>
+            <button type="button" onClick={() => { onClose(); selection.onPurchase(); }} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white hover:bg-navy-deep">
+              <ShoppingBag className="size-4" />{tr("Reserve")}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -735,6 +902,7 @@ export default function ShopView() {
   const [selectedProductForSpecs, setSelectedProductForSpecs] = useState<ShopProduct>(CATALOG[1]);
   const [cartOpen, setCartOpen] = useState(false);
   const [reservationProduct, setReservationProduct] = useState<ReservationProductProps | null>(null);
+  const [productDetails, setProductDetails] = useState<ProductDetailSelection | null>(null);
 
   // Filters
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
@@ -743,6 +911,42 @@ export default function ShopView() {
     "all" | "everyday" | "executive" | "hardware" | "bundles"
   >("all");
   const [sortBy, setSortBy] = useState<SortOption>("top-sellers");
+  const [activeLuggageFamily, setActiveLuggageFamily] = useState<LuggageFamilyKey>("essential");
+  const [selectedLuggageType, setSelectedLuggageType] = useState<LuggageTypeKey>("cabin-normal");
+
+  const luggageTypeOptions = activeLuggageFamily === "essential"
+    ? LUGGAGE_TYPE_OPTIONS.essential
+    : activeLuggageFamily === "family"
+    ? LUGGAGE_TYPE_OPTIONS.family
+    : LUGGAGE_TYPE_OPTIONS.collection;
+  const selectedLuggageOption = luggageTypeOptions.find((item) => item.id === selectedLuggageType) || luggageTypeOptions[0];
+  const selectedLuggageTypeCanBrowse =
+    Boolean(CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id]) &&
+    LUGGAGE_COLLECTIONS.some((collection) => collection.tier === activeLuggageFamily);
+
+  const handleLuggageFamilyChange = (family: LuggageFamilyKey) => {
+    setActiveLuggageFamily(family);
+    const options = family === "essential"
+      ? LUGGAGE_TYPE_OPTIONS.essential
+      : family === "family"
+      ? LUGGAGE_TYPE_OPTIONS.family
+      : LUGGAGE_TYPE_OPTIONS.collection;
+    setSelectedLuggageType(options.find((item) => item.id === "cabin-normal")?.id || options[0].id);
+  };
+
+  const handleLuggageTypeAction = () => {
+    if (!selectedLuggageTypeCanBrowse) {
+      const format = `${activeLuggageFamily}:${selectedLuggageOption.id}`;
+      router.push(`/client-service?format=${encodeURIComponent(format)}`);
+      return;
+    }
+
+    const matchingSize = CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id];
+    if (!matchingSize) return;
+    setActiveCollection(activeLuggageFamily);
+    setActiveFilter(matchingSize);
+    document.getElementById("product-range-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleAddToCart = (compoundSku: string) => {
     if (!isEcommerce) {
@@ -813,7 +1017,7 @@ export default function ShopView() {
 
   return (
     <>
-      {/* 1. Clean AMTRAV Hero Section with Video */}
+      {/* 1. Clean AMORTRAV Hero Section with Video */}
       <section
         id="shop-hero-dark"
         data-theme="dark"
@@ -847,14 +1051,14 @@ export default function ShopView() {
           {[
             ["Journey Log", "Records each trip"],
             ["Impact detection", "Detects hard knocks"],
-            ["Built-in weighing", "Weighs when you lift it"],
+            ["Built-in weighing", "Weighs as you load"],
             ["Theft & tamper", "Alerts if moved or opened"],
           ].map(([name, detail], i) => (
             <li
               key={name}
               className="flex items-center gap-3 md:border-l md:border-line md:px-5 md:first:border-0"
             >
-              <span className="font-mono text-caption-m text-sky">0{i + 1}</span>
+              <span className="shrink-0 whitespace-nowrap font-mono text-caption-m text-sky">0{i + 1}</span>
               <span className="flex flex-col gap-1">
                 <span className="text-caption-m md:text-small">{tr(name)}</span>
                 <span className="text-[12px] leading-normal text-light-white md:text-caption">
@@ -905,7 +1109,7 @@ export default function ShopView() {
             href="/customise"
             className="text-small font-semibold text-brand underline underline-offset-4 hover:text-navy"
           >
-            {tr("Launch Full AMTRAV UNIQUE Studio Builder →")}
+            {tr("Launch Full AMORTRAV UNIQUE Studio Builder →")}
           </Link>
         </div>
 
@@ -978,8 +1182,91 @@ export default function ShopView() {
           </div>
         </div>
 
+        <section aria-labelledby="luggage-types-heading" className="mb-8 overflow-hidden rounded-3xl border border-divider bg-white shadow-card">
+          <header className="flex flex-wrap items-end justify-between gap-3 border-b border-divider px-5 py-5 sm:px-7">
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-brand">{tr("Choose Your Silhouette")}</span>
+              <h3 id="luggage-types-heading" className="mt-1 text-h3-m font-bold text-navy">{tr("Luggage Type")}</h3>
+              <p className="mt-1 text-caption text-mid">{tr("Choose your size & color")}</p>
+            </div>
+            <span className="hidden rounded-full border border-divider px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-mid sm:inline-flex">{tr("Explore the range")}</span>
+          </header>
+
+          <div className="grid lg:grid-cols-[250px_minmax(0,1fr)]">
+            <nav aria-label={tr("All Collections")} role="tablist" className="flex gap-2 overflow-x-auto border-b border-divider bg-surface/60 p-3 lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r lg:p-4">
+              {(Object.keys(LUGGAGE_FAMILY_LABELS) as LuggageFamilyKey[]).map((family, index) => {
+                const isActive = activeLuggageFamily === family;
+                return (
+                  <button
+                    key={family}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleLuggageFamilyChange(family)}
+                    className={`flex shrink-0 items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors lg:w-full ${isActive ? "bg-navy text-white shadow-sm" : "text-navy hover:bg-white"}`}
+                  >
+                    <span className={`font-mono text-[10px] ${isActive ? "text-sky" : "text-mid"}`}>0{index + 1}</span>
+                    <span className="flex-1 text-caption font-semibold">{tr(LUGGAGE_FAMILY_LABELS[family])}</span>
+                    <ArrowRight className={`size-3.5 transition-transform ${isActive ? "translate-x-0.5 text-sky" : "text-mid"}`} />
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div role="tabpanel" className="min-w-0 p-5 sm:p-7">
+              <div className="mb-5 flex min-w-0 items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <h4 className="text-h3-m font-bold text-navy">{tr(LUGGAGE_FAMILY_LABELS[activeLuggageFamily])}</h4>
+                  <p className="mt-1 max-w-xl text-caption text-mid">{tr("Choose your size & color")}</p>
+                </div>
+                <Info className="mt-1 hidden size-5 shrink-0 text-brand sm:block" />
+              </div>
+
+              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                {luggageTypeOptions.map((item) => {
+                  const isSelected = selectedLuggageType === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedLuggageType(item.id)}
+                      className={`group flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${isSelected ? "border-navy bg-navy text-white shadow-sm" : "border-divider bg-white text-navy hover:border-navy/40 hover:bg-surface"}`}
+                    >
+                      <span className={`flex size-7 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-sky/50 bg-sky/15 text-sky" : "border-divider text-mid group-hover:border-navy/30"}`}>
+                        {isSelected ? <Check className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}
+                      </span>
+                      <span className="min-w-0 text-caption font-semibold leading-snug [overflow-wrap:anywhere]">{luggageTypeLabel(item.id, tr)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 flex flex-col gap-4 rounded-2xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand">{tr("Size:")}</span>
+                  <p className="mt-0.5 text-caption font-bold text-navy">{luggageTypeLabel(selectedLuggageOption.id, tr)}</p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-mid">{tr(selectedLuggageOption.description)}</p>
+                  <a
+                    href="https://www.iata.org/bags/index"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex max-w-full text-[11px] font-semibold text-brand underline underline-offset-4 [overflow-wrap:anywhere] hover:text-navy"
+                  >
+                    {tr("Airline Limits:")} IATA ↗
+                  </a>
+                </div>
+                <button type="button" onClick={handleLuggageTypeAction} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-navy px-5 py-2.5 text-caption font-semibold text-white transition hover:bg-navy-deep">
+                  {tr(selectedLuggageTypeCanBrowse ? "Browse available luggage" : "Ask us about this format")}
+                  <ArrowRight className="size-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Product Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="product-range-grid" className="scroll-mt-32 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {/* Interactive Luggage Collection Cards */}
           {filteredCollections.map((col) => {
             const initialSize: SizeOption =
@@ -987,10 +1274,11 @@ export default function ShopView() {
 
             return (
               <InteractiveLuggageCard
-                key={col.tier}
+                key={`${col.tier}-${initialSize}`}
                 collection={col}
                 initialSize={initialSize}
                 onSelectForSpecs={(prod) => setSelectedProductForSpecs(prod)}
+                onViewDetails={setProductDetails}
                 onAddToCart={handleAddToCart}
                 onReserve={(prod) => setReservationProduct(prod)}
               />
@@ -999,7 +1287,7 @@ export default function ShopView() {
         </div>
       </section>
 
-      {/* 4. AMTRAV Official Accessories & Travel Collection */}
+      {/* 4. AMORTRAV Official Accessories & Travel Collection */}
       <section
         id="accessories"
         className="scroll-mt-28 my-8 rounded-3xl border border-divider bg-surface px-5 py-8 md:px-10 xl:rounded-[32px] xl:px-14 xl:py-12"
@@ -1007,7 +1295,7 @@ export default function ShopView() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-divider pb-6">
           <div>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand">
-              {tr("AMTRAV Official Collection")}
+              {tr("AMORTRAV Official Collection")}
             </span>
             <h2 className="text-display-m font-bold text-navy md:text-h1 tracking-tight mt-1">
               {tr("Accessories & Travel Essentials")}
@@ -1039,7 +1327,7 @@ export default function ShopView() {
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
               {tr("Organisers & Protection")}
             </h3>
-            <p className="text-caption text-white/70 mt-1 line-clamp-2">
+            <p className="text-caption text-white/70 mt-1 [overflow-wrap:anywhere]">
               {tr("Compression packing cubes, tech organisers, hanging wash kits, passport wallets, and scuff covers.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
@@ -1061,7 +1349,7 @@ export default function ShopView() {
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
               {tr("Executive & Valuables")}
             </h3>
-            <p className="text-caption text-white/70 mt-1 line-clamp-2">
+            <p className="text-caption text-white/70 mt-1 [overflow-wrap:anywhere]">
               {tr("Fingerprint biometric watch cases, executive valuables vaults, jewellery cases, and briefcases.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
@@ -1083,8 +1371,8 @@ export default function ShopView() {
             <h3 className="text-small font-bold mt-1 text-white group-hover:text-sky transition-colors">
               {tr("Smart Bags & Carriers")}
             </h3>
-            <p className="text-caption text-white/70 mt-1 line-clamp-2">
-              {tr("AMTRAV Pet Carrier with real-time GPS tracking and Italian luxury suede duffel side bags.")}
+            <p className="text-caption text-white/70 mt-1 [overflow-wrap:anywhere]">
+              {tr("AMORTRAV Pet Carrier with real-time GPS tracking and Italian luxury suede duffel side bags.")}
             </p>
             <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-sky">
               {tr("Explore Carriers →")}
@@ -1131,6 +1419,7 @@ export default function ShopView() {
               key={accessory.sku}
               product={accessory}
               onAddToCart={handleAddToCart}
+              onViewDetails={setProductDetails}
             />
           ))}
         </div>
@@ -1182,7 +1471,7 @@ export default function ShopView() {
           <div className="relative aspect-[1.5] overflow-hidden rounded-2xl bg-surface/50 p-2">
             <Image
               src="/images/trace/hero-pair.jpg"
-              alt={tr("AMTRAV Travel Duo Set")}
+              alt={tr("AMORTRAV Travel Duo Set")}
               fill
               sizes="(min-width: 1280px) 520px, 90vw"
               className="object-contain"
@@ -1220,6 +1509,9 @@ export default function ShopView() {
       <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
 
       {/* Luggage Reservation & Delivery Modal */}
+      {productDetails && (
+        <ProductDetailsModal selection={productDetails} onClose={() => setProductDetails(null)} />
+      )}
       {reservationProduct && (
         <ReservationModal
           isOpen={!!reservationProduct}

@@ -19,19 +19,26 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
 
   const [selectedContinent, setSelectedContinent] = useState<Continent>(country.continent);
   const [selectedCountryCode, setSelectedCountryCode] = useState<string>(countryCode);
-  const [selectedLocale, setSelectedLocale] = useState<Locale>(locale);
+  const [localeChoice, setLocaleChoice] = useState<{ base: Locale; value: Locale } | null>(null);
+  const selectedLocale = localeChoice?.base === locale ? localeChoice.value : locale;
+
+  const handleClose = () => {
+    setLocaleChoice(null);
+    onClose();
+  };
 
   if (!isOpen) return null;
 
-  const handleApply = () => {
+  const handleApply = async () => {
     const isCountryChanging = selectedCountryCode !== countryCode;
     if (isCountryChanging) {
       clearCart();
       setCountry(selectedCountryCode);
     }
     if (selectedLocale !== locale) {
-      setLocale(selectedLocale);
+      await setLocale(selectedLocale);
     }
+    setLocaleChoice(null);
     onClose();
   };
 
@@ -49,29 +56,29 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-ink/70 backdrop-blur-md transition-opacity"
-        onClick={onClose}
+        onClick={handleClose}
       />
 
       {/* Modal Dialog */}
       <div className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-divider bg-white shadow-2xl transition-all">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-divider px-6 py-5">
-          <div className="flex items-center gap-3">
+        <div className="flex items-start justify-between gap-3 border-b border-divider px-4 py-5 sm:px-6">
+          <div className="flex min-w-0 items-start gap-3">
             <div className="flex size-10 items-center justify-center rounded-full bg-navy/5 text-navy">
               <Globe className="size-5" />
             </div>
-            <div>
-              <h2 id="region-modal-title" className="text-h3-m font-bold text-navy">
+            <div className="min-w-0">
+              <h2 id="region-modal-title" className="text-h3-m font-bold text-navy [overflow-wrap:anywhere]">
                 {tr("Choose Location & Language")}
               </h2>
-              <p className="text-caption text-mid">
+              <p className="text-caption text-mid [overflow-wrap:anywhere]">
                 {tr("Select your delivery country, currency and preferred language.")}
               </p>
             </div>
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="rounded-full p-2 text-mid transition hover:bg-surface hover:text-navy"
             aria-label={tr("Close")}
           >
@@ -80,9 +87,9 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
         </div>
 
         {/* Warning Banner */}
-        <div className="flex items-start gap-3 bg-amber-50/80 px-6 py-3.5 border-b border-amber-200/50 text-amber-900">
+        <div className="flex items-start gap-3 bg-amber-50/80 px-4 py-3.5 border-b border-amber-200/50 text-amber-900 sm:px-6">
           <AlertTriangle className="size-4 shrink-0 text-amber-600 mt-0.5" />
-          <p className="text-caption leading-relaxed">
+          <p className="min-w-0 text-caption leading-relaxed [overflow-wrap:anywhere]">
             {tr("Changing your delivery destination updates product pricing, regional currency, local customs & taxes, and will safely reset your current shopping bag.")}
           </p>
         </div>
@@ -131,10 +138,10 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
                         : "border-divider bg-white text-navy hover:border-mid/40 hover:bg-surface"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 truncate">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <span className="text-xl leading-none">{c.flag}</span>
-                      <div className="truncate">
-                        <div className="text-small truncate">{tr(c.name)}</div>
+                      <div className="min-w-0 [overflow-wrap:anywhere]">
+                        <div className="text-small">{tr(c.name)}</div>
                         <div className="text-[11px] text-mid">
                           {c.currency} ({c.symbol}) {!c.isEcommerce && `· ${tr("Catalog only*")}`}
                         </div>
@@ -160,7 +167,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
                   <button
                     key={locKey}
                     type="button"
-                    onClick={() => setSelectedLocale(locKey)}
+                    onClick={() => setLocaleChoice({ base: locale, value: locKey })}
                     className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-small transition-all ${
                       isSelected
                         ? "border-navy bg-navy text-white shadow-sm font-semibold"
@@ -168,7 +175,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
                     }`}
                   >
                     <span className="text-base">{locInfo.flag}</span>
-                    <span className="truncate">{locInfo.label}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{locInfo.label}</span>
                   </button>
                 );
               })}
@@ -185,7 +192,7 @@ export default function RegionModal({ isOpen, onClose }: RegionModalProps) {
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="rounded-full px-5 py-2.5 text-small font-medium text-navy hover:bg-surface"
             >
               {tr("Cancel")}

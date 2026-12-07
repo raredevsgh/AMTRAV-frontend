@@ -113,7 +113,8 @@ function getBundleServerSnapshot() {
 }
 
 function ensureBundleLoaded(loc: Locale) {
-  if (loc === "en" || BUNDLE_CACHE[loc] || INFLIGHT_LOADS[loc]) return;
+  if (loc === "en" || BUNDLE_CACHE[loc]) return Promise.resolve();
+  if (INFLIGHT_LOADS[loc]) return INFLIGHT_LOADS[loc];
   INFLIGHT_LOADS[loc] = import(`./bundles/${loc}.json`)
     .then((mod) => {
       BUNDLE_CACHE[loc] = (mod.default || mod) as PhraseBundle;
@@ -126,6 +127,7 @@ function ensureBundleLoaded(loc: Locale) {
     .finally(() => {
       delete INFLIGHT_LOADS[loc];
     });
+  return INFLIGHT_LOADS[loc];
 }
 
 const listeners = new Set<() => void>();
@@ -160,9 +162,11 @@ function subscribeLocale(callback: () => void) {
   };
 }
 
-function updateLocale(newLocale: Locale) {
+async function updateLocale(newLocale: Locale) {
+  // Keep the current language visible until its phrase bundle is ready so a
+  // language change never briefly renders the page with English fallbacks.
+  await ensureBundleLoaded(newLocale);
   currentLocale = newLocale;
-  ensureBundleLoaded(newLocale);
   try {
     localStorage.setItem("amortrav.locale", newLocale);
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
@@ -201,6 +205,32 @@ function interpolate(str: string, vars?: Record<string, string | number>): strin
   return res;
 }
 
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function translateTemplatedPhrase(text: string, bundle?: PhraseBundle) {
+  if (!bundle) return undefined;
+  for (const [source, translation] of Object.entries(bundle)) {
+    if (!source.includes("{")) continue;
+    const names: string[] = [];
+    let pattern = "^";
+    let cursor = 0;
+    for (const match of source.matchAll(/\{([a-zA-Z0-9_]+)\}/g)) {
+      const index = match.index ?? 0;
+      pattern += escapeRegExp(source.slice(cursor, index)) + "([\\s\\S]*?)";
+      names.push(match[1]);
+      cursor = index + match[0].length;
+    }
+    pattern += escapeRegExp(source.slice(cursor)) + "$";
+    const matched = new RegExp(pattern).exec(text);
+    if (!matched) continue;
+    const vars = Object.fromEntries(names.map((name, index) => [name, matched[index + 1]]));
+    return interpolate(translation, vars);
+  }
+  return undefined;
+}
+
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getLocaleServerSnapshot);
   useSyncExternalStore(subscribeBundle, getBundleSnapshot, getBundleServerSnapshot);
@@ -223,6 +253,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     if (trimmed !== text && activeBundle?.[trimmed]) {
       return interpolate(activeBundle[trimmed], vars);
     }
+    const templated = translateTemplatedPhrase(text, activeBundle);
+    if (templated) return interpolate(templated, vars);
     return interpolate(text, vars);
   };
 

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ShopView from "./ShopView";
 
 export const metadata: Metadata = {
-  title: "Shop Luxury Luggage | AMTRAV",
+  title: "Shop Luxury Luggage | AMORTRAV",
   description:
-    "Pick your AMTRAV luggage. Explore cabin and check-in sizes, the Trunk 90, and matched Duo sets. Real-time 3D preview and pre-orders.",
+    "Pick your AMORTRAV luggage. Explore cabin and check-in sizes, the Trunk 90, and matched Duo sets. Real-time 3D preview and pre-orders.",
   alternates: { canonical: "/shop" },
 };
 

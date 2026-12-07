@@ -557,7 +557,7 @@ export default function BagViewer({
 
     return {
       sku: `${selectedTier}-${sizeKey}__mat-${activeMaterial.toLowerCase()}`,
-      name: `AMTRAV ${tierName} ${selectedLuggageType === "both" ? "The Pair" : selectedLuggageType === "checkin" ? "Check-In 68" : "Cabin 55"} (${activeMaterial})`,
+      name: `AMORTRAV ${tierName} ${selectedLuggageType === "both" ? "The Pair" : selectedLuggageType === "checkin" ? "Check-In 68" : "Cabin 55"} (${activeMaterial})`,
       subtitle: `${tierName} · ${activeMaterial} · Aerospace Precision`,
       sizeName,
       colorName: `${colorName} · ${activeMaterial}`,
@@ -573,7 +573,7 @@ export default function BagViewer({
 
   return (
     <div
-      className={`relative flex flex-col gap-4 rounded-3xl p-3.5 sm:p-5 xl:p-6 transition-colors duration-300 ${
+      className={`relative flex min-w-0 flex-col gap-4 rounded-3xl p-3.5 sm:p-5 xl:p-6 transition-colors duration-300 ${
         isLight
           ? "border border-divider bg-white text-navy shadow-card"
           : "border border-white/10 bg-navy text-white shadow-2xl"
@@ -586,9 +586,9 @@ export default function BagViewer({
         }`}
       >
         {/* Row 1: Luggage Collection, Luggage Type, and Shell Material */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 w-full">
+        <div className="flex w-full min-w-0 flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-start xl:justify-between">
           {/* Collection / Tier Tabs */}
-          <div className="flex flex-col items-start w-full xl:w-auto">
+          <div className="flex w-full min-w-0 flex-col items-start xl:flex-[1_1_230px]">
             <span
               className={`block text-[10px] sm:text-[11px] font-mono uppercase tracking-wider mb-1 ${
                 isLight ? "text-brand" : "text-sky"
@@ -597,7 +597,7 @@ export default function BagViewer({
               {tr("Luggage Collection")}
             </span>
             <div
-              className={`grid grid-cols-4 gap-1 rounded-full p-1 border w-full sm:w-auto ${
+              className={`flex w-full min-w-0 flex-wrap gap-1 rounded-2xl p-1 border sm:rounded-full ${
                 isLight ? "border-slate-200 bg-slate-100/90" : "border-white/15 bg-white/10"
               }`}
             >
@@ -606,7 +606,7 @@ export default function BagViewer({
                   key={tier}
                   type="button"
                   onClick={() => setSelectedTier(tier)}
-                  className={`rounded-full px-2 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold capitalize whitespace-nowrap text-center transition-all ${
+                  className={`min-w-0 flex-1 basis-[calc(50%-0.25rem)] rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold capitalize text-center leading-tight break-words transition-all sm:basis-0 ${
                     selectedTier === tier
                       ? isLight
                         ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -623,7 +623,7 @@ export default function BagViewer({
           </div>
 
           {/* Luggage Type: Cabin 55, Check-In 68, Both (Duo) */}
-          <div className="flex flex-col items-start w-full sm:w-auto">
+          <div className="flex w-full min-w-0 flex-col items-start xl:flex-[1_1_230px]">
             <span
               className={`block text-[10px] sm:text-[11px] font-mono uppercase tracking-wider mb-1 ${
                 isLight ? "text-brand" : "text-sky"
@@ -632,14 +632,14 @@ export default function BagViewer({
               {tr("Luggage Type")}
             </span>
             <div
-              className={`grid grid-cols-3 gap-1 rounded-full p-1 border w-full sm:w-auto ${
+              className={`flex w-full min-w-0 flex-wrap gap-1 rounded-2xl p-1 border sm:rounded-full ${
                 isLight ? "border-slate-200 bg-slate-100/90" : "border-white/15 bg-white/10"
               }`}
             >
               <button
                 type="button"
                 onClick={() => handleLuggageTypeSelect("cabin")}
-                className={`rounded-full px-2 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold truncate text-center transition-all ${
+                className={`min-w-[96px] flex-1 rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold text-center leading-tight whitespace-normal transition-all ${
                   selectedLuggageType === "cabin"
                     ? isLight
                       ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -654,7 +654,7 @@ export default function BagViewer({
               <button
                 type="button"
                 onClick={() => handleLuggageTypeSelect("checkin")}
-                className={`rounded-full px-2 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold truncate text-center transition-all ${
+                className={`min-w-[96px] flex-1 rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold text-center leading-tight whitespace-normal transition-all ${
                   selectedLuggageType === "checkin"
                     ? isLight
                       ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -669,7 +669,7 @@ export default function BagViewer({
               <button
                 type="button"
                 onClick={() => handleLuggageTypeSelect("both")}
-                className={`rounded-full px-2 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold truncate text-center transition-all ${
+                className={`min-w-[96px] flex-1 rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold text-center leading-tight whitespace-normal transition-all ${
                   selectedLuggageType === "both"
                     ? isLight
                       ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -685,7 +685,7 @@ export default function BagViewer({
           </div>
 
           {/* Shell Material: Essential is fixed to Polycarbonate; others choose between Aluminium and Polycarbonate */}
-          <div className="flex flex-col items-start w-full sm:w-auto">
+          <div className="flex w-full min-w-0 flex-col items-start xl:flex-[1_1_180px]">
             <span
               className={`block text-[10px] sm:text-[11px] font-mono uppercase tracking-wider mb-1 ${
                 isLight ? "text-brand" : "text-sky"
@@ -707,7 +707,7 @@ export default function BagViewer({
               </div>
             ) : (
               <div
-                className={`grid grid-cols-2 gap-1 rounded-full p-1 border w-full sm:w-auto ${
+                className={`grid w-full min-w-0 grid-cols-2 gap-1 rounded-2xl p-1 border sm:rounded-full ${
                   isLight ? "border-slate-200 bg-slate-100/90" : "border-white/15 bg-white/10"
                 }`}
               >
@@ -717,7 +717,7 @@ export default function BagViewer({
                     setSelectedMaterial("Aluminium");
                     onMaterialChange?.("Aluminium");
                   }}
-                  className={`rounded-full px-2.5 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold text-center transition-all ${
+                  className={`min-w-0 rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold text-center leading-tight whitespace-normal transition-all ${
                     activeMaterial === "Aluminium"
                       ? isLight
                         ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -735,7 +735,7 @@ export default function BagViewer({
                     setSelectedMaterial("Polycarbonate");
                     onMaterialChange?.("Polycarbonate");
                   }}
-                  className={`rounded-full px-2.5 sm:px-3 py-1 text-[10px] sm:text-caption-m font-semibold text-center transition-all ${
+                  className={`min-w-0 rounded-full px-2 sm:px-3 py-1.5 text-[10px] sm:text-caption-m font-semibold text-center leading-tight whitespace-normal transition-all ${
                     activeMaterial === "Polycarbonate"
                       ? isLight
                         ? "bg-[#001f4d] text-white shadow-xs font-bold"
@@ -757,7 +757,7 @@ export default function BagViewer({
           isLight ? "border-divider/40" : "border-white/10"
         }`}>
           {/* Action Tools: Size Guide & Room AR */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
             {/* Traveller Size Guide */}
             <button
               type="button"
@@ -772,7 +772,7 @@ export default function BagViewer({
               title={tr("Compare bag size against real traveller height (178 cm)")}
             >
               <User className="size-3 sm:size-3.5 shrink-0" />
-              <span className="whitespace-nowrap">{tr("Size Guide")}</span>
+              <span className="[overflow-wrap:anywhere]">{tr("Size Guide")}</span>
             </button>
 
             {/* WebAR Camera Room Projection */}
@@ -787,7 +787,7 @@ export default function BagViewer({
               title={tr("Project 3D suitcase in your room via Camera (WebAR)")}
             >
               <Camera className="size-3 sm:size-3.5 shrink-0" />
-              <span className="whitespace-nowrap">{tr("Room AR")}</span>
+              <span className="[overflow-wrap:anywhere]">{tr("Room AR")}</span>
             </button>
           </div>
 
@@ -937,21 +937,21 @@ export default function BagViewer({
                 </svg>
 
                 {/* 178 cm Traveller Label */}
-                <div className="absolute top-0 left-full ml-1 whitespace-nowrap">
+                <div className="absolute top-0 left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
                   <span className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs ${isLight ? "bg-white/95 text-navy border border-divider" : "bg-black/70 text-white border border-white/10"}`}>
                     178 cm (5&apos;10&quot;)
                   </span>
                 </div>
 
                 {/* 105 cm Ergonomic Handle Label */}
-                <div className="absolute top-[41%] left-full ml-1 whitespace-nowrap">
+                <div className="absolute top-[41%] left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
                   <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand text-white shadow-xs">
                     {tr("105 cm Handle")}
                   </span>
                 </div>
 
                 {/* Bag Height marker */}
-                <div className="absolute bottom-[28%] left-full ml-1 whitespace-nowrap">
+                <div className="absolute bottom-[28%] left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
                   <span className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border shadow-xs ${isLight ? "bg-white text-navy border-brand" : "bg-navy-deep text-sky border-sky"}`}>
                     {selectedLuggageType === "both"
                       ? tr("Pair: 55 cm + 68 cm")
@@ -968,7 +968,7 @@ export default function BagViewer({
               <div className={`rounded-xl p-2 sm:p-2.5 border shadow-lg backdrop-blur-md ${isLight ? "bg-white/95 border-divider text-navy" : "bg-navy-deep/95 border-white/10 text-white"}`}>
                 <div className="flex items-center gap-1.5 text-brand font-bold text-[9px] sm:text-[9.5px] uppercase font-mono mb-0.5 sm:mb-1">
                   <Check className="size-2.5 sm:size-3 text-emerald-600 shrink-0" />
-                  <span className="truncate">
+                  <span className="[overflow-wrap:anywhere]">
                     {selectedLuggageType === "both"
                       ? tr("Dual Travel System (100L)")
                       : activeModel === "carry-on"

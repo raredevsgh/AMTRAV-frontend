@@ -30,7 +30,7 @@ export default function PageHeader({
   return (
     <section className="flex flex-col gap-5 px-2 pt-5 pb-3 xl:flex-row xl:items-center xl:gap-16 xl:px-14 xl:pt-10 xl:pb-12">
       <div data-stagger className="flex w-full flex-col items-start gap-3.5 xl:max-w-[560px] xl:min-w-0 xl:flex-1 xl:gap-5">
-        <nav data-enter aria-label="Breadcrumb" className="flex items-center gap-2 text-caption-m whitespace-nowrap xl:text-caption">
+        <nav data-enter aria-label="Breadcrumb" className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-caption-m xl:text-caption">
           <Link href="/" className="rounded-sm text-mid transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
             {tr("Home")}
           </Link>

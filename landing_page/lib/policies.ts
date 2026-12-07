@@ -96,20 +96,20 @@ export const warrantyPolicy: LegalDocument = {
       heading: "What isn’t",
       bullets: [
         "Purely cosmetic surface patina, scratches, and character scuffs acquired through travels that do not impede mechanical function.",
-        "Third-party modifications or repairs attempted outside AMTRAV certified ateliers.",
+        "Third-party modifications or repairs attempted outside AMORTRAV certified ateliers.",
         "Loss or theft of the bag.",
       ],
     },
     {
       heading: "Your registration",
       paragraphs: [
-        "Your lifetime guarantee is active the moment your suitcase is crafted or paired in the AMTRAV app. There are no receipts to keep and no renewal deadlines — your luggage serial number holds your permanent lifetime service record.",
+        "Your lifetime guarantee is active the moment your suitcase is crafted or paired in the AMORTRAV app. There are no receipts to keep and no renewal deadlines — your luggage serial number holds your permanent lifetime service record.",
       ],
     },
     {
       heading: "Requesting free service anytime",
       paragraphs: [
-        `Submit a repair request anytime via our Repair Request Portal (/services/repairs), visit any AMTRAV Boutique Atelier worldwide, or email ${SUPPORT_CONTACT} with your bag's serial number. Our certified technicians will handle everything with white-glove priority.`,
+        `Submit a repair request anytime via our Repair Request Portal (/services/repairs), visit any AMORTRAV Boutique Atelier worldwide, or email ${SUPPORT_CONTACT} with your bag's serial number. Our certified technicians will handle everything with white-glove priority.`,
         "This lifetime guarantee is in addition to your statutory consumer rights, which remain fully protected.",
       ],
     },
@@ -124,7 +124,7 @@ export const returnPolicyDoc: LegalDocument = {
     {
       heading: "Eligibility & Condition",
       bullets: [
-        `Returns must be initiated within ${RETURN_DAYS} days from the date of courier delivery confirmation.`,
+        "Returns must be initiated within 30 days from the date of courier delivery confirmation.",
         "Items must be unused, unmarred, and returned in their original protective dust bag, box, and packaging with the TRACE QR Claim Card intact.",
         "Personalized leather luggage tags with custom foil debossing and custom RAL-painted bespoke shells are crafted to order and cannot be returned unless faulty upon arrival.",
       ],
@@ -196,12 +196,12 @@ export const imprintDoc: LegalDocument = {
 export const withdrawalRightDoc: LegalDocument = {
   title: "Right of Withdrawal",
   intro:
-    "If you are purchasing as a consumer within the European Economic Area (EEA), the United Kingdom, America, Canada, Australia, or Asia, you hold the right to withdraw from or return your eligible online purchase contract without giving any reason.",
+    "If you are purchasing as a consumer in the United States, Canada, Australia, or Asia, you may withdraw from or return an eligible online purchase where local law provides that right.",
   sections: [
     {
       heading: "Statutory & Policy Withdrawal Period",
       paragraphs: [
-        "For purchases delivered across the European Economic Area (EEA), the United Kingdom, America, Canada, Australia, and Asia, you have 14 days from the day you (or a third party indicated by you, other than the carrier) acquire physical possession of the goods to exercise your withdrawal right where applicable. AMORTRAV voluntarily extends this return window to 30 calendar days for unused standard catalog purchases.",
+        "For purchases delivered to the United States, Canada, Australia, or Asia, any statutory withdrawal period under local law applies. AMORTRAV also offers a 30-day return window for unused standard purchases.",
       ],
     },
     {
@@ -223,7 +223,7 @@ export const withdrawalRightDoc: LegalDocument = {
     {
       heading: "Statutory Exceptions",
       paragraphs: [
-        "In accordance with Article 16(c) of Directive 2011/83/EU, the statutory right of withdrawal does not apply to goods made to the consumer's specifications or clearly personalized — including custom-debossed leather monogram tags and bespoke custom RAL shell builds ordered via AMTRAV UNIQUE Studio — unless the item arrives defective.",
+        "In accordance with Article 16(c) of Directive 2011/83/EU, the statutory right of withdrawal does not apply to goods made to the consumer's specifications or clearly personalized — including custom-debossed leather monogram tags and bespoke custom RAL shell builds ordered via AMORTRAV UNIQUE Studio — unless the item arrives defective.",
       ],
     },
   ],
@@ -252,7 +252,7 @@ export const legalGuaranteeDoc: LegalDocument = {
     {
       heading: "How to Make a Guarantee Claim",
       paragraphs: [
-        `Present your luggage serial number or order reference at any AMTRAV Boutique Atelier (/services/stores), submit a claim online via our Repair Request Portal (/services/repairs), or email ${SUPPORT_CONTACT}. Complimentary courier collection is available in all supported regions.`,
+        `Present your luggage serial number or order reference at any AMORTRAV Boutique Atelier (/services/stores), submit a claim online via our Repair Request Portal (/services/repairs), or email ${SUPPORT_CONTACT}. Complimentary courier collection is available in all supported regions.`,
       ],
     },
   ],
