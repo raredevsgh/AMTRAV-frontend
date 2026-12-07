@@ -8,7 +8,7 @@
  * 3. Automatically closes the issue with an audit receipt.
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 
 const TASK_PATTERN = /\b(F\d+-\d+)\b/gi;
 const ISSUE_NUM_PATTERN = /#(\d+)\b/g;
@@ -21,9 +21,25 @@ function runCmd(cmd: string): string {
   }
 }
 
+function getCommitDiff(commitSha: string): string {
+  const cmd = ["git", "diff", "--no-ext-diff", "--no-renames", "--unified=0", `${commitSha}~1`, commitSha];
+  try {
+    // Locale and generated asset commits can exceed execSync's 1 MB default.
+    // Keep this limited to changed lines and allow a reasonable large commit.
+    return execFileSync(cmd[0], cmd.slice(1), {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  } catch (err: any) {
+    const stderr = err.stderr?.toString() || err.message;
+    throw new Error(`Command failed: ${cmd.join(" ")}\n${stderr}`);
+  }
+}
+
 function getCommitDetails(commitSha = "HEAD") {
   const msg = runCmd(`git log -n 1 --format="%s%n%b" ${commitSha}`);
-  const diff = runCmd(`git diff ${commitSha}~1 ${commitSha}`);
+  const diff = getCommitDiff(commitSha);
   return { msg, diff };
 }
 
