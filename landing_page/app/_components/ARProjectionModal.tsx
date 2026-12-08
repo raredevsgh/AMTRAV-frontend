@@ -812,7 +812,7 @@ export default function ARProjectionModal({
               key={p.id}
               type="button"
               onClick={() => handleSelectAnglePreset(p.id)}
-              className={`rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold transition-all whitespace-nowrap ${
+              className={`min-h-7 max-w-full rounded-full px-2.5 py-1 text-center text-[10px] sm:text-[11px] font-semibold leading-tight transition-all whitespace-normal [overflow-wrap:anywhere] ${
                 activeAnglePreset === p.id
                   ? "bg-white text-navy font-bold shadow-xs scale-102"
                   : "text-white/75 hover:text-white hover:bg-white/10"
@@ -908,7 +908,7 @@ export default function ARProjectionModal({
                           : "bg-white/5 text-white/80 border-white/10 hover:bg-white/15"
                       }`}
                     >
-                      <div className="text-[10px] font-bold truncate">{tr(tier.label.split(" ")[0])}</div>
+                      <div className="text-[10px] font-bold [overflow-wrap:anywhere]">{tr(tier.label.split(" ")[0])}</div>
                       <div className="text-[9px] opacity-75 font-mono">{tier.addedKg > 0 ? `+${tier.addedKg}kg` : tr("Tare")}</div>
                     </button>
                   ))}

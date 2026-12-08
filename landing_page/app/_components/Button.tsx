@@ -16,10 +16,10 @@ const STYLES: Record<Style, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  l: "h-14 gap-2.5 px-7",
-  m: "h-12 gap-2 px-6",
-  s: "h-[46px] gap-2 px-5",
-  xs: "h-11 gap-2 px-4",
+  l: "min-h-14 gap-2.5 px-5 py-2.5 sm:px-7",
+  m: "min-h-12 gap-2 px-4 py-2 sm:px-6",
+  s: "min-h-[46px] gap-2 px-4 py-2 sm:px-5",
+  xs: "min-h-11 gap-2 px-3 py-2 sm:px-4",
 };
 
 // Large labels are 18px; so is Navy/Outline at M. Everything else is 14px.
@@ -40,7 +40,7 @@ function arrowIcon(style: Style, size: Size) {
 // It skips the press scale: a scaled link would become the box its own ::after fills.
 export function buttonClass(style: Style, size: Size, extra = "", stretch = false) {
   const press = stretch ? "after:absolute after:inset-0" : "motion-safe:active:scale-[0.97]";
-  return `group inline-flex shrink-0 items-center justify-center rounded-full font-bold whitespace-nowrap transition-[background-color,color,scale] duration-200 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 ${press} ${STYLES[style]} ${SIZES[size]} ${labelClass(style, size)} ${extra}`;
+  return `group inline-flex min-w-0 max-w-full items-center justify-center rounded-full text-center font-bold whitespace-normal leading-tight transition-[background-color,color,scale] duration-200 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 ${press} ${STYLES[style]} ${SIZES[size]} ${labelClass(style, size)} ${extra}`;
 }
 
 export default function Button({
@@ -65,7 +65,7 @@ export default function Button({
   const icon = arrowIcon(style, size);
   return (
     <Link href={href} onClick={onClick} className={buttonClass(style, size, className, stretch)}>
-      {label}
+      <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
       {arrow && (
         <Image
           src={icon.src}

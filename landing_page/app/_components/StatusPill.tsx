@@ -7,7 +7,7 @@ export default function StatusPill({ live, onSurface = false }: { live: boolean;
   const { tr } = useI18n();
   return (
     <span
-      className={`flex h-[26px] shrink-0 items-center justify-center rounded-full px-2.5 font-bold whitespace-nowrap ${
+      className={`flex min-h-[26px] max-w-full shrink items-center justify-center rounded-full px-2.5 py-1 text-center leading-tight font-bold ${
         live ? "bg-blue-pale text-caption text-brand" : `${onSurface ? "bg-white" : "bg-surface"} text-caption-m text-mid`
       }`}
     >

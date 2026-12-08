@@ -254,8 +254,8 @@ export default function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                           {item.sku}
                         </span>
                       </div>
-                      <h4 className="text-small font-semibold truncate mt-0.5">{tr(item.name)}</h4>
-                      <p className={`text-caption truncate ${isSelected ? "text-light-white" : "text-mid"}`}>
+                      <h4 className="mt-0.5 text-small font-semibold [overflow-wrap:anywhere]">{tr(item.name)}</h4>
+                      <p className={`mt-0.5 text-caption [overflow-wrap:anywhere] ${isSelected ? "text-light-white" : "text-mid"}`}>
                         {tr(item.description)}
                       </p>
                     </div>

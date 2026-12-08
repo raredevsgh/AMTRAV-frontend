@@ -110,7 +110,7 @@ export default function Itinerary({ className = "" }: { className?: string }) {
                 </span>
                 {isPassed && <CheckCircle2 className="size-3.5 text-success" />}
               </div>
-              <span className="truncate text-caption font-semibold">{tr(step.title)}</span>
+              <span className="min-w-0 text-center text-caption font-semibold leading-tight [overflow-wrap:anywhere]">{tr(step.title)}</span>
             </button>
           );
         })}

@@ -304,7 +304,7 @@ export default function ReservationModal({
                 )}
                 <div className="flex items-center justify-between border-b border-divider pb-2.5">
                   <span className="text-caption font-mono text-mid uppercase">{tr("Delivery Destination")}</span>
-                  <span className="text-caption font-medium text-navy text-right truncate max-w-[220px]">
+                  <span className="max-w-[220px] text-right text-caption font-medium text-navy [overflow-wrap:anywhere]">
                     {streetAddress}, {city}, {country}
                   </span>
                 </div>

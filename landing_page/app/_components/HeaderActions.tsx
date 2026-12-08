@@ -19,13 +19,13 @@ export default function HeaderActions({
   const { t } = useI18n();
 
   return (
-    <div className="flex items-center gap-2 xl:gap-2.5">
+    <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
       <CurrencySwitcher isNegative={isNegative} />
       <LanguageSwitcher isNegative={isNegative} />
       <ShopLink isNegative={isNegative} onClick={onOpenCart} />
       <Link
         href={GET_THE_APP_HREF}
-        className="flex h-11 items-center justify-center rounded-full bg-brand px-5 text-btn font-semibold text-white shadow-md hover:bg-navy-deep transition-all duration-200 active:scale-95"
+        className="flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-brand px-5 text-btn font-semibold text-white shadow-md hover:bg-navy-deep transition-all duration-200 active:scale-95"
       >
         <span>{t("nav.joinShort", "Join the list")}</span>
       </Link>

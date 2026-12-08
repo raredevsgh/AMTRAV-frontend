@@ -172,7 +172,7 @@ export default function AppSignup() {
       <Image data-reveal src="/img/cta-mark.png" alt="" width={64} height={52} className="relative h-[51.81px] w-16 object-cover" />
 
       <div data-reveal className="relative flex w-full flex-col items-center gap-3 text-center [--motion-delay:80ms] xl:w-auto xl:gap-2">
-        <h2 className="text-h1-m font-bold text-white xl:min-w-[512px] xl:text-h1 xl:whitespace-nowrap">
+        <h2 className="w-full max-w-[560px] text-h1-m font-bold text-white [overflow-wrap:anywhere] xl:text-h1">
           {t("landing.waitlistTitle", "Ready when your flight is.")}
         </h2>
         <p className="text-small text-stale xl:w-[520px] xl:text-lead">
@@ -203,7 +203,7 @@ export default function AppSignup() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-2xl bg-brand px-5 py-4 text-btn-sm font-bold whitespace-nowrap text-surface transition-[background-color,color,scale] duration-200 ease-out-soft hover:bg-sky hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky disabled:opacity-60 motion-safe:active:scale-[0.97] xl:w-auto xl:text-btn"
+          className="w-full rounded-2xl bg-brand px-5 py-4 text-center text-btn-sm font-bold leading-tight text-surface transition-[background-color,color,scale] duration-200 ease-out-soft hover:bg-sky hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky disabled:opacity-60 motion-safe:active:scale-[0.97] xl:w-auto xl:text-btn"
         >
           {isSubmitting ? t("landing.waitlistJoining", "Joining...") : t("landing.waitlistButton", "Join the Experience")}
         </button>

@@ -11,7 +11,7 @@ import { useI18n } from "@/lib/i18n/context";
 function FeatureCard({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   const { tr } = useI18n();
   return (
-    <div className="flex h-[354px] w-[296px] shrink-0 flex-col gap-3.5 overflow-clip rounded-3xl bg-white p-6 shadow-card transition-[translate,box-shadow] duration-300 ease-out-soft hover:shadow-card-hover motion-safe:hover:-translate-y-1 xl:h-[363px] xl:w-auto xl:flex-1 xl:rounded-[28px] xl:p-7">
+    <div className="flex min-h-[354px] w-[296px] shrink-0 flex-col gap-3.5 rounded-3xl bg-white p-6 shadow-card transition-[translate,box-shadow] duration-300 ease-out-soft hover:shadow-card-hover motion-safe:hover:-translate-y-1 xl:min-h-[363px] xl:w-auto xl:flex-1 xl:rounded-[28px] xl:p-7">
       <div className="flex min-h-14 w-full items-start gap-2">
         <h3 className="flex-1 text-h3-m font-semibold text-navy xl:text-h4">{tr(title)}</h3>
         <StatusPill live={false} />
@@ -52,7 +52,7 @@ export default function FeaturesContent() {
         </div>
 
         <div data-reveal className="px-5 xl:px-0">
-          <div className="flex flex-col items-center gap-5 rounded-3xl bg-blue-pale px-4 pt-6 pb-4 xl:h-[300px] xl:flex-row xl:gap-8 xl:rounded-[28px] xl:p-8">
+          <div className="flex flex-col items-center gap-5 rounded-3xl bg-blue-pale px-4 pt-6 pb-4 xl:min-h-[300px] xl:flex-row xl:gap-8 xl:rounded-[28px] xl:p-8">
             <div className="flex w-full flex-col gap-3.5 px-2 xl:w-[596px] xl:shrink-0 xl:px-0">
               <h3 className="text-h2-m font-semibold text-navy xl:text-h3">{tr("Pair your bag in seconds")}</h3>
               <p className="text-body-m text-mid xl:text-body">
@@ -81,14 +81,14 @@ export default function FeaturesContent() {
             </FeatureCard>
             <FeatureCard title="Gets better over time" text="Over-the-air updates, with rollback if anything looks off.">
               <div className="flex h-[156px] w-full shrink-0 flex-col justify-center gap-2.5 rounded-[20px] bg-surface p-5">
-                <div className="flex items-start justify-between whitespace-nowrap">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <span className="text-caption-m text-navy xl:text-caption">{tr("Firmware update")}</span>
                   <span className="font-mono text-mono-m font-medium text-mid xl:text-mono">v2.4.1-signed</span>
                 </div>
                 <div className="h-2.5 w-full overflow-clip rounded-full bg-blue-pale">
                   <div data-reveal="grow" className="h-2.5 w-[62%] rounded-full bg-brand [--motion-delay:300ms]" />
                 </div>
-                <span className="text-caption-m whitespace-nowrap text-mid xl:text-caption">{tr("Signed and verified before install")}</span>
+                <span className="text-caption-m text-mid xl:text-caption">{tr("Signed and verified before install")}</span>
               </div>
             </FeatureCard>
           </div>
@@ -99,7 +99,7 @@ export default function FeaturesContent() {
                 <h3 className="text-h3-m font-semibold text-navy xl:text-h4">{tr("Your docs, in the app")}</h3>
                 <p className="text-body-m text-mid xl:text-body">{tr("Receipts and warranty cards, private to you.")}</p>
               </div>
-              <ul className="flex w-full flex-col gap-2 text-caption-m whitespace-nowrap xl:flex-1 xl:text-caption">
+              <ul className="flex w-full min-w-0 flex-col gap-2 text-caption-m xl:flex-1 xl:text-caption">
                 <li className="flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5">
                   <span className="text-warning">PDF</span>
                   <span className="text-navy">{tr("Carry-on receipt")}</span>
@@ -122,11 +122,11 @@ export default function FeaturesContent() {
           </h2>
           <p className="text-body-m text-mid xl:text-body">{tr("No vapor. Anything marked Planned arrives as a free update to bags you already own.")}</p>
           <div className="flex flex-wrap gap-x-2.5 gap-y-2">
-            <span className="flex items-center gap-2 text-caption-m whitespace-nowrap text-mid xl:text-caption">
+            <span className="flex flex-wrap items-center gap-2 text-caption-m text-mid xl:text-caption">
               <StatusPill live />
               {tr("works today")}
             </span>
-            <span className="flex items-center gap-2 text-caption-m whitespace-nowrap text-mid xl:text-caption">
+            <span className="flex flex-wrap items-center gap-2 text-caption-m text-mid xl:text-caption">
               <StatusPill live={false} />
               {tr("on the roadmap")}
             </span>
@@ -146,7 +146,7 @@ export default function FeaturesContent() {
         <div data-reveal className="relative h-[300px] overflow-hidden rounded-3xl xl:h-[420px] xl:flex-[610_1_0] xl:rounded-[32px]">
           <Image src="/img/tile-carryon.jpg" alt={tr("A traveller wheeling a silver suitcase")} fill sizes="(min-width: 1280px) 610px, 100vw" className="object-cover" />
         </div>
-        <div data-reveal className="flex flex-col items-start justify-center gap-4 overflow-clip rounded-3xl bg-blue-faint px-6 py-8 xl:h-[420px] xl:flex-[770_1_0] xl:gap-[18px] xl:rounded-[32px] xl:p-12">
+        <div data-reveal className="flex flex-col items-start justify-center gap-4 rounded-3xl bg-blue-faint px-6 py-8 xl:min-h-[420px] xl:flex-[770_1_0] xl:gap-[18px] xl:rounded-[32px] xl:p-12">
           <h2 className="text-h1-m font-bold text-navy xl:w-[441px] xl:text-h1">{tr("Looks like a bag. Thinks like a phone.")}</h2>
           <p className="text-body-m text-navy xl:w-[456px] xl:text-body">
             {tr("The familiar design of everyday luggage, with a connected system built into its shell.")}

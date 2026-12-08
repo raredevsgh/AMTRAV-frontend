@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
 import AppSignup from "./_components/AppSignup";
 import Footer from "./_components/Footer";
 import Header from "./_components/Header";
@@ -8,12 +7,6 @@ import RevealObserver from "./_components/RevealObserver";
 import ScrollProgressBar from "./_components/ScrollProgressBar";
 import { I18nProvider } from "@/lib/i18n/context";
 import "./globals.css";
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: "500",
-});
 
 export const viewport: Viewport = {
   themeColor: "#0B1B3D",
@@ -105,17 +98,13 @@ const organizationSchema = {
   ],
 };
 
-// Only gate preloader for reduced motion; cleans any legacy session storage key
-const preloaderScript = `try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-preloaded","");else sessionStorage.removeItem("amortrav-preloaded");}catch(e){}`;
-
 // Every page shares the header, the app signup and the footer (Figma "Page sections", 2020:497).
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior lets Next.js turn smooth scrolling off during route changes.
-    // suppressHydrationWarning: the preloader script sets data-preloaded before hydration.
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${jetbrainsMono.variable} antialiased`}>
+    // suppressHydrationWarning: the client preloader may set data-preloaded after hydration.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className="antialiased">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

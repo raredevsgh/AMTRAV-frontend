@@ -149,19 +149,19 @@ export default function ConfiguratorClient() {
 
   return (
     <div className="min-h-screen bg-surface/30 pt-0 sm:pt-2 pb-16">
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl min-w-0 px-3 sm:px-6 lg:px-8">
         {/* Studio Header */}
         <div className="border-b border-divider pb-4 sm:pb-6 text-center">
-          <h1 className="text-display-m font-bold text-navy md:text-h1 tracking-tight">
+          <h1 className="text-display-m font-bold text-navy md:text-h1 tracking-tight [overflow-wrap:anywhere]">
             {tr("Build Your Bespoke Silhouette")}
           </h1>
-          <p className="mt-2 text-small text-mid max-w-xl mx-auto">
+          <p className="mx-auto mt-2 max-w-xl text-small text-mid [text-wrap:pretty]">
             {tr("Configure your case shell, personalized leather tag monogram, handle accents, and customized Multiwheel® sets in real time.")}
           </p>
         </div>
 
         {/* 4-Step Progress Bar */}
-        <div className="my-6 sm:my-8 flex items-center justify-between max-w-2xl mx-auto px-2">
+        <div className="mx-auto my-6 flex w-full max-w-2xl items-start justify-between gap-1 px-1 sm:my-8 sm:gap-3 sm:px-2">
           {[
             { num: 1, label: "Shell & Size" },
             { num: 2, label: "Tag & Monogram" },
@@ -175,7 +175,7 @@ export default function ConfiguratorClient() {
                 key={step.num}
                 type="button"
                 onClick={() => setCurrentStep(step.num as typeof currentStep)}
-                className="flex flex-col items-center gap-1.5 focus:outline-none"
+                className="flex min-w-0 flex-1 flex-col items-center gap-1.5 focus:outline-none"
               >
                 <div
                   className={`flex size-9 items-center justify-center rounded-full text-caption font-bold transition-all ${
@@ -189,7 +189,7 @@ export default function ConfiguratorClient() {
                   {isCompleted ? <Check className="size-4" /> : step.num}
                 </div>
                 <span
-                  className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-center max-w-[70px] sm:max-w-none leading-tight ${
+                  className={`max-w-[88px] text-[9px] font-semibold uppercase tracking-wide leading-tight text-center break-words sm:max-w-none sm:text-[11px] sm:tracking-wider ${
                     isCurrent ? "text-navy" : "text-mid"
                   }`}
                 >
@@ -203,7 +203,7 @@ export default function ConfiguratorClient() {
         {/* Main Configurator Area: 3D Left, Configuration Right */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left: Interactive 3D Canvas / Visual Preview (7 cols) */}
-          <div className="lg:col-span-7 space-y-4 lg:sticky lg:top-28">
+          <div className="min-w-0 space-y-4 lg:sticky lg:top-28 lg:col-span-7">
             <BagViewer
               defaultLuggageType={selectedShell.size.includes("Pair") ? "both" : selectedShell.size === "Cabin 55" ? "cabin" : "checkin"}
               externalLuggageType={selectedShell.size.includes("Pair") ? "both" : selectedShell.size === "Cabin 55" ? "cabin" : "checkin"}
@@ -289,7 +289,7 @@ export default function ConfiguratorClient() {
           </div>
 
           {/* Right: Step Options Panel (5 cols) */}
-          <div className="lg:col-span-5 rounded-3xl border border-divider bg-white p-6 sm:p-8 shadow-card space-y-6">
+          <div className="min-w-0 space-y-6 rounded-3xl border border-divider bg-white p-4 shadow-card sm:p-8 lg:col-span-5">
             {/* Step 1: Base Shell & Silhouette */}
             {currentStep === 1 && (
               <div className="space-y-5 animate-in fade-in duration-200">
@@ -302,7 +302,7 @@ export default function ConfiguratorClient() {
                 </div>
 
                 {/* Luggage Type Filter Tabs */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl bg-surface p-1 border border-divider text-center">
+                <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-divider bg-surface p-1 text-center sm:grid-cols-4">
                   {[
                     { id: "all", label: "All" },
                     { id: "Cabin 55", label: "Cabin 55" },
@@ -343,19 +343,19 @@ export default function ConfiguratorClient() {
                             : "border-divider bg-white hover:border-mid hover:bg-surface"
                         }`}
                       >
-                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
                           <span
                             className="size-4.5 rounded-full border border-black/20 shrink-0"
                             style={{ backgroundColor: shell.finishColor }}
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="text-small text-navy flex flex-wrap items-center gap-1.5 sm:gap-2">
-                              <span className="truncate">{tr(shell.name)}</span>
+                            <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-small text-navy sm:gap-2">
+                              <span className="min-w-0 [overflow-wrap:anywhere]">{tr(shell.name)}</span>
                               <span className="rounded-full bg-navy/5 px-2 py-0.5 text-[10px] font-mono text-mid shrink-0">
                                 {tr(shell.size)}
                               </span>
                             </div>
-                            <div className="text-caption text-mid font-normal truncate">{tr(shell.finish)}</div>
+                            <div className="text-caption font-normal text-mid [overflow-wrap:anywhere]">{tr(shell.finish)}</div>
                           </div>
                         </div>
                         <span className="text-small font-bold text-navy shrink-0 ml-2">
@@ -462,9 +462,9 @@ export default function ConfiguratorClient() {
                 </div>
 
                 {/* Include Tag Toggle Card */}
-                <div className="flex items-center justify-between rounded-2xl bg-surface border border-divider p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-divider bg-surface p-4">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <span className="text-small font-bold text-navy">
                         {tr("Include Leather Luggage Tag")}
                       </span>
@@ -550,12 +550,12 @@ export default function ConfiguratorClient() {
                                   : "border-divider bg-white text-navy hover:bg-surface"
                               }`}
                             >
-                              <div className="flex items-center gap-2.5">
+                              <div className="flex min-w-0 items-center gap-2.5">
                                 <span
                                   className="size-4.5 rounded-full border border-black/20"
                                   style={{ backgroundColor: tag.hex }}
                                 />
-                                <span className="text-small">{tr(tag.name)}</span>
+                                <span className="min-w-0 text-small [overflow-wrap:anywhere]">{tr(tag.name)}</span>
                               </div>
                               <span className="text-caption font-bold text-navy">
                                 +{formatPrice(tag.priceUsdMinor)}
@@ -599,12 +599,12 @@ export default function ConfiguratorClient() {
                             : "border-divider bg-white text-navy hover:bg-surface"
                         }`}
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           <span
                             className="size-5 rounded-full border border-black/20"
                             style={{ backgroundColor: handle.hex }}
                           />
-                          <span className="text-small">{tr(handle.name)}</span>
+                          <span className="min-w-0 text-small [overflow-wrap:anywhere]">{tr(handle.name)}</span>
                         </div>
                         <span className="text-caption font-bold text-navy">
                           {handle.priceUsdMinor > 0 ? `+${formatPrice(handle.priceUsdMinor)}` : tr("Included")}
@@ -641,12 +641,12 @@ export default function ConfiguratorClient() {
                             : "border-divider bg-white text-navy hover:bg-surface"
                         }`}
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           <span
                             className="size-5 rounded-full border border-black/20"
                             style={{ backgroundColor: wheel.hex }}
                           />
-                          <span className="text-small">{tr(wheel.name)}</span>
+                          <span className="min-w-0 text-small [overflow-wrap:anywhere]">{tr(wheel.name)}</span>
                         </div>
                         <span className="text-caption font-bold text-navy">
                           {wheel.priceUsdMinor > 0 ? `+${formatPrice(wheel.priceUsdMinor)}` : tr("Standard")}

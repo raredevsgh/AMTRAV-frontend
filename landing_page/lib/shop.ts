@@ -489,13 +489,13 @@ export const CATALOG: ShopProduct[] = [
     hasCustomPalette: true,
   },
 
-  // 6. AMTRAV Official Accessories Collection (Document Specification & Product Concepts)
+  // 6. AMORTRAV Official Accessories Collection (Document Specification & Product Concepts)
   // --- Signature Smart Hardware ---
   {
     sku: "accessory-pet-carrier",
-    name: "Pet Carrier with AMTRAV TRACE™",
+    name: "Pet Carrier with AMORTRAV TRACE™",
     subtitle: "Intelligent Lost, Theft & Asset Protection",
-    description: "Aerospace-grade aluminium pet carrier with built-in AMTRAV TRACE Smart Core for real-time GPS tracking, geofencing, theft alerts, and tamper detection. Airline approved, ventilated comfort, and Trolley Sleeve for effortless travel.",
+    description: "Aerospace-grade aluminium pet carrier with built-in AMORTRAV TRACE Smart Core for real-time GPS tracking, geofencing, theft alerts, and tamper detection. Airline approved, ventilated comfort, and Trolley Sleeve for effortless travel.",
     image: "/images/trace/accessories/pet-carrier-clean.jpg",
     price_minor: 35000,
     currency: "USD",
@@ -511,7 +511,7 @@ export const CATALOG: ShopProduct[] = [
     dimensionsCm: { height: 48, width: 30, depth: 32 },
     dimensionsInches: { height: 18.9, width: 11.8, depth: 12.6 },
     features: [
-      "AMTRAV TRACE Smart Core",
+      "AMORTRAV TRACE Smart Core",
       "4G LTE Cat-M1 & GNSS/GPS",
       "Tamper Detection & Theft Mode",
       "Breathable Ventilation Mesh",
