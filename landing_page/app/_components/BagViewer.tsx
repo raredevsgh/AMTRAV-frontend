@@ -924,8 +924,8 @@ export default function BagViewer({
         {showHumanScale && (
           <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-between p-3 sm:p-5 overflow-hidden bg-black/5 backdrop-blur-[1px] animate-in fade-in duration-200">
             {/* Left: Adult Human Silhouette & Height Scale Markers */}
-            <div className="relative h-full flex items-end">
-              <div className="relative h-[88%] w-20 sm:w-28 opacity-85 transition-opacity">
+            <div className="relative flex h-full min-w-0 items-end gap-2 sm:gap-3">
+              <div className="relative h-[88%] w-14 shrink-0 opacity-85 transition-opacity sm:w-20">
                 <svg viewBox="0 0 100 240" fill="none" className="size-full">
                   <circle cx="50" cy="22" r="14" fill={isLight ? "#0B1B3D" : "#8FAECC"} opacity="0.45" />
                   <path
@@ -936,23 +936,19 @@ export default function BagViewer({
                   <circle cx="76" cy="98" r="4" fill={isLight ? "#2A4BD7" : "#38BDF8"} opacity="0.85" />
                 </svg>
 
-                {/* 178 cm Traveller Label */}
-                <div className="absolute top-0 left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
-                  <span className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs ${isLight ? "bg-white/95 text-navy border border-divider" : "bg-black/70 text-white border border-white/10"}`}>
-                    178 cm (5&apos;10&quot;)
-                  </span>
+              </div>
+              <div className={`mb-5 flex w-[clamp(8rem,26vw,15rem)] min-w-0 flex-col gap-2 rounded-xl border p-2.5 shadow-md backdrop-blur-md sm:p-3 ${isLight ? "border-divider bg-white/95 text-navy" : "border-white/15 bg-navy-deep/95 text-white"}`}>
+                <div>
+                  <span className={`block text-[9px] font-semibold uppercase tracking-wider ${isLight ? "text-mid" : "text-blue-pale"}`}>{tr("Traveller height")}</span>
+                  <span className="mt-0.5 block text-[12px] font-bold leading-snug sm:text-caption">178 cm (5&apos;10&quot;)</span>
                 </div>
-
-                {/* 105 cm Ergonomic Handle Label */}
-                <div className="absolute top-[41%] left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
-                  <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand text-white shadow-xs">
-                    {tr("105 cm Handle")}
-                  </span>
+                <div>
+                  <span className={`block text-[9px] font-semibold uppercase tracking-wider ${isLight ? "text-mid" : "text-blue-pale"}`}>{tr("Handle extension")}</span>
+                  <span className="mt-0.5 block text-[12px] font-bold leading-snug sm:text-caption">{tr("105 cm Handle")}</span>
                 </div>
-
-                {/* Bag Height marker */}
-                <div className="absolute bottom-[28%] left-full ml-1 max-w-[min(48vw,240px)] whitespace-normal leading-tight [overflow-wrap:anywhere]">
-                  <span className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border shadow-xs ${isLight ? "bg-white text-navy border-brand" : "bg-navy-deep text-sky border-sky"}`}>
+                <div>
+                  <span className={`block text-[9px] font-semibold uppercase tracking-wider ${isLight ? "text-mid" : "text-blue-pale"}`}>{tr("Selected luggage")}</span>
+                  <span className="mt-0.5 block text-[12px] font-bold leading-snug sm:text-caption">
                     {selectedLuggageType === "both"
                       ? tr("Pair: 55 cm + 68 cm")
                       : activeModel === "carry-on"
@@ -976,7 +972,7 @@ export default function BagViewer({
                       : tr("Maximum Checked Standard")}
                   </span>
                 </div>
-                <p className="text-[9.5px] sm:text-[10.5px] leading-tight text-mid">
+                <p className="text-[11px] sm:text-[12px] leading-relaxed text-mid">
                   {selectedLuggageType === "both"
                     ? tr("Complete pairing: 35L Cabin 55 fits overhead bins, 65L Check-In 68 holds full-week wardrobe.")
                     : activeModel === "carry-on"
