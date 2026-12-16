@@ -4,12 +4,15 @@ import { gsap } from "gsap";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 
-// AMORTRAV Preloader: a fast, elegant LOS → LHR flight, then the AMORTRAV lockup
+// AMORTRAV Preloader: a fast, elegant JFK → LHR flight, then the AMORTRAV lockup
 // with the tagline "Travel with love, travel with a better sense of control.",
 // then a two-layer curtain that lifts off the hero.
 // Plays on page load / refresh and smoothly completes in ~2 seconds.
 
 const ROUTE = "M60 200 C 300 10, 700 10, 940 200";
+const DEPARTURE_CODE = "JFK";
+const DEPARTURE_CITY = "New York";
+const ARRIVAL_CODE = "LHR";
 const WORDMARK = "AMORTRAV".split("");
 const STEPS = ["Unbox", "Pair", "Fly"] as const;
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -38,6 +41,7 @@ export default function Preloader() {
     const path = el.querySelector<SVGPathElement>("[data-flight-path]")!;
     const plane = el.querySelector<SVGGElement>("[data-plane]")!;
     const counter = el.querySelector<HTMLElement>("[data-counter]")!;
+    const meter = el.querySelector<HTMLElement>("[data-flight-meter]")!;
     const from = el.querySelector<HTMLElement>("[data-code='from']")!;
     const to = el.querySelector<HTMLElement>("[data-code='to']")!;
     const steps = Array.from(el.querySelectorAll<HTMLElement>("[data-step]"));
@@ -62,6 +66,7 @@ export default function Preloader() {
       // The plane glyph points up-right (-45deg), so add 45 to align it with the route.
       plane.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle + 45})`);
       path.style.strokeDashoffset = String(1 - flight.p);
+      meter.style.transform = `scaleX(${flight.p})`;
       counter.textContent = String(Math.round(flight.p * 100)).padStart(3, "0");
       const active = Math.min(STEPS.length - 1, Math.floor(flight.p * STEPS.length));
       steps.forEach((step, i) => step.toggleAttribute("data-active", i <= active));
@@ -105,8 +110,8 @@ export default function Preloader() {
       // 1. Boarding: meta lines rise, the dashed route fades in, the airport codes flip.
       tl.from("[data-meta]", { yPercent: 120, opacity: 0, duration: 0.35, stagger: 0.04 })
         .from("[data-route-base]", { opacity: 0, duration: 0.3 }, "<")
-        .add(flap(from, "LOS", 0.4), "<0.05")
-        .add(flap(to, "LHR", 0.45), "<0.08")
+        .add(flap(from, DEPARTURE_CODE, 0.4), "<0.05")
+        .add(flap(to, ARRIVAL_CODE, 0.45), "<0.08")
         .from("[data-step], [data-counter-wrap]", { opacity: 0, y: 12, duration: 0.35, stagger: 0.03 }, "<")
 
         // 2. Flight: fast, snappy, smooth progression from 0 to 100% (takes ~0.85s).
@@ -178,7 +183,7 @@ export default function Preloader() {
         >
           <span className="overflow-hidden">
             <span data-meta className="block">
-              Amortrav · Boarding
+              Amortrav · London arrival
             </span>
           </span>
           <span className="overflow-hidden">
@@ -189,9 +194,10 @@ export default function Preloader() {
           </span>
         </div>
 
-        {/* The flight: LOS → LHR along an arc; its progress is the page load. */}
-        <div data-stage className="absolute inset-0 flex flex-col items-center justify-center px-5 xl:px-16">
-          <div className="relative w-full max-w-275">
+        {/* The flight: JFK → LHR along an arc; its progress is the page load. */}
+        <div data-stage className="absolute inset-0 flex items-center justify-center px-5 pt-20 pb-24 sm:px-8 xl:px-16 xl:pt-24 xl:pb-28">
+          <div className="w-full max-w-275">
+            <div className="relative">
             <svg viewBox="0 0 1000 240" className="w-full overflow-visible" fill="none">
               <path
                 data-route-base
@@ -230,42 +236,47 @@ export default function Preloader() {
               </g>
             </svg>
 
-            <div className="mt-4 flex justify-between font-mono xl:mt-6">
-              <div>
-                <span data-code="from" className="block text-[44px] leading-none font-medium tracking-tight sm:text-[72px] xl:text-[112px]">
-                  LOS
+            <div className="mt-3 flex items-end justify-between gap-5 font-mono sm:mt-4 xl:mt-5">
+              <div className="min-w-0">
+                <span data-code="from" className="block text-[clamp(3rem,8vw,7rem)] leading-[0.9] font-medium tracking-[-0.06em]">
+                  {DEPARTURE_CODE}
                 </span>
-                <span className="mt-2 block text-caption-m text-light-white uppercase xl:text-caption">Lagos · Departed</span>
+                <span className="mt-2 block text-[10px] text-light-white uppercase tracking-[0.08em] sm:text-caption">{DEPARTURE_CITY} · Departed</span>
               </div>
-              <div className="text-right">
-                <span data-code="to" className="block text-[44px] leading-none font-medium tracking-tight sm:text-[72px] xl:text-[112px]">
-                  LHR
+              <div className="min-w-0 text-right">
+                <span data-code="to" className="block text-[clamp(3rem,8vw,7rem)] leading-[0.9] font-medium tracking-[-0.06em]">
+                  {ARRIVAL_CODE}
                 </span>
-                <span className="mt-2 block text-caption-m text-light-white uppercase xl:text-caption">London · On board</span>
+                <span className="mt-2 block text-[10px] text-light-white uppercase tracking-[0.08em] sm:text-caption">London · Arriving</span>
               </div>
             </div>
           </div>
 
-          {/* Load counter and the three steps of "Box to boarding in three steps". */}
-          <div className="absolute inset-x-5 bottom-5 flex items-end justify-between xl:inset-x-10 xl:bottom-8">
-            <div data-counter-wrap className="font-mono leading-none">
-              <span className="block text-caption-m text-light-white uppercase xl:text-caption">Flight progress</span>
-              <span className="mt-2 flex items-baseline gap-1">
-                <span data-counter className="text-[56px] font-medium tracking-tighter tabular-nums xl:text-[96px]">
+          {/* Progress and steps flow below the route to stay clear of airport labels. */}
+          <div data-counter-wrap className="mt-7 grid grid-cols-[auto_1fr] items-end gap-x-5 gap-y-4 border-t border-white/15 pt-4 sm:mt-8 sm:grid-cols-[auto_1fr_auto] sm:gap-x-8 xl:mt-10 xl:pt-5">
+            <div className="font-mono leading-none">
+              <span className="block text-[10px] text-light-white uppercase tracking-[0.12em] sm:text-caption">Flight progress</span>
+              <span className="mt-1.5 flex items-baseline gap-1">
+                <span data-counter className="text-[42px] font-medium tracking-[-0.06em] tabular-nums sm:text-[52px] xl:text-[64px]">
                   000
                 </span>
-                <span className="text-h3-m text-sky xl:text-h3">%</span>
+                <span className="text-lg text-sky sm:text-xl">%</span>
               </span>
             </div>
-            <ol className="flex gap-4 font-mono text-caption-m uppercase xl:gap-8 xl:text-caption">
+
+            <div className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/15 sm:col-span-1 sm:mb-2.5">
+              <div data-flight-meter className="h-full origin-left scale-x-0 rounded-full bg-sky shadow-[0_0_16px_rgba(74,145,242,0.7)]" />
+            </div>
+
+            <ol className="col-span-2 flex justify-between gap-3 font-mono text-[10px] uppercase sm:col-span-1 sm:justify-end sm:gap-5 sm:text-caption xl:gap-7">
               {STEPS.map((step, i) => (
-                <li key={step} data-step className="flex items-center gap-2 text-white/35 transition-colors duration-300 data-active:text-white">
-                  <span className="text-sky">0{i + 1}</span>
-                  {step}
+                <li key={step} data-step className="flex items-center gap-1.5 text-white/35 transition-colors duration-300 data-active:text-white sm:gap-2">
+                  <span className="text-sky">0{i + 1}</span><span>{step}</span>
                 </li>
               ))}
             </ol>
           </div>
+        </div>
         </div>
 
         {/* Lockup: mark, wordmark and tagline. Hidden until step 4. */}

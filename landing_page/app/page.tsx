@@ -15,16 +15,16 @@ import LuxurySpecs from "./_components/LuxurySpecs";
 import { useI18n } from "@/lib/i18n/context";
 
 const ROUTES = [
-  "LOS → LHR",
-  "JFK → CDG",
-  "ACC → DXB",
-  "NRT → SFO",
-  "LHR → JNB",
-  "DXB → SIN",
-  "CDG → YYZ",
-  "SIN → SYD",
-  "ABV → IST",
-  "GRU → LIS",
+  "LAX → LHR",
+  "JFK → LHR",
+  "ACC → LHR",
+  "NRT → LHR",
+  "JNB → LHR",
+  "DXB → LHR",
+  "CDG → LHR",
+  "SIN → LHR",
+  "ABV → LHR",
+  "GRU → LHR",
 ];
 
 function Hero({ onWatchFilm }: { onWatchFilm: () => void }) {
