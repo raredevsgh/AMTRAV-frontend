@@ -36,7 +36,7 @@ interface ProductDetailSelection {
 }
 
 interface CollectionCardData {
-  tier: "essential" | "pro" | "executive" | "flagship";
+  tier: "essential" | "pro" | "one" | "executive" | "flagship";
   name: string;
   tagline: string;
   material: "Polycarbonate" | "Aluminium" | "Aluminium & Polycarbonate";
@@ -155,6 +155,35 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       "Stage-Free Telescopic Handle",
       "Dual TSA-Approved Latches",
       "Lifetime Structural Guarantee",
+    ],
+  },
+
+  // AMORTRAV One uses the existing Original Cabin 55 / Check-In 68 catalog items.
+  {
+    tier: "one",
+    name: "AMORTRAV One",
+    tagline: "The original grooved aluminium smart case, with TRACE journey tracking and self-weighing built in.",
+    material: "Aluminium",
+    availableMaterials: ["Aluminium"],
+    swatches: PRO_FLAGSHIP_SWATCHES,
+    baseSkus: {
+      cabin: "cabin-55",
+      checkin: "checkin-68",
+      both: "the-pair",
+    },
+    prices: { cabin: 34900, checkin: 42900, both: 71900 },
+    volumes: { cabin: 35, checkin: 65, both: 100 },
+    weights: { cabin: 4.3, checkin: 5.4, both: 9.7 },
+    dimensions: {
+      cabin: "55 × 40 × 23 cm",
+      checkin: "68 × 45 × 28 cm",
+      both: "Matched 55 + 68 cm Duo",
+    },
+    features: [
+      "Grooved anodized aluminium shell",
+      "TRACE Smart Core self-weighing",
+      "Dual TSA combination locks",
+      "Ultra-silent Multiwheels",
     ],
   },
 
@@ -303,6 +332,13 @@ const LUGGAGE_TYPE_LABEL_PARTS: Partial<Record<LuggageTypeKey, { base: string; s
   "trunk-xl": { base: "Trunk", size: "XL" },
 };
 
+const LUGGAGE_TYPE_DETAILS: Partial<Record<LuggageTypeKey, { dimensions?: string; volume?: string; trip?: string }>> = {
+  "cabin-normal": { dimensions: "55 × 40 × 23 cm", volume: "35L", trip: "2–4 days" },
+  "checkin-medium": { dimensions: "68 × 45 × 28 cm", volume: "65L", trip: "Up to 8 days" },
+  "checkin-large": { trip: "Extended trips up to 2 weeks" },
+  "trunk-xl": { volume: "86L", trip: "Long stays and larger loads" },
+};
+
 function luggageTypeLabel(id: LuggageTypeKey, translate: (text: string, vars?: Record<string, string | number>) => string) {
   const familySize = id.match(/^family-(\d)$/)?.[1];
   if (familySize) return translate("Family of {count}", { count: familySize });
@@ -335,9 +371,13 @@ function InteractiveLuggageCard({
   const [customHex, setCustomHex] = useState("#c2a87d");
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Essential is locked to Polycarbonate; others can toggle between Aluminium and Polycarbonate
+  // Essential is polycarbonate-only; collections with one available material stay locked.
   const currentMaterial: "Aluminium" | "Polycarbonate" =
-    collection.tier === "essential" ? "Polycarbonate" : selectedMaterial;
+    collection.availableMaterials?.length === 1
+      ? collection.availableMaterials[0]
+      : collection.tier === "essential"
+      ? "Polycarbonate"
+      : selectedMaterial;
 
   const currentPrice = collection.prices[selectedSize];
   const currentVolume = collection.volumes[selectedSize];
@@ -446,9 +486,9 @@ function InteractiveLuggageCard({
                 <span className="max-w-full text-[11px] font-mono uppercase leading-snug tracking-wider text-mid [overflow-wrap:anywhere]">
                   {tr(currentMaterial)} {tr("Precision")}
                 </span>
-                {collection.tier === "essential" ? (
+                {collection.availableMaterials?.length === 1 || collection.tier === "essential" ? (
                   <span className="max-w-full rounded-full bg-navy/5 border border-navy/10 px-2 py-0.5 text-center text-[9.5px] font-mono font-bold leading-tight text-navy [overflow-wrap:anywhere]">
-                    {tr("Polycarbonate Only")}
+                    {tr(`${currentMaterial} Only`)}
                   </span>
                 ) : (
                   <span className="max-w-full rounded-full bg-brand/10 border border-brand/20 px-2 py-0.5 text-center text-[9.5px] font-mono font-bold leading-tight text-brand [overflow-wrap:anywhere]">
@@ -526,11 +566,11 @@ function InteractiveLuggageCard({
                 {tr(currentMaterial)}
               </span>
             </div>
-            {collection.tier === "essential" ? (
+            {collection.availableMaterials?.length === 1 || collection.tier === "essential" ? (
               <div className="flex items-center justify-between rounded-xl bg-surface p-2 border border-divider">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-navy shrink-0" />
-                  <span className="text-[11px] font-semibold text-navy">{tr("High-Impact Resilient Polycarbonate")}</span>
+                  <span className="text-[11px] font-semibold text-navy">{tr(currentMaterial === "Polycarbonate" ? "High-Impact Resilient Polycarbonate" : "Anodized Aluminium Shell")}</span>
                 </div>
                 <span className="text-[10px] font-mono text-mid font-medium">{tr("Standard")}</span>
               </div>
@@ -839,6 +879,57 @@ function AccessoryCard({
   );
 }
 
+function FamilyBundleCard() {
+  const { tr } = useI18n();
+  const [pieceCount, setPieceCount] = useState(4);
+
+  return (
+    <article className="flex flex-col rounded-3xl border border-divider bg-white p-4 shadow-card">
+      <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-surface/50 p-4">
+        <Image
+          src="/images/trace/hero-pair.jpg"
+          alt={tr("A matched AMORTRAV luggage set")}
+          fill
+          sizes="(min-width: 1024px) 380px, 90vw"
+          className="object-contain"
+        />
+        <span className="absolute left-3 top-3 rounded-full border border-navy/10 bg-white/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy">
+          {tr("Family bundle")}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col pt-4">
+        <h3 className="text-h3-m font-bold text-navy">{tr("Family bundle")}</h3>
+        <p className="mt-2 text-caption leading-relaxed text-mid">
+          {tr("Build a coordinated set for your household from 3 to 6 pieces. Choose your preferred set size and plan the case mix with our team.")}
+        </p>
+        <fieldset className="mt-4">
+          <legend className="mb-2 text-[10px] font-mono uppercase tracking-wider text-mid">{tr("Number of pieces")}</legend>
+          <div className="grid grid-cols-4 gap-1 rounded-xl border border-divider bg-surface p-1">
+            {[3, 4, 5, 6].map((count) => (
+              <button
+                key={count}
+                type="button"
+                aria-pressed={pieceCount === count}
+                onClick={() => setPieceCount(count)}
+                className={`rounded-lg py-2 text-caption font-semibold transition-colors ${pieceCount === count ? "bg-navy text-white" : "text-mid hover:text-navy"}`}
+              >
+                {count}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <p className="mt-3 text-[11px] text-mid">{tr("Set of {count} coordinated cases", { count: pieceCount })}</p>
+        <Link
+          href={`/client-service?format=${encodeURIComponent(`family:family-${pieceCount}`)}`}
+          className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white transition hover:bg-navy-deep"
+        >
+          {tr("Plan a family set")} <ArrowRight className="size-4" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 function ProductDetailsModal({
   selection,
   onClose,
@@ -920,10 +1011,6 @@ export default function ShopView() {
     ? LUGGAGE_TYPE_OPTIONS.family
     : LUGGAGE_TYPE_OPTIONS.collection;
   const selectedLuggageOption = luggageTypeOptions.find((item) => item.id === selectedLuggageType) || luggageTypeOptions[0];
-  const selectedLuggageTypeCanBrowse =
-    Boolean(CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id]) &&
-    LUGGAGE_COLLECTIONS.some((collection) => collection.tier === activeLuggageFamily);
-
   const handleLuggageFamilyChange = (family: LuggageFamilyKey) => {
     setActiveLuggageFamily(family);
     const options = family === "essential"
@@ -935,16 +1022,14 @@ export default function ShopView() {
   };
 
   const handleLuggageTypeAction = () => {
-    if (!selectedLuggageTypeCanBrowse) {
+    if (activeLuggageFamily === "family") {
       const format = `${activeLuggageFamily}:${selectedLuggageOption.id}`;
       router.push(`/client-service?format=${encodeURIComponent(format)}`);
       return;
     }
-
-    const matchingSize = CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id];
-    if (!matchingSize) return;
     setActiveCollection(activeLuggageFamily);
-    setActiveFilter(matchingSize);
+    const matchingSize = CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id];
+    setActiveFilter(matchingSize || "all");
     document.getElementById("product-range-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -1156,7 +1241,9 @@ export default function ShopView() {
                   <option value="essential">{tr("Essential (Polycarbonate)")}</option>
                   <option value="pro">{tr("Pro (Aluminium & Polycarbonate)")}</option>
                   <option value="executive">{tr("Executive (Aluminium & Polycarbonate)")}</option>
+                  <option value="one">{tr("AMORTRAV One")}</option>
                   <option value="flagship">{tr("Flagship (Aluminium & Polycarbonate)")}</option>
+                  <option value="family">{tr("Family bundle")}</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 size-3.5 text-navy/60" />
               </div>
@@ -1242,25 +1329,56 @@ export default function ShopView() {
                 })}
               </div>
 
-              <div className="mt-5 flex flex-col gap-4 rounded-2xl bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <div className="min-w-0">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand">{tr("Size:")}</span>
-                  <p className="mt-0.5 text-caption font-bold text-navy">{luggageTypeLabel(selectedLuggageOption.id, tr)}</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-mid">{tr(selectedLuggageOption.description)}</p>
-                  <a
-                    href="https://www.iata.org/bags/index"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-flex max-w-full text-[11px] font-semibold text-brand underline underline-offset-4 [overflow-wrap:anywhere] hover:text-navy"
-                  >
-                    {tr("Airline Limits:")} IATA ↗
-                  </a>
+              <section aria-live="polite" aria-labelledby="selected-format-heading" className="mt-5 rounded-2xl bg-surface p-4 sm:p-5">
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand">{tr("Selected luggage")}</span>
+                    <h5 id="selected-format-heading" className="mt-1 text-h3-m font-bold text-navy">
+                      {tr(LUGGAGE_FAMILY_LABELS[activeLuggageFamily])} · {luggageTypeLabel(selectedLuggageOption.id, tr)}
+                    </h5>
+                    <p className="mt-1 max-w-2xl text-caption leading-relaxed text-mid">{tr(selectedLuggageOption.description)}</p>
+                    {activeLuggageFamily === "family" && (
+                      <p className="mt-2 text-caption font-semibold text-navy">
+                        {tr("Choose a family set from 3 to 6 pieces. Final piece mix and pricing depend on the selected cases.")}
+                      </p>
+                    )}
+                    <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+                      {[
+                        ["Collection", LUGGAGE_FAMILY_LABELS[activeLuggageFamily]],
+                        ["Size", luggageTypeLabel(selectedLuggageOption.id, tr)],
+                        ["Dimensions", LUGGAGE_TYPE_DETAILS[selectedLuggageOption.id]?.dimensions || "Details on request"],
+                        ["Capacity", [LUGGAGE_TYPE_DETAILS[selectedLuggageOption.id]?.volume, LUGGAGE_TYPE_DETAILS[selectedLuggageOption.id]?.trip].filter(Boolean).join(" · ") || "Details on request"],
+                      ].map(([label, value]) => (
+                        <div key={label} className="rounded-xl border border-divider bg-white px-3 py-2.5">
+                          <span className="block text-[9px] font-mono uppercase tracking-wider text-mid">{tr(label)}</span>
+                          <span className="mt-1 block text-[11px] font-semibold text-navy">{tr(value)}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {activeLuggageFamily !== "family" && (
+                      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                        {(LUGGAGE_COLLECTIONS.find((collection) => collection.tier === activeLuggageFamily)?.features || []).map((feature) => (
+                          <li key={feature} className="flex items-center gap-1.5 text-[11px] text-mid">
+                            <Check className="size-3.5 shrink-0 text-brand" />{tr(feature)}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {activeLuggageFamily !== "family" && <a
+                      href="https://www.iata.org/bags/index"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex max-w-full text-[11px] font-semibold text-brand underline underline-offset-4 [overflow-wrap:anywhere] hover:text-navy"
+                    >
+                      {tr("Airline Limits:")} IATA ↗
+                    </a>}
+                  </div>
+                  <button type="button" onClick={handleLuggageTypeAction} className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-navy px-5 py-2.5 text-caption font-semibold text-white transition hover:bg-navy-deep">
+                    {tr(activeLuggageFamily === "family" ? "Plan a family set" : "See matching luggage")}
+                    <ArrowRight className="size-4" />
+                  </button>
                 </div>
-                <button type="button" onClick={handleLuggageTypeAction} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-navy px-5 py-2.5 text-caption font-semibold text-white transition hover:bg-navy-deep">
-                  {tr(selectedLuggageTypeCanBrowse ? "Browse available luggage" : "Ask us about this format")}
-                  <ArrowRight className="size-4" />
-                </button>
-              </div>
+              </section>
             </div>
           </div>
         </section>
@@ -1284,6 +1402,7 @@ export default function ShopView() {
               />
             );
           })}
+          {(activeCollection === "all" || activeCollection === "family") && <FamilyBundleCard />}
         </div>
       </section>
 

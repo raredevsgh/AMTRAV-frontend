@@ -51,7 +51,7 @@ export default function ClientServiceForm({ initialFormat = "" }: { initialForma
   const [topic, setTopic] = useState(initialFormat ? "Bespoke Studio Commission" : "Order or Delivery Question");
   const [reference, setReference] = useState("");
   const [message, setMessage] = useState<string | null>(null);
-  const messageValue = message ?? (selectedFormat ? `${tr("Ask us about this format")}: ${selectedFormat}` : "");
+  const messageValue = message ?? (selectedFormat ? `${tr(familyKey === "family" ? "I would like help planning this family set" : "I would like to learn more about this luggage format")}: ${selectedFormat}` : "");
   const [submitting, setSubmitting] = useState(false);
   const [sentTicket, setSentTicket] = useState<string | null>(null);
 
