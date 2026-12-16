@@ -3,8 +3,9 @@ import { warrantyPolicy } from "@/lib/policies";
 import LegalView from "../_components/LegalView";
 
 export const metadata: Metadata = {
-  title: "Lifetime Functional Guarantee | Covered for All Years",
-  description: "AMORTRAV Unconditional Lifetime Functional Guarantee — Covered for all years, free repairs and parts anytime across our global atelier network.",
+  title: "Product warranty",
+  description: "Product warranty details pending confirmation before launch.",
+  robots: { index: false, follow: true },
 };
 
 export default function WarrantyPage() {

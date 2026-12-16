@@ -1,12 +1,12 @@
-import ClientServiceForm from "./ClientServiceForm";
+import type { Metadata } from "next";
+import LaunchNotice from "../services/LaunchNotice";
 
-type ClientServicePageProps = {
-  searchParams: Promise<{ format?: string | string[] }>;
+export const metadata: Metadata = {
+  title: "Client support in development",
+  description: "AMORTRAV support channels are being prepared and are not yet available.",
+  robots: { index: false, follow: true },
 };
 
-export default async function ClientServicePage({ searchParams }: ClientServicePageProps) {
-  const params = await searchParams;
-  const format = Array.isArray(params.format) ? params.format[0] : params.format;
-
-  return <ClientServiceForm initialFormat={format} />;
+export default function ClientServicePage() {
+  return <LaunchNotice title="Client support" description="AMORTRAV is preparing its support channels. Product, order and repair enquiries cannot yet be handled through this website." />;
 }

@@ -4,14 +4,14 @@ import ForBrandsContent from "./ForBrandsContent";
 export const metadata: Metadata = {
   title: "For brands",
   description:
-    "We're developing AMORTRAV TRACE to bring location intelligence, security features and connected services to compatible luggage and travel accessories.",
+    "AMORTRAV TRACE™ is in development. Partnership and integration capabilities have not been confirmed.",
   alternates: {
     canonical: "/for-brands",
   },
   openGraph: {
     title: "For brands · AMORTRAV",
     description:
-      "We're developing AMORTRAV TRACE to bring location intelligence, security features and connected services to compatible luggage and travel accessories.",
+      "AMORTRAV TRACE™ is in development. Partnership and integration capabilities have not been confirmed.",
     url: "/for-brands",
   },
 };

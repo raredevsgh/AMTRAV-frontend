@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { SHOP_LINK } from "./nav";
 import { useI18n } from "@/lib/i18n/context";
-import { useCart } from "@/lib/shop";
 
 export default function SiteNav({ isNegative = false }: { isNegative?: boolean }) {
   const pathname = usePathname();
@@ -31,13 +30,13 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
     { href: "/for-brands", label: t("nav.brands", "For brands") },
   ];
 
-  const serviceLinks = [
-    { href: "/customise", label: tr("AMTRAV UNIQUE Studio"), desc: tr("Bespoke 3D luggage configurator"), badge: "3D" },
-    { href: "/services/registration", label: tr("Luggage Registration"), desc: tr("Activate your Lifetime Guarantee") },
-    { href: "/services/lock-tutorial", label: tr("TSA Lock Tutorial"), desc: tr("Interactive combination dial guide") },
-    { href: "/services/tracking", label: tr("Order & Return Tracking"), desc: tr("DHL luxury logistics milestones") },
-    { href: "/services/repairs", label: tr("Repair Service Portal"), desc: tr("Certified global repair hubs") },
-    { href: "/services/stores", label: tr("Boutique Store Locator"), desc: tr("VIP in-store appointments") },
+  const serviceLinks: { href: string; label: string; desc: string; badge?: string }[] = [
+    { href: "/customise", label: tr("Design concepts"), desc: tr("Personalisation is being explored") },
+    { href: "/services/registration", label: tr("Product registration"), desc: tr("Planned service · not available yet") },
+    { href: "/services/lock-tutorial", label: tr("Product guides"), desc: tr("Instructions will be published before launch") },
+    { href: "/services/tracking", label: tr("Order updates"), desc: tr("No orders are currently available") },
+    { href: "/services/repairs", label: tr("Repairs and care"), desc: tr("Service details pending confirmation") },
+    { href: "/services/stores", label: tr("Retail locations"), desc: tr("No locations are confirmed") },
   ];
 
   return (
@@ -94,7 +93,7 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
           >
             <div className="border-b border-divider pb-2 px-2.5 mb-1.5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-mid">
-                {tr("Atelier & Client Care")}
+              {tr("Services in development")}
               </span>
             </div>
             <div className="space-y-1">
@@ -126,12 +125,11 @@ export default function SiteNav({ isNegative = false }: { isNegative?: boolean }
   );
 }
 
-export function ShopLink({ onClick, isNegative = false }: { onClick?: () => void; isNegative?: boolean }) {
+export function ShopLink({ isNegative = false }: { isNegative?: boolean }) {
   const pathname = usePathname();
   const isShop = pathname === SHOP_LINK.href || pathname.startsWith("/shop");
   const active = isShop;
   const { t } = useI18n();
-  const { totalItems } = useCart();
 
   const className = `relative group flex size-9 sm:size-11 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out-soft hover:bg-sky hover:shadow-xs active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
     active
@@ -143,31 +141,13 @@ export function ShopLink({ onClick, isNegative = false }: { onClick?: () => void
       : "border-[1.5px] border-ink/80 bg-surface/80 hover:border-ink hover:bg-surface text-navy"
   }`;
 
-  const handleClick = (e: React.MouseEvent) => {
-    // If user is already on /shop and clicks the cart/shop icon, open the cart drawer!
-    if (isShop && onClick) {
-      e.preventDefault();
-      onClick();
-    }
-    // If not on /shop, Link navigates naturally to /shop so user sees the shop screen!
-  };
-
-  const handleBadgeClick = (e: React.MouseEvent) => {
-    if (onClick) {
-      e.preventDefault();
-      e.stopPropagation();
-      onClick();
-    }
-  };
-
   return (
     <Link
       href={SHOP_LINK.href}
-      onClick={handleClick}
-      aria-label={active ? t("nav.cart", "Cart") : t("nav.shop", "Shop")}
+      aria-label={t("nav.shop", "Explore concept collections")}
       aria-current={active ? "page" : undefined}
       className={className}
-      title={isShop ? "View Pre-Order Cart" : "Explore Luggage Shop"}
+      title="Explore concept collections"
     >
       <Image
         src="/icons/shop-cart.svg"
@@ -183,15 +163,6 @@ export function ShopLink({ onClick, isNegative = false }: { onClick?: () => void
             : "brightness-50 group-hover:brightness-0 group-hover:invert"
         }`}
       />
-      {totalItems > 0 && (
-        <span
-          onClick={handleBadgeClick}
-          className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white shadow-xs cursor-pointer hover:scale-115 transition-transform"
-          title="Open Cart"
-        >
-          {totalItems}
-        </span>
-      )}
     </Link>
   );
 }

@@ -4,7 +4,8 @@ import LegalView from "../_components/LegalView";
 
 export const metadata: Metadata = {
   title: "Shipping & Returns",
-  description: "Worldwide priority shipping, delivery times and 30-day return policy.",
+  description: "Shipping and delivery details pending confirmation before launch.",
+  robots: { index: false, follow: true },
 };
 
 export default function ShippingReturnsPage() {

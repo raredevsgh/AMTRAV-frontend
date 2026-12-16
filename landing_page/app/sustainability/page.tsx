@@ -4,7 +4,7 @@ import SustainabilityContent from "./SustainabilityContent";
 export const metadata: Metadata = {
   title: "Sustainability at AMORTRAV",
   description:
-    "How AMORTRAV combats disposable travel gear through modular repairability, lifetime coverage, and recyclable aerospace materials.",
+    "AMORTRAV's developing approach to repairability, material selection and environmental impact.",
   alternates: { canonical: "/sustainability" },
 };
 

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { GET_THE_APP_HREF } from "./nav";
 import { useI18n } from "@/lib/i18n/context";
 import { useRegion } from "@/lib/region";
 import CurrencySwitcher from "./CurrencySwitcher";
@@ -87,7 +86,7 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
     { href: "/how-it-works", label: t("nav.how", "How it works") },
     { href: "/for-brands", label: t("nav.brands", "For brands") },
     { href: "/shop", label: t("nav.shop", "Shop now") },
-    { href: "/customise", label: tr("AMTRAV UNIQUE Studio"), badge: "3D" },
+    { href: "/customise", label: tr("Design concepts"), badge: "Planned" },
     { href: "/services", label: tr("Client Services") },
   ];
 
@@ -287,7 +286,7 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
           </div>
 
           <Link
-            href={GET_THE_APP_HREF}
+            href="/about"
             onClick={requestClose}
             style={{ "--dock-delay": "400ms" } as CSSProperties}
             className={`mobile-menu-dock group flex h-13 w-full items-center justify-center gap-2 rounded-full text-base font-semibold shadow-sm transition-all duration-200 hover:opacity-95 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -296,7 +295,7 @@ function NavigationDialog({ pathname, close, restoreFocus, isNegative = false }:
                 : "bg-brand text-white focus-visible:outline-brand"
             }`}
           >
-            <span>{t("nav.joinShort", "Join the list")}</span>
+            <span>{t("nav.joinShort", "Our story")}</span>
             <Image
               src="/icons/arrow-white.svg"
               alt=""

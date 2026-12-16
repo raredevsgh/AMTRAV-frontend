@@ -4,11 +4,11 @@ import FeaturesContent from "./FeaturesContent";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Discover AMORTRAV smart luggage features: one-time claim card security, flight-safe wireless controls, receipts and document storage, and manufacturer warranty tracking.",
+    "Explore the developing AMORTRAV TRACE™ travel technology concept and its planned capabilities.",
   alternates: { canonical: "/features" },
   openGraph: {
     title: "Features · AMORTRAV",
-    description: "One-time claim codes, flight-safe wireless mode, bag receipts, and warranty alerts.",
+    description: "Explore the AMORTRAV TRACE™ travel technology concept, which is in development.",
     url: "/features",
   },
 };

@@ -99,13 +99,13 @@ const COUNTRY_KEY = "amortrav.country";
 const CURRENCY_KEY = "amortrav.currency";
 const listeners = new Set<() => void>();
 
-let cachedCountry: string = "NO";
-let cachedCurrency: string = "NOK";
+let cachedCountry: string = "GB";
+let cachedCurrency: string = "GBP";
 let dynamicRates: Record<string, number> = {};
 let lastRatesFetch: number = 0;
 
 function getSnapshot(): string {
-  if (typeof window === "undefined") return "NO:NOK";
+  if (typeof window === "undefined") return "GB:GBP";
   try {
     const savedCountry = localStorage.getItem(COUNTRY_KEY);
     const savedCurrency = localStorage.getItem(CURRENCY_KEY);
@@ -124,7 +124,7 @@ function getSnapshot(): string {
 }
 
 function getServerSnapshot(): string {
-  return "NO:NOK";
+  return "GB:GBP";
 }
 
 function subscribeRegion(callback: () => void) {

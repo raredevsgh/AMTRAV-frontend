@@ -4,8 +4,9 @@ import LegalView from "../_components/LegalView";
 
 export const metadata: Metadata = {
   title: "Return Policy",
-  description: "30-day unused return policy, Smart Core unpairing requirements, and complimentary insured collection.",
+  description: "Return and exchange details pending legal and operational confirmation.",
   alternates: { canonical: "/return-policy" },
+  robots: { index: false, follow: true },
 };
 
 export default function ReturnPolicyPage() {

@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import Button from "./_components/Button";
 import FaqList from "./_components/FaqList";
 import PhotoTile from "./_components/PhotoTile";
 import ProductVideo from "./_components/ProductVideo";
 import ScrollBackdrop from "./_components/ScrollBackdrop";
 import Tag from "./_components/Tag";
-import Testimonials, { type Testimonial } from "./_components/Testimonials";
 import FilmModal from "./_components/FilmModal";
 import LuxurySpecs from "./_components/LuxurySpecs";
 import { useI18n } from "@/lib/i18n/context";
@@ -42,22 +42,22 @@ function Hero({ onWatchFilm }: { onWatchFilm: () => void }) {
       <div data-stagger className="relative flex w-full flex-col items-start gap-5 xl:max-w-[588px] xl:min-w-0 xl:flex-1 xl:gap-[26px]">
         <p data-enter className="flex min-h-9 max-w-full flex-wrap items-center gap-2.5 rounded-full bg-navy-deep py-1 pr-4 pl-2 text-caption-m text-blue-pale xl:text-caption">
           <Image src="/icons/eyebrow-new.svg" alt="" width={26} height={24} />
-          {t("landing.heroEyebrow", "Smart luggage, paired to your phone")}
+          {t("landing.heroEyebrow", "Travel technology in development")}
         </p>
         <h1 data-enter className="text-display-m font-bold text-white xl:text-display">
           {t("landing.heroTitleLead", "Travel with a")}{" "}
           <span className="relative text-sky">
-            {t("landing.heroTitleBetter", "better")}
+          {t("landing.heroTitleBetter", "more confident")}
             {/* The underline draws in once the heading has risen. */}
             <span data-enter="grow" className="absolute inset-0 [--motion-delay:550ms]">
               <Image src="/icons/hero-underline-m.svg" alt="" width={121} height={3} className="absolute top-[51px] left-0 max-w-none xl:hidden" />
               <Image src="/icons/hero-underline.svg" alt="" width={231} height={6} className="absolute top-[67px] left-0 hidden max-w-none xl:block" />
             </span>
           </span>{" "}
-          {t("landing.heroTitleEnd", "sense of control")}
+          {t("landing.heroTitleEnd", "journeys")}
         </h1>
         <p data-enter className="text-small text-blue-pale xl:w-[500px] xl:text-lead xl:tracking-normal">
-          {t("landing.heroSubhead", "Amortrav bags pair to your account in seconds, stay flight-safe on the plane and keep their papers right in the app.")}
+          {t("landing.heroSubhead", "AMORTRAV is developing premium luggage and connected travel technology. Explore the vision behind AMORTRAV TRACE™; product features, availability and launch timing are still being confirmed.")}
         </p>
         {/* Mobile Action Buttons: Strict HCI Hierarchy (Primary + Secondary only) */}
         <div data-enter className="flex w-full items-center gap-3 xl:hidden">
@@ -171,32 +171,32 @@ function Experience() {
     {
       kind: "journey" as const,
       title: t("landing.expJourneyTitle", "Journey Log"),
-      text: t("landing.expJourneyText", "Follow your luggage journey through a clear timeline of location, separation, impact, weight and security events."),
+      text: t("landing.expJourneyText", "A connected journey view is part of the AMORTRAV TRACE™ development vision. Its scope and availability are not yet confirmed."),
     },
     {
       kind: "impact" as const,
       title: t("landing.expImpactTitle", "Impact Detection"),
-      text: t("landing.expImpactText", "Get a time-stamped record when your luggage takes a significant handling impact during travel."),
+      text: t("landing.expImpactText", "Impact information is being explored as a possible future capability. It is not currently available."),
     },
     {
       kind: "weight" as const,
       title: t("landing.expWeightTitle", "Accurate Weight"),
-      text: t("landing.expWeightText", "Lift, check and travel with confidence. See your luggage weight on the case and inside the app."),
+      text: t("landing.expWeightText", "Weight information is being explored as a possible future capability. No weighing feature is currently offered."),
     },
     {
       kind: "location" as const,
       title: t("landing.expLocationTitle", "TRACE Location"),
-      text: t("landing.expLocationText", "Nearby Bluetooth, GNSS and cellular positioning combine for live and last-known luggage visibility."),
+      text: t("landing.expLocationText", "Location updates are part of the development vision and would depend on a confirmed device, network and service design."),
     },
     {
       kind: "security" as const,
       title: t("landing.expSecurityTitle", "Theft & Tamper"),
-      text: t("landing.expSecurityText", "Activate Theft Mode, monitor unexpected movement and keep a record of important security events."),
+      text: t("landing.expSecurityText", "Security and movement notifications are being considered. No theft-detection or recovery service is promised."),
     },
     {
       kind: "status" as const,
       title: t("landing.expStatusTitle", "One Connected View"),
-      text: t("landing.expStatusText", "Location, weight, impact history, lock status, battery and alerts, all managed from one app."),
+      text: t("landing.expStatusText", "AMORTRAV is exploring how travel information could come together in one place. The product and app experience remain in development."),
     },
   ];
 
@@ -205,10 +205,10 @@ function Experience() {
       <div className="flex w-full max-w-full flex-col items-center gap-6 xl:gap-8 xl:py-[66px]">
         <div data-reveal className="flex w-full min-w-0 flex-col items-center gap-2 text-center xl:w-auto xl:max-w-[505px] xl:gap-5">
           <p className="text-caption-m text-brand font-semibold uppercase xl:text-small">
-            {t("landing.expEyebrow", "THE EXPERIENCE")}
+            {t("landing.expEyebrow", "DEVELOPMENT VISION")}
           </p>
           <h2 className="text-h1-m font-bold text-navy xl:text-h1">
-            {t("landing.expTitle", "Know where things stand")}
+            {t("landing.expTitle", "Travel with a clearer sense of what matters")}
           </h2>
         </div>
         <div data-stagger className="-mx-4 sm:-mx-5 flex w-[calc(100%+32px)] sm:w-[calc(100%+40px)] max-w-[100vw] gap-4 overflow-x-auto px-4 sm:px-5 pb-4 pt-1 snap-x snap-mandatory [scrollbar-width:none] [-webkit-overflow-scrolling:touch] md:mx-0 md:w-full md:grid md:grid-cols-2 xl:grid-cols-3 xl:gap-6 xl:overflow-visible xl:p-0">
@@ -241,7 +241,7 @@ function Travel() {
           {t("landing.travelTitle", "Built for the walk to the gate.")}
         </h2>
         <p className="text-small text-mid xl:w-[380px] xl:shrink-0 xl:text-body">
-          {t("landing.travelSubhead", "Curbside, concourse, carousel. Your bag stays paired to you the whole way, and its papers ride along in the app.")}
+          {t("landing.travelSubhead", "From departure to arrival, travel should feel like freedom, confidence, comfort and discovery. That belief guides the AMORTRAV product vision.")}
         </p>
       </div>
       <div className="flex flex-col gap-3 xl:flex-row xl:gap-4">
@@ -276,17 +276,17 @@ function Explore() {
       href: "/features",
       label: t("landing.exploreFeaturesLabel", "Features"),
       title: t("landing.exploreFeaturesTitle", "Everything your bag should've done already."),
-      text: t("landing.exploreFeaturesText", "Journey Log, impact detection, accurate weight, location and theft protection in one app."),
-      tags: ["Journey Log", "Weight", "Theft Mode"],
+      text: t("landing.exploreFeaturesText", "Explore the capabilities being considered for AMORTRAV TRACE™. All remain in development."),
+      tags: ["In development", "Travel technology", "AMORTRAV TRACE™"],
       buttonLabel: t("landing.exploreFeaturesBtn", "Explore"),
       dark: true,
     },
     {
       href: "/how-it-works",
       label: t("landing.exploreHowLabel", "How it works"),
-      title: t("landing.exploreHowTitle", "Box to boarding in three steps."),
-      text: t("landing.exploreHowText", "Unbox, pair in the app, fly. No Bluetooth menus."),
-      tags: ["1 · Unbox", "2 · Pair", "3 · Fly"],
+      title: t("landing.exploreHowTitle", "A travel experience taking shape."),
+      text: t("landing.exploreHowText", "The product, app and service journeys are being designed together. Pairing and flight behaviour are not yet confirmed."),
+      tags: ["Research", "Prototyping", "Testing"],
       buttonLabel: t("landing.exploreHowBtn", "Find more"),
       dark: false,
     },
@@ -294,8 +294,8 @@ function Explore() {
       href: "/for-brands",
       label: t("landing.exploreBrandsLabel", "For brands"),
       title: t("landing.exploreBrandsTitle", "Bring more to the bags you make."),
-      text: t("landing.exploreBrandsText", "Explore connected features for your luggage, from location to security and ownership."),
-      tags: ["Location", "Security", "Ownership"],
+      text: t("landing.exploreBrandsText", "We are exploring collaborations around connected travel. Compatibility, partners and features remain to be confirmed."),
+      tags: ["Partnerships", "In development", "Enquiries"],
       buttonLabel: t("landing.exploreBrandsBtn", "Talk to us"),
       dark: false,
     },
@@ -336,19 +336,19 @@ function Faq() {
   const faqItems = [
     {
       question: t("landing.faqQ1", "Does it work in the air?"),
-      answer: t("landing.faqA1", "Not while you fly. Flight-safe mode turns the radios off for takeoff, and the bag checks in again once you land."),
+      answer: t("landing.faqA1", "AMORTRAV TRACE™ is in development. No flight or radio behaviour is currently promised."),
     },
     {
       question: t("landing.faqQ2", "Is it live tracking?"),
-      answer: t("landing.faqA2", "Position depends on GPS and mobile signal, and a hold or a basement can block both. When live signal is missing, the app shows the last known position with its time."),
+      answer: t("landing.faqA2", "No continuous or live tracking service is currently available. Any future location updates may be approximate, delayed or unavailable."),
     },
     {
       question: t("landing.faqQ3", "Will it tell me if my bag is stolen?"),
-      answer: t("landing.faqA3", "It won't call it theft. The app shows movement and security events reported by the device, with the details you need to decide what to do next."),
+      answer: t("landing.faqA3", "No theft detection or recovery service is currently offered. Security capabilities remain under development."),
     },
     {
       question: t("landing.faqQ4", "Who can see where my bag is?"),
-      answer: t("landing.faqA4", "Only the account the bag is paired to. Your receipts and files stay private to you, not the brand."),
+      answer: t("landing.faqA4", "App availability, account features and connected-product data handling are being confirmed before launch."),
     },
   ];
 
@@ -366,34 +366,6 @@ export default function Home() {
   const { t } = useI18n();
   const [filmOpen, setFilmOpen] = useState(false);
 
-  const testimonials: readonly Testimonial[] = [
-    {
-      quote: t("landing.t1Quote", "“I watched my bag go through the flap at check-in. Eleven hours later, in Lisbon, I still didn't know if it was on my plane.”"),
-      name: t("landing.t1Name", "B. Young"),
-      label: t("landing.t1Label", "An overwhelmed traveller"),
-      avatar: "/img/testimonial-avatar.png",
-      avatarMobile: "/img/testimonial-avatar-m.png",
-    },
-    {
-      quote: t("landing.t2Quote", "“Three airports in one day. At every connection, I kept wondering whether my suitcase had made the same journey.”"),
-      name: t("landing.t2Name", "The connecting traveller"),
-      label: t("landing.t2Label", "Illustrative traveller story"),
-      avatar: "/img/traveller-connecting.webp",
-    },
-    {
-      quote: t("landing.t3Quote", "“With the kids, the passports and the gate change to manage, worrying about our bags was one more thing on my list.”"),
-      name: t("landing.t3Name", "The family trip organiser"),
-      label: t("landing.t3Label", "Illustrative traveller story"),
-      avatar: "/img/traveller-family.webp",
-    },
-    {
-      quote: t("landing.t4Quote", "“I kept checking the carousel long after it stopped. A clear update would have helped me decide what to do next.”"),
-      name: t("landing.t4Name", "The frequent flyer"),
-      label: t("landing.t4Label", "Illustrative traveller story"),
-      avatar: "/img/traveller-frequent.webp",
-    },
-  ];
-
   return (
     <>
       <Hero onWatchFilm={() => setFilmOpen(true)} />
@@ -401,7 +373,12 @@ export default function Home() {
       <Experience />
       <Travel />
       <LuxurySpecs />
-      <Testimonials items={testimonials} />
+      <section className="rounded-3xl bg-navy px-6 py-10 text-white shadow-card sm:px-10 xl:rounded-[32px] xl:px-14 xl:py-14">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-faint">{t("landing.founderEyebrow", "A note from our founder")}</p>
+        <h2 className="mt-3 max-w-3xl text-h2-m font-bold xl:text-h2">{t("landing.founderMessage", "Travel should feel like freedom, confidence, comfort and discovery—not uncertainty about the things you carry.")}</h2>
+        <p className="mt-4 text-caption text-blue-pale">{t("landing.founderName", "Bernard Senior Ansah · Founder")}</p>
+        <Link href="/about" className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-caption font-semibold text-white hover:bg-white/10">{t("landing.founderLink", "Read our story")}<ArrowRight className="size-4" /></Link>
+      </section>
       <Explore />
       <Faq />
       <ScrollBackdrop />
