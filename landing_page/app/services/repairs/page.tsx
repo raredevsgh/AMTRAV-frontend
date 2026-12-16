@@ -254,11 +254,7 @@ export default function RepairsPage() {
                 </span>
                 <ul className="text-caption text-mid space-y-2 divide-y divide-divider/60">
                   <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">{tr("Oslo Flagship Atelier")}</span>
-                    <span>Karl Johans gate 22</span>
-                  </li>
-                  <li className="pt-1.5 flex justify-between">
-                    <span className="font-semibold text-navy">{tr("London Mayfair")}</span>
+                    <span className="font-semibold text-navy">{tr("London Flagship Atelier")}</span>
                     <span>15 Old Bond Street</span>
                   </li>
                   <li className="pt-1.5 flex justify-between">

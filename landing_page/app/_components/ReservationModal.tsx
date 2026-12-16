@@ -141,7 +141,7 @@ export default function ReservationModal({
       // Generate real reference ID: e.g. AMT-RES-84920
       const randomCode = Math.floor(10000 + Math.random() * 90000).toString();
       const refId = `AMT-RES-${randomCode}`;
-      const batchNo = `Batch #24 (Munich Atelier)`;
+      const batchNo = `Batch #24 (London Atelier)`;
       
       const payload = {
         reservation_id: refId,
@@ -647,7 +647,7 @@ export default function ReservationModal({
                         {tr("Insured Atelier Courier")}
                       </span>
                       <span className="text-[11px] text-mid block">
-                        {tr("Direct from Munich with real-time GPS tracking.")}
+                        {tr("Direct from London with real-time GPS tracking.")}
                       </span>
                       <span className="text-caption font-bold text-emerald-600 mt-1 block">
                         {tr("Complimentary (Included)")}

@@ -191,7 +191,7 @@ export default function RegistrationPage() {
                   className="w-full rounded-xl border border-divider px-4 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
                 >
                   <option value="AMTRAV Online Boutique">{tr("AMTRAV Online Boutique")}</option>
-                  <option value="AMTRAV Oslo Flagship Store">{tr("AMTRAV Oslo Flagship Store")}</option>
+                  <option value="AMTRAV London Flagship Store">{tr("AMTRAV London Flagship Store")}</option>
                   <option value="AMTRAV London Mayfair Boutique">{tr("AMTRAV London Mayfair Boutique")}</option>
                   <option value="Authorized Luxury Department Store">{tr("Authorized Luxury Department Store")}</option>
                   <option value="Gift / Transfer of Ownership">{tr("Gift / Transfer of Ownership")}</option>

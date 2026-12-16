@@ -139,7 +139,7 @@ export const returnPolicyDoc: LegalDocument = {
       heading: "Refund Timing & Method",
       bullets: [
         "All approved returns receive complimentary insured DHL Express return collection from your home or office.",
-        "Refunds are inspected at our Cologne or Oslo atelier within 48 hours of receipt and credited back to the original payment method (Stripe card, Apple Pay, Google Pay, or Klarna).",
+        "Refunds are inspected at our London atelier within 48 hours of receipt and credited back to the original payment method (Stripe card, Apple Pay, Google Pay, or Klarna).",
         "Depending on your issuing bank, funds clear within 3–5 business days after approval.",
       ],
     },
@@ -162,8 +162,8 @@ export const imprintDoc: LegalDocument = {
       bullets: [
         "Company Name: Amortrav AS",
         "Legal Form: Aksjeselskap (Private Limited Company registered in Norway)",
-        "Headquarters & Flagship Atelier: Karl Johans gate 22, 0159 Oslo, Norway",
-        "European Engineering & Quality Center: Cologne / Munich Logistics Hub, Germany",
+        "Headquarters & Flagship Atelier: London, United Kingdom",
+        "European Engineering & Quality Center: London, United Kingdom",
       ],
     },
     {

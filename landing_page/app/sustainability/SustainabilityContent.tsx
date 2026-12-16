@@ -14,7 +14,7 @@ const INITIATIVES = [
   {
     title: "Built to Be Repaired, Never Replaced",
     description:
-      "Mechanical fasteners instead of permanent glues mean our workshops in Oslo, Berlin, London, Paris, New York, and Tokyo can swap Multiwheels, handles, or latches while you wait.",
+      "Mechanical fasteners instead of permanent glues mean our workshops in London, Berlin, Paris, New York, and Tokyo can swap Multiwheels, handles, or latches while you wait.",
   },
   {
     title: "Circular Metals & Virgin Polycarbonate",

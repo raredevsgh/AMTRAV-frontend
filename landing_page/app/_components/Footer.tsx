@@ -445,7 +445,7 @@ export default function Footer() {
             <span className="text-divider">·</span>
             <Link href="/site-map" className="hover:text-navy">{t("footer.sitemap", "Sitemap")}</Link>
             <span className="text-divider">·</span>
-            <Link href="/imprint" className="hover:text-navy">Oslo · Cologne</Link>
+            <Link href="/imprint" className="hover:text-navy">London</Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

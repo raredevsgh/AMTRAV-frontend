@@ -19,26 +19,15 @@ interface StoreLocation {
 
 const STORES: StoreLocation[] = [
   {
-    id: "oslo",
-    name: "AMTRAV Oslo Flagship Atelier",
-    city: "Oslo",
-    country: "Norway",
-    continent: "Europe",
-    address: "Karl Johans gate 22, 0159 Oslo",
-    hours: "Mon – Sat: 10:00 – 19:00",
-    phone: "+47 22 41 80 00",
-    services: ["Official Repair Hub", "Hot Foil Monogramming", "3D Custom Studio"],
-  },
-  {
-    id: "london",
-    name: "AMTRAV London Mayfair",
+    id: "london-atelier",
+    name: "AMTRAV London Flagship Atelier",
     city: "London",
     country: "United Kingdom",
     continent: "Europe",
     address: "15 Old Bond Street, Mayfair, London W1S 4AX",
     hours: "Mon – Sat: 10:00 – 18:30",
     phone: "+44 20 7493 8312",
-    services: ["Official Repair Hub", "VIP Private Salon", "Bespoke Monogramming"],
+    services: ["Official Repair Hub", "Hot Foil Monogramming", "3D Custom Studio"],
   },
   {
     id: "paris",

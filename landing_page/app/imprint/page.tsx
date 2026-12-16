@@ -4,7 +4,7 @@ import LegalView from "../_components/LegalView";
 
 export const metadata: Metadata = {
   title: "Imprint & Legal Notice",
-  description: "Official corporate registration, Oslo headquarters details, and regulatory compliance information for Amortrav AS.",
+  description: "Official corporate registration, London headquarters details, and regulatory compliance information for Amortrav AS.",
   alternates: { canonical: "/imprint" },
 };
 

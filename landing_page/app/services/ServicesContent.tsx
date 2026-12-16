@@ -40,7 +40,7 @@ const SERVICES = [
   {
     title: "Boutique Store Locator",
     subtitle: "VIP Private Appointments",
-    description: "Locate our flagship stores in Oslo, London, Paris, New York, and Tokyo for bespoke consultations.",
+    description: "Locate our flagship stores in London, Paris, New York, and Tokyo for bespoke consultations.",
     href: "/services/stores",
     icon: MapPin,
     badge: "Global",

@@ -181,7 +181,7 @@ function TrackingContent() {
             </h1>
             <p className="mt-2 text-small text-mid max-w-2xl">
               {isReturnMode
-                ? tr("Follow your insured DHL return pickup, Oslo/Cologne atelier inspection, and refund or exchange dispatch status.")
+                ? tr("Follow your insured DHL return pickup, London atelier inspection, and refund or exchange dispatch status.")
                 : tr("Check the real-time allocation, atelier assembly, customs clearance, and white-glove courier delivery of your AMTRAV luggage.")}
             </p>
           </div>

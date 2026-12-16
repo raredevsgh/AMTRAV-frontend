@@ -6,9 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 const REGIONAL_LINES = [
-  { region: "Norway & Nordic Concierge", number: "+47 22 41 80 00", tel: "tel:+4722418000", hours: "Mon – Sat · 09:00 – 19:00 CET" },
   { region: "United Kingdom (Mayfair)", number: "+44 20 7493 8312", tel: "tel:+442074938312", hours: "Mon – Sat · 10:00 – 18:30 GMT" },
-  { region: "Germany & Central Europe", number: "+49 30 889 1300", tel: "tel:+49308891300", hours: "Mon – Sat · 09:00 – 19:00 CET" },
   { region: "America & Canada", number: "+1 212 555 0199", tel: "tel:+12125550199", hours: "Mon – Sat · 09:00 – 19:00 EST" },
   { region: "Australia & Asia", number: "+81 3 3572 1898", tel: "tel:+81335721898", hours: "Daily · 10:30 – 20:30 JST" },
 ];

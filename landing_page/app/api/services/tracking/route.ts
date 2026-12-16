@@ -32,7 +32,7 @@ export async function POST(req: Request) {
             detail: "Collected by DHL Express courier and scanned into return transit network.",
           },
           {
-            step: "Arrival at Cologne / Oslo Quality Atelier",
+            step: "Arrival at London Quality Atelier",
             date: "Nov 27, 2026 · 11:20",
             completed: true,
             detail: "Received by atelier inspection specialists for packaging & serial verification.",
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
             detail: "Atelier slot secured. Personal and delivery details verified.",
           },
           {
-            step: "Munich Atelier Hand-Assembly",
+            step: "London Atelier Hand-Assembly",
             date: "Nov 23, 2026 · 14:15",
             completed: true,
             detail: "Reinforced aerospace shell, dual TSA biometric locks & custom Italian leather tag fitted.",
@@ -91,7 +91,7 @@ export async function POST(req: Request) {
             detail: "Dual TSA locks & Multiwheel alignment tested on German test rig.",
           },
           {
-            step: "Dispatched from Cologne Hub",
+            step: "Dispatched from London Hub",
             date: "Nov 23, 2026 · 18:40",
             completed: true,
             detail: "Carrier: DHL Express Worldwide.",

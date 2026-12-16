@@ -45,13 +45,13 @@ export default function AboutContent() {
 
       <header className="max-w-3xl space-y-3">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-          {tr("House of AMORTRAV · Oslo & Cologne")}
+          {tr("House of AMORTRAV · London")}
         </span>
         <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
           {tr("Control engineered into every departure.")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          {tr("Founded between Oslo and Cologne, AMORTRAV builds precision luggage bridging heirloom German shell craftsmanship with verifiable travel telemetry.")}
+          {tr("Based in London, AMORTRAV builds precision luggage with enduring craftsmanship and verifiable travel telemetry.")}
         </p>
       </header>
 
@@ -59,7 +59,7 @@ export default function AboutContent() {
         <StoryFilmPlayer />
         <div className="flex flex-wrap items-center justify-between gap-2 text-caption-m font-mono text-mid">
           <span>{tr("AMORTRAV Concept & Origin Film")}</span>
-          <span>{tr("Oslo · Cologne Engineering Ateliers")}</span>
+          <span>{tr("London Engineering Atelier")}</span>
         </div>
       </section>
 
@@ -96,7 +96,7 @@ export default function AboutContent() {
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8">
         <span className="text-small text-mid">
-          {tr("Explore our global flagship ateliers in Oslo, London, Paris, Berlin, New York, and Tokyo.")}
+          {tr("Explore our global flagship ateliers in London, Paris, Berlin, New York, and Tokyo.")}
         </span>
         <div className="flex flex-wrap items-center gap-4">
           <Link

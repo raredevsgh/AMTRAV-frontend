@@ -32,15 +32,15 @@ const ARTICLES: NewsArticle[] = [
     ],
   },
   {
-    id: "oslo-flagship-atelier",
+    id: "london-flagship-atelier",
     category: "Flagship",
     date: "October 2026",
-    title: "Permanent Oslo Karl Johans Flagship & Repair Atelier",
+    title: "London Flagship & Repair Atelier",
     excerpt:
       "Combining a bespoke 3D configurator salon with an on-site craftsman repair workshop offering same-day Multiwheel, lock, and monogram service.",
     image: "/img/tile-dropoff.png",
     content: [
-      "Located at Karl Johans gate 22 in central Oslo, our newest flagship serves as both an editorial gallery and an open architectural repair workshop.",
+      "Located at 15 Old Bond Street in Mayfair, our London flagship serves as both an editorial gallery and an open architectural repair workshop.",
       "Visitors can inspect cross-sections of TRACE Smart Core hardware, book private bespoke consultations, or drop off a bag for complimentary lifetime guarantee service.",
     ],
   },

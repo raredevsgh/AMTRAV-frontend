@@ -19,7 +19,7 @@ const ROLES: Role[] = [
     id: "emb-fw",
     title: "Senior Embedded Firmware Engineer (TRACE Core)",
     department: "Hardware & Telemetry",
-    location: "Oslo · Hybrid",
+    location: "London · Hybrid",
     type: "Full-time",
     summary: "Architect ultra-low-power NB-IoT, BLE 5.3, and automated flight-mode accelerometer pipelines for next-gen luggage hardware.",
   },
@@ -27,7 +27,7 @@ const ROLES: Role[] = [
     id: "ind-des",
     title: "Lead Industrial Designer — Shells & Hardware",
     department: "Industrial Design",
-    location: "Cologne · Studio",
+    location: "London · Studio",
     type: "Full-time",
     summary: "Shape anodized 6063-T5 aluminium geometry, recessed TSA locks, and silent Multiwheel housings.",
   },
@@ -35,7 +35,7 @@ const ROLES: Role[] = [
     id: "mob-eng",
     title: "Staff iOS & Companion Platform Engineer",
     department: "Software & Cloud",
-    location: "Oslo / Remote (Europe)",
+    location: "London / Remote (UK)",
     type: "Full-time",
     summary: "Craft millisecond pairing flows, live airport telemetry maps, and cryptographic digital luggage passports.",
   },
@@ -121,7 +121,7 @@ export default function CareersPage() {
           {tr("Craft the future of intelligent travel.")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          {tr("Teams across Oslo, Cologne, London, Paris, New York, and Tokyo uniting industrial metallurgy, low-power wireless engineering, and atelier hospitality.")}
+          {tr("Teams across London, Paris, New York, and Tokyo unite industrial design, low-power wireless engineering, and atelier hospitality.")}
         </p>
       </header>
 
@@ -200,7 +200,7 @@ export default function CareersPage() {
                 </div>
                 <h3 className="text-h3-m font-bold text-navy">{tr("Application Received")}</h3>
                 <p className="text-small text-mid">
-                  {tr("Thank you. Our People team in Oslo will review your profile and follow up shortly.")}{" "}
+                  {tr("Thank you. Our People team in London will review your profile and follow up shortly.")}{" "}
                   <strong>{email}</strong>
                 </p>
                 <button
