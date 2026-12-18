@@ -38,8 +38,8 @@ const BASE_RATES: Record<string, number> = {
 
 let cachedData: CurrencyRateData = {
   base: "USD",
-  timestamp: Date.now(),
-  lastUpdated: new Date().toISOString(),
+  timestamp: 0,
+  lastUpdated: "",
   rates: BASE_RATES,
 };
 

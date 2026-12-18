@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ConfiguratorClient from "./ConfiguratorClient";
 
 export const metadata: Metadata = {
-  title: "AMTRAV UNIQUE Studio | Bespoke 3D Luggage Configurator",
+  title: "AMORTRAV Design Studio | Luggage Configurator Preview",
   description:
-    "Design and personalize your bespoke AMTRAV suitcase. Choose shell finish, custom leather tag monogramming, accent handles, and colored Multiwheel sets in real time.",
+    "Explore AMORTRAV luggage finishes and options in the design studio. Prices and availability are illustrative pending confirmation.",
   alternates: { canonical: "/customise" },
 };
 

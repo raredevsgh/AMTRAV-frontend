@@ -61,12 +61,11 @@ async function handle(request: Request) {
       cache: "no-store",
     });
   } catch {
-    // If backend isn't reachable during local development, acknowledge signup gracefully
-    return json({ ok: true, message: "Thank you for joining our waitlist!" }, 200);
+    return json({ error: "The request could not be delivered. Please try again later." }, 503);
   }
 
   if (upstream.status === 204 || upstream.status === 200 || upstream.status === 201) {
-    return json({ ok: true, message: "Thank you for joining our waitlist!" }, 200);
+    return json({ ok: true, message: "Your request was received." }, 200);
   }
   if (upstream.status === 429) {
     return json({ error: "Thanks, we already have this. Please try again later." }, 429);

@@ -50,19 +50,19 @@ const faqSchema = {
 const FAQ = [
   {
     question: "I lost the claim card. Now what?",
-    answer: "Contact the brand you bought from. They can issue a fresh claim code for your serial from their console.",
+    answer: "The proposed ownership flow includes a way to recover access. The final support process will be published when the app is ready.",
   },
   {
     question: "Can I pair one bag to two phones?",
-    answer: "One owner per bag. Sign in with the same Google account on both phones and you're set.",
+    answer: "The design is for one owner to access their bag from their account. Supported sign-in methods and devices are still being finalised.",
   },
   {
     question: "I bought it secondhand.",
-    answer: "The previous owner needs to release it first. Transfers inside the app are coming soon.",
+    answer: "A transfer flow is planned. The steps and availability have not yet been confirmed.",
   },
   {
     question: "Does it work without the app?",
-    answer: "It's still a great bag. The app just adds pairing, docs and alerts.",
+    answer: "The luggage design stands on its own. Connected features shown on this page are under development.",
   },
 ] as const;
 
@@ -90,7 +90,7 @@ function HowItWorksHero() {
           </h1>
 
           <p className="max-w-lg text-base font-normal leading-relaxed text-[#4A5266] sm:text-lg">
-            {tr("An engraved metal claim card and our streamlined companion app eliminate Bluetooth pairing dances. No complex setup menus—just pure Swiss-German precision.")}
+            {tr("Explore the proposed journey from unboxing to pairing and travel. The app and connected features shown here are design previews, with final availability to be confirmed.")}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
@@ -287,7 +287,7 @@ function Steps() {
           {tr("From the box to the airport.")}
         </h2>
         <p className="max-w-lg text-base text-[#4A5266]">
-          {tr("Three simple steps to effortless ownership, permanent security, and flight compliance.")}
+          {tr("A preview of the proposed ownership journey. Final app features and certification are pending.")}
         </p>
       </div>
 
@@ -300,7 +300,7 @@ function Steps() {
               <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">{tr("Unbox")}</h3>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              {tr("Every bag ships with an engraved serialized claim card. The one-time cryptographic code hides securely under a scratch strip.")}
+              {tr("The proposed packaging includes a claim card with a serial number and a private setup code. Final packaging is to be confirmed.")}
             </p>
           </div>
 
@@ -333,7 +333,7 @@ function Steps() {
               <h3 className="text-2xl font-bold tracking-tight text-[#0B1B3D] sm:text-3xl xl:text-4xl">{tr("Pair")}</h3>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              {tr("Sign in with your account and enter both serial and code. The bag is permanently yours, and the setup key is deactivated forever.")}
+              {tr("The app concept lets an owner enter the serial and setup code to link a bag to their account. The final security flow remains in development.")}
             </p>
           </div>
 
@@ -380,7 +380,7 @@ function Steps() {
               </span>
             </div>
             <p className="text-base leading-relaxed text-[#4A5266] sm:text-lg">
-              {tr("Switch to flight-safe at the departure gate. Cellular and wireless radios sleep automatically until you touch down.")}
+              {tr("Flight-safe mode is a proposed control for connected features. Airline and regulatory compliance require confirmation before launch.")}
             </p>
           </div>
 
@@ -424,13 +424,13 @@ function Steps() {
                     </button>
                   </div>
                   <span className="text-[11px] text-[#A9B6D3]">
-                    {flightSafe ? tr("Radios sleeping until you land.") : tr("Cellular & GPS tracking online.")}
+                    {flightSafe ? tr("Concept preview: flight-safe selected.") : tr("Concept preview: standby selected.")}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between rounded-xl bg-[#F6F7F9] px-3.5 py-2 text-xs text-[#5A6377]">
                   <span>{tr("Status")}</span>
-                  <span className="font-semibold text-[#11683B]">{tr("FAA & ICAO Compliant")}</span>
+                  <span className="font-semibold text-[#11683B]">{tr("Certification pending")}</span>
                 </div>
               </div>
             </HalfPhoneMockup>
@@ -444,7 +444,7 @@ function Steps() {
 const HOOD_POINTS = [
   {
     title: "One code, one owner",
-    text: "A claim code works once. After that, nobody else can pair your bag.",
+    text: "A one-time claim code is the proposed way to link a bag to its owner.",
     icon: (
       <>
         <circle cx="8" cy="15" r="4" />
@@ -454,7 +454,7 @@ const HOOD_POINTS = [
   },
   {
     title: "Every change is logged",
-    text: "Registering, claiming, edits and revokes all land in an audit trail.",
+    text: "An audit trail is planned for account and ownership changes.",
     icon: (
       <>
         <path d="M9 6h11M9 12h11M9 18h11" />
@@ -466,7 +466,7 @@ const HOOD_POINTS = [
   },
   {
     title: "Files stay private",
-    text: "Your receipts belong to your account, not the brand's.",
+    text: "Private document storage is part of the app design; final controls are being reviewed.",
     icon: (
       <>
         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -478,7 +478,7 @@ const HOOD_POINTS = [
   },
   {
     title: "Revoked means revoked",
-    text: "If a brand pulls a bag from service, it can't be paired again.",
+    text: "A revocation process is proposed, with final rules to be documented.",
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -501,7 +501,7 @@ function UnderTheHood() {
           {tr("Built so the bag stays yours.")}
         </h2>
         <p className="max-w-lg text-base text-[#4A5266]">
-          {tr("Zero-knowledge cryptographic security engineered directly into the hardware and pairing protocol.")}
+          {tr("Privacy and security are part of the design work. Final controls and technical details will be documented before launch.")}
         </p>
       </div>
 
@@ -545,7 +545,7 @@ function Faq() {
           {tr("Questions people actually ask")}
         </h2>
         <p className="text-sm text-[#4A5266] mt-1">
-          {tr("Everything you need to know about the claim card, pairing, and second-hand transfers.")}
+          {tr("Answers about the proposed claim card, pairing and transfer experience.")}
         </p>
       </div>
       <FaqList items={FAQ} initialOpen={0} className="xl:min-w-0 xl:flex-1" />

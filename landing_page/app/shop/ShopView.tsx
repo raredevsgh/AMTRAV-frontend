@@ -3,13 +3,11 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown, X, Info, ArrowRight } from "lucide-react";
 import Button from "../_components/Button";
 import ProductVideo from "../_components/ProductVideo";
 import BagViewer, { LUXURY_PALETTE_PRESETS } from "../_components/BagViewer";
 import TechnicalBlueprint from "../_components/TechnicalBlueprint";
-import CartDrawer from "../_components/CartDrawer";
 import ReservationModal, { type ReservationProductProps } from "../_components/ReservationModal";
 import AccessoryVisual from "./AccessoryVisual";
 import {
@@ -19,7 +17,6 @@ import {
   ColorSwatch,
   ESSENTIAL_SWATCHES,
   PRO_FLAGSHIP_SWATCHES,
-  addToCart,
 } from "@/lib/shop";
 import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n/context";
@@ -76,11 +73,11 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   {
     tier: "essential",
     name: "AMORTRAV Essential",
-    tagline: "High-impact resilient polycarbonate with ultra-silent Multiwheels and built-in TRACE Smart Core.",
+    tagline: "A resilient polycarbonate concept with considered details and a connected travel vision.",
     material: "Polycarbonate",
     availableMaterials: ["Polycarbonate"],
     swatches: ESSENTIAL_SWATCHES,
-    badge: "Bestseller",
+    badge: "Signature",
     baseSkus: {
       cabin: "essential-cabin-55",
       checkin: "essential-checkin-68",
@@ -107,11 +104,11 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       both: "Matched 55 + 68 cm Duo",
     },
     features: [
-      "Airline Overhead Bin Compliant",
-      "Impact-Resistant Polycarbonate Shell",
-      "TRACE Smart Core Self-Weighing",
-      "Dual TSA Combination Locks",
-      "Lifetime Functional Guarantee",
+      "Cabin dimensions shown are proposed; check airline limits before travel",
+      "Polycarbonate shell design",
+      "TRACE smart core concept under development",
+      "Dual lock design concept",
+      "Care terms to be confirmed",
     ],
   },
 
@@ -119,7 +116,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   {
     tier: "pro",
     name: "AMORTRAV Pro",
-    tagline: "Available in Aerospace Aluminium or High-Impact Polycarbonate with reinforced corners and impact verification.",
+    tagline: "An aluminium or polycarbonate concept with a refined, adaptable finish.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
     swatches: PRO_FLAGSHIP_SWATCHES,
@@ -150,11 +147,11 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       both: "Matched 55 + 68 cm Duo",
     },
     features: [
-      "Aerospace Aluminium or Polycarbonate Shell",
-      "Reinforced Anodized Corner Caps",
-      "Stage-Free Telescopic Handle",
-      "Dual TSA-Approved Latches",
-      "Lifetime Structural Guarantee",
+      "Aluminium or polycarbonate shell options proposed",
+      "Reinforced corner design concept",
+      "Telescopic handle design concept",
+      "Dual latch design concept; certification pending",
+      "Care terms to be confirmed",
     ],
   },
 
@@ -162,7 +159,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   {
     tier: "one",
     name: "AMORTRAV One",
-    tagline: "The original grooved aluminium smart case, with TRACE journey tracking and self-weighing built in.",
+    tagline: "The original grooved aluminium concept, designed for a more connected journey.",
     material: "Aluminium",
     availableMaterials: ["Aluminium"],
     swatches: PRO_FLAGSHIP_SWATCHES,
@@ -180,10 +177,10 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       both: "Matched 55 + 68 cm Duo",
     },
     features: [
-      "Grooved anodized aluminium shell",
-      "TRACE Smart Core self-weighing",
-      "Dual TSA combination locks",
-      "Ultra-silent Multiwheels",
+      "Grooved aluminium shell concept",
+      "TRACE self-weighing concept under development",
+      "Dual lock design concept",
+      "Multiwheel design concept",
     ],
   },
 
@@ -191,7 +188,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   {
     tier: "executive",
     name: "AMORTRAV Executive",
-    tagline: "Obsidian anodized alloy or stealth resilient polycarbonate designed for seamless high-frequency global executive transit.",
+    tagline: "A refined travel concept with proposed alloy and polycarbonate finishes.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
     swatches: PRO_FLAGSHIP_SWATCHES,
@@ -221,11 +218,11 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       both: "Matched 55 + 68 cm Duo",
     },
     features: [
-      "Choice of Obsidian Alloy or Polycarbonate",
-      "Impact Timestamp Logging",
-      "Reinforced Structural Rivets",
-      "Dual TSA-Approved Latches",
-      "VIP Concierge Client Care",
+      "Choice of alloy or polycarbonate design",
+      "Impact logging concept under development",
+      "Reinforced structure concept",
+      "Dual latch design concept; certification pending",
+      "Client care plans to be confirmed",
     ],
   },
 
@@ -233,7 +230,7 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
   {
     tier: "flagship",
     name: "AMORTRAV Flagship",
-    tagline: "Our peak engineering achievement with luxury custom milled hardware, integrated load cells, in hand-finished alloy or ultra-light resilient polycarbonate.",
+    tagline: "The most considered design in the proposed range, with custom finishes and connected features in development.",
     material: "Aluminium & Polycarbonate",
     availableMaterials: ["Aluminium", "Polycarbonate"],
     swatches: PRO_FLAGSHIP_SWATCHES,
@@ -264,11 +261,11 @@ const LUGGAGE_COLLECTIONS: CollectionCardData[] = [
       both: "Matched 55 + 68 cm Duo",
     },
     features: [
-      "Signature Grooved Architecture",
-      "Integrated Handle Load Cell Weigher",
-      "Multi-Frequency Global Tracking",
-      "Complimentary Custom Monogramming",
-      "Priority VIP Global Repair Hubs",
+      "Signature grooved shell design",
+      "Integrated weighing concept under development",
+      "Connected tracking concept under development",
+      "Custom monogramming concept",
+      "Repair support plans to be confirmed",
     ],
   },
 ];
@@ -297,26 +294,26 @@ const LUGGAGE_FAMILY_LABELS: Record<LuggageFamilyKey, string> = {
 const LUGGAGE_TYPE_OPTIONS: Record<"essential" | "collection" | "family", { id: LuggageTypeKey; description: string }[]> = {
   essential: [
     { id: "cabin-small", description: "Compact carry-on for short trips. Cabin limits vary by airline." },
-    { id: "cabin-normal", description: "Cabin 55 Smart Carry-On" },
-    { id: "checkin-medium", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
-    { id: "checkin-large", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
+    { id: "cabin-normal", description: "Cabin 55 design; final specifications pending." },
+    { id: "checkin-medium", description: "Proposed check-in format for longer journeys; final specifications pending." },
+    { id: "checkin-large", description: "Proposed large format for longer journeys; final specifications pending." },
     { id: "trunk", description: "Deep iconic silhouette designed for bulky gear, ski wear, and longer stays." },
   ],
   collection: [
     { id: "cabin-small", description: "Compact carry-on for short trips. Cabin limits vary by airline." },
-    { id: "cabin-normal", description: "Cabin 55 Smart Carry-On" },
-    { id: "cabin-plus", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
-    { id: "checkin-medium", description: "Ideal capacity for up to 8 days, with built-in impact and drop tracking." },
-    { id: "checkin-large", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
-    { id: "trunk-small", description: "Mid-Sized Travel · 5–8 Days" },
-    { id: "trunk-plus", description: "Extended trips up to 2 weeks. The weighing handle avoids luggage surcharge fees." },
-    { id: "trunk-xl", description: "86L large volume. Built-in weighing handle avoids excess fees." },
+    { id: "cabin-normal", description: "Cabin 55 design; final specifications pending." },
+    { id: "cabin-plus", description: "Proposed check-in format for longer journeys; final specifications pending." },
+    { id: "checkin-medium", description: "Proposed check-in format for longer journeys; final specifications pending." },
+    { id: "checkin-large", description: "Proposed large format for longer journeys; final specifications pending." },
+    { id: "trunk-small", description: "Proposed mid-sized trunk; final specifications pending." },
+    { id: "trunk-plus", description: "Proposed large format for longer journeys; final specifications pending." },
+    { id: "trunk-xl", description: "Proposed extra-large trunk; final capacity pending." },
   ],
   family: [
-    { id: "family-3", description: "Complete matching travel set with bundle savings and TRACE Core included." },
-    { id: "family-4", description: "Complete matching travel set with bundle savings and TRACE Core included." },
-    { id: "family-5", description: "Complete matching travel set with bundle savings and TRACE Core included." },
-    { id: "family-6", description: "Complete matching travel set with bundle savings and TRACE Core included." },
+    { id: "family-3", description: "A coordinated family set concept; pieces and pricing to be confirmed." },
+    { id: "family-4", description: "A coordinated family set concept; pieces and pricing to be confirmed." },
+    { id: "family-5", description: "A coordinated family set concept; pieces and pricing to be confirmed." },
+    { id: "family-6", description: "A coordinated family set concept; pieces and pricing to be confirmed." },
   ],
 };
 
@@ -351,14 +348,12 @@ function InteractiveLuggageCard({
   collection,
   onSelectForSpecs,
   onViewDetails,
-  onAddToCart,
   onReserve,
   initialSize = "cabin",
 }: {
   collection: CollectionCardData;
   onSelectForSpecs: (product: ShopProduct) => void;
   onViewDetails: (selection: ProductDetailSelection) => void;
-  onAddToCart: (compoundSku: string) => void;
   onReserve?: (product: ReservationProductProps) => void;
   initialSize?: SizeOption;
 }) {
@@ -411,9 +406,6 @@ function InteractiveLuggageCard({
       return;
     }
 
-    const cleanHex = activeColorHex.replace("#", "");
-    const compoundSku = `${baseSku}__${encodeURIComponent(`${activeColorName} · ${currentMaterial}`)}__${cleanHex}__${currentMaterial.toLowerCase()}`;
-    onAddToCart(compoundSku);
   };
 
   const handleSpecsClick = () => {
@@ -728,7 +720,7 @@ function InteractiveLuggageCard({
             <span className="text-h3-m font-bold text-navy xl:text-[20px]">
               {formatPrice(currentPrice)}
             </span>
-            <span className="block text-[10px] text-mid">{tr("incl. tax & global shipping")}</span>
+            <span className="block text-[10px] text-mid">{tr("Indicative price; taxes and delivery to be confirmed")}</span>
           </div>
 
           <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
@@ -757,26 +749,25 @@ function InteractiveLuggageCard({
 
 function AccessoryCard({
   product,
-  onAddToCart,
+  onEnquire,
   onViewDetails,
 }: {
   product: ShopProduct;
-  onAddToCart: (compoundSku: string) => void;
+  onEnquire: (product: ReservationProductProps) => void;
   onViewDetails: (selection: ProductDetailSelection) => void;
 }) {
   const { formatPrice } = useRegion();
   const { tr } = useI18n();
   const [selectedSwatch, setSelectedSwatch] = useState<ColorSwatch>(product.swatches[0]);
-  const [addedNotice, setAddedNotice] = useState(false);
-
   const handleAdd = () => {
-    const colorDesc = selectedSwatch.name;
-    const cleanHex = selectedSwatch.color.replace("#", "");
-    const compoundSku = `${product.sku}__${encodeURIComponent(colorDesc)}__${cleanHex}`;
-
-    onAddToCart(compoundSku);
-    setAddedNotice(true);
-    setTimeout(() => setAddedNotice(false), 2000);
+    onEnquire({
+      sku: product.sku,
+      name: product.name,
+      sizeName: product.sizeCategory,
+      colorName: selectedSwatch.name,
+      colorHex: selectedSwatch.color,
+      priceMinor: product.price_minor,
+    });
   };
 
   const handleViewDetails = () => {
@@ -855,15 +846,10 @@ function AccessoryCard({
             <span className="text-small font-bold text-navy">
               {formatPrice(product.price_minor)}
             </span>
-            <span className="block text-[10px] text-mid">{tr("incl. VAT")}</span>
+            <span className="block text-[10px] text-mid">{tr("Indicative price; taxes to be confirmed")}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            {addedNotice && (
-              <span className="text-[11px] font-bold text-emerald-600 animate-in fade-in">
-                {tr("✓ Added")}
-              </span>
-            )}
             <button
               type="button"
               onClick={handleViewDetails}
@@ -879,7 +865,7 @@ function AccessoryCard({
   );
 }
 
-function FamilyBundleCard() {
+function FamilyBundleCard({ onEnquire }: { onEnquire: (pieceCount: number) => void }) {
   const { tr } = useI18n();
   const [pieceCount, setPieceCount] = useState(4);
 
@@ -919,12 +905,13 @@ function FamilyBundleCard() {
           </div>
         </fieldset>
         <p className="mt-3 text-[11px] text-mid">{tr("Set of {count} coordinated cases", { count: pieceCount })}</p>
-        <Link
-          href={`/client-service?format=${encodeURIComponent(`family:family-${pieceCount}`)}`}
+        <button
+          type="button"
+          onClick={() => onEnquire(pieceCount)}
           className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white transition hover:bg-navy-deep"
         >
           {tr("Plan a family set")} <ArrowRight className="size-4" />
-        </Link>
+        </button>
       </div>
     </article>
   );
@@ -962,6 +949,7 @@ function ProductDetailsModal({
             <button type="button" onClick={onClose} className="rounded-full p-2 text-mid hover:bg-surface hover:text-navy" aria-label={tr("Close")}><X className="size-5" /></button>
           </div>
           <p className="text-body-m leading-relaxed text-mid">{tr(product.description)}</p>
+          <p className="mt-3 text-caption text-mid">{tr("Design preview. Materials, dimensions, capacity, weight and price require final confirmation.")}</p>
           <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-surface p-4 text-caption">
             <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Size")}</span><span className="font-semibold text-navy">{tr(product.sizeCategory)}</span></div>
             <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Shell Material")}</span><span className="font-semibold text-navy">{tr(product.material)}</span></div>
@@ -977,7 +965,7 @@ function ProductDetailsModal({
           <div className="mt-auto flex items-center justify-between gap-4 border-t border-divider pt-5">
             <span className="text-h3-m font-bold text-navy">{formatPrice(product.price_minor)}</span>
             <button type="button" onClick={() => { onClose(); selection.onPurchase(); }} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white hover:bg-navy-deep">
-              <ShoppingBag className="size-4" />{tr("Reserve")}
+              <ShoppingBag className="size-4" />{tr("Ask about availability")}
             </button>
           </div>
         </div>
@@ -987,11 +975,8 @@ function ProductDetailsModal({
 }
 
 export default function ShopView() {
-  const router = useRouter();
   const { t, tr } = useI18n();
-  const { isEcommerce } = useRegion();
   const [selectedProductForSpecs, setSelectedProductForSpecs] = useState<ShopProduct>(CATALOG[1]);
-  const [cartOpen, setCartOpen] = useState(false);
   const [reservationProduct, setReservationProduct] = useState<ReservationProductProps | null>(null);
   const [productDetails, setProductDetails] = useState<ProductDetailSelection | null>(null);
 
@@ -1004,6 +989,15 @@ export default function ShopView() {
   const [sortBy, setSortBy] = useState<SortOption>("top-sellers");
   const [activeLuggageFamily, setActiveLuggageFamily] = useState<LuggageFamilyKey>("essential");
   const [selectedLuggageType, setSelectedLuggageType] = useState<LuggageTypeKey>("cabin-normal");
+
+  const enquireAboutFamily = (pieceCount: number) => setReservationProduct({
+    sku: `family-${pieceCount}`,
+    name: "AMORTRAV Family bundle",
+    sizeName: `${pieceCount} coordinated cases`,
+    colorName: "Preferred finish to be discussed",
+    colorHex: "#0B1B3D",
+    priceMinor: 0,
+  });
 
   const luggageTypeOptions = activeLuggageFamily === "essential"
     ? LUGGAGE_TYPE_OPTIONS.essential
@@ -1023,23 +1017,13 @@ export default function ShopView() {
 
   const handleLuggageTypeAction = () => {
     if (activeLuggageFamily === "family") {
-      const format = `${activeLuggageFamily}:${selectedLuggageOption.id}`;
-      router.push(`/client-service?format=${encodeURIComponent(format)}`);
+      enquireAboutFamily(Number(selectedLuggageOption.id.split("-")[1]) || 4);
       return;
     }
     setActiveCollection(activeLuggageFamily);
     const matchingSize = CATALOG_SIZE_BY_FORMAT[selectedLuggageOption.id];
     setActiveFilter(matchingSize || "all");
     document.getElementById("product-range-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const handleAddToCart = (compoundSku: string) => {
-    if (!isEcommerce) {
-      router.push("/services/stores");
-      return;
-    }
-    addToCart(compoundSku, 1);
-    setCartOpen(true);
   };
 
   // Filtered collections
@@ -1116,14 +1100,14 @@ export default function ShopView() {
             id="shop-heading"
             className="text-display-m font-bold text-white md:text-[60px] md:leading-[1.04] md:tracking-[-0.04em] xl:text-[70px]"
           >
-            {t("shop.heroTitle", "Pick your bag.")}
+            {t("shop.heroTitle", "Explore the collection.")}
             <br />
             <span className="text-sky">
-              {t("shop.heroSubtitle", "TRACE comes in every one.")}
+              {t("shop.heroSubtitle", "Made for the journey ahead.")}
             </span>
           </h1>
           <p className="max-w-[660px] text-small text-light-white md:text-lead md:leading-normal">
-            {tr("Precision aerospace suitcases. Every case weighs itself, records each journey and protects your essentials for life.")}
+            {tr("Explore the AMORTRAV luggage range, compare silhouettes and finishes, and ask us about availability. Prices shown are indicative until confirmed.")}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="#range" label={t("nav.shop", "Shop the range")} style="sky" arrow />
@@ -1134,10 +1118,10 @@ export default function ShopView() {
 
         <ol className="relative grid grid-cols-2 gap-x-4 gap-y-5 rounded-3xl border border-line bg-white/10 p-5 text-white backdrop-blur-md md:grid-cols-4 md:gap-0 md:py-6">
           {[
-            ["Journey Log", "Records each trip"],
-            ["Impact detection", "Detects hard knocks"],
-            ["Built-in weighing", "Weighs as you load"],
-            ["Theft & tamper", "Alerts if moved or opened"],
+            ["Journey Log", "Connected travel concept"],
+            ["Impact detection", "Under development"],
+            ["Built-in weighing", "Under development"],
+            ["Theft & tamper", "Under development"],
           ].map(([name, detail], i) => (
             <li
               key={name}
@@ -1187,7 +1171,7 @@ export default function ShopView() {
               {tr("Pick your silhouette.")}
             </h2>
             <p className="mt-2 text-small text-mid">
-              {tr("Engineered for global airlines. All smart features and lifetime guarantee included.")}
+              {tr("Compare the proposed range. Final specifications, pricing and availability will be confirmed before launch.")}
             </p>
           </div>
           <Link
@@ -1397,12 +1381,11 @@ export default function ShopView() {
                 initialSize={initialSize}
                 onSelectForSpecs={(prod) => setSelectedProductForSpecs(prod)}
                 onViewDetails={setProductDetails}
-                onAddToCart={handleAddToCart}
                 onReserve={(prod) => setReservationProduct(prod)}
               />
             );
           })}
-          {(activeCollection === "all" || activeCollection === "family") && <FamilyBundleCard />}
+          {(activeCollection === "all" || activeCollection === "family") && <FamilyBundleCard onEnquire={enquireAboutFamily} />}
         </div>
       </section>
 
@@ -1537,7 +1520,7 @@ export default function ShopView() {
             <AccessoryCard
               key={accessory.sku}
               product={accessory}
-              onAddToCart={handleAddToCart}
+              onEnquire={setReservationProduct}
               onViewDetails={setProductDetails}
             />
           ))}
@@ -1562,13 +1545,13 @@ export default function ShopView() {
             {tr("How reservations work")}
           </h2>
           <p className="mt-4 text-small text-mid">
-            {tr("Reserve today and your bag is prioritized from the earliest serialized production run with complimentary initial monogramming.")}
+            {tr("Choose a design and send an availability enquiry. This does not place a reservation or take payment.")}
           </p>
           <ol className="mt-6 flex flex-col gap-3">
             {[
               ["Choose your size & color", "Cabin 55, Check-In 68, or Both with primary or custom color palette."],
-              ["Place your reservation", "Your bag is reserved from the first production run."],
-              ["Follow along", "We will email you dispatch, manufacturing milestones and tracking updates."],
+              ["Ask about availability", "Send your preferred model and finish to the team."],
+              ["Hear back", "The team can confirm specifications, timing and final pricing."],
             ].map(([name, detail], i) => (
               <li
                 key={name}
@@ -1600,9 +1583,7 @@ export default function ShopView() {
             <div>
               <span className="text-[10px] font-mono uppercase text-brand font-bold">{tr("Complete Travel System")}</span>
               <h3 className="text-h3 font-semibold text-navy">{tr("Matched Travel Duo Sets")}</h3>
-              <p className="mt-0.5 text-caption text-mid">
-                {tr("Cabin 55 + Check-In 68 · Synchronized TRACE Tracking")}
-              </p>
+              <p className="mt-0.5 text-caption text-mid">{tr("Cabin 55 + Check-In 68 · connected features in development")}</p>
             </div>
             <button
               type="button"
@@ -1619,13 +1600,11 @@ export default function ShopView() {
               }
               className="flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-caption font-semibold text-white shadow-xs hover:bg-navy-deep active:scale-95 transition-all"
             >
-              <span>{tr("Reserve Set")}</span>
+              <span>{tr("Ask about the set")}</span>
             </button>
           </div>
         </article>
       </section>
-
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
 
       {/* Luggage Reservation & Delivery Modal */}
       {productDetails && (
@@ -1636,9 +1615,6 @@ export default function ShopView() {
           isOpen={!!reservationProduct}
           onClose={() => setReservationProduct(null)}
           product={reservationProduct}
-          onSuccess={() => {
-            setCartOpen(true);
-          }}
         />
       )}
     </>

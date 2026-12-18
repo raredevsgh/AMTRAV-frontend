@@ -18,17 +18,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://amortrav.com"),
   title: {
-    default: "AMORTRAV · Smart Luggage, Paired to Your Phone",
+    default: "AMORTRAV · Travel technology in development",
     template: "%s · AMORTRAV",
   },
   description:
-    "AMORTRAV connects your suitcase to your phone with a simple claim card in the box. No Bluetooth menus, one-touch flight-safe mode, and audit trails.",
+    "Discover the AMORTRAV vision for more confident journeys. Luggage and connected travel technology concepts are in development.",
   keywords: [
     "smart luggage",
     "smart bag",
     "AMORTRAV",
-    "luggage tracking",
-    "flight safe mode",
+    "travel technology",
+    "luggage design",
     "travel gear",
     "bag claim",
   ],
@@ -48,26 +48,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     url: "https://amortrav.com",
     siteName: "AMORTRAV",
-    title: "AMORTRAV · Smart Luggage, Paired to Your Phone",
-    description:
-      "A card in the box and the app do the work. Box to boarding in three simple steps.",
+    title: "AMORTRAV · Travel technology in development",
+    description: "Discover the AMORTRAV vision for more confident journeys.",
     images: [
       {
         url: "/img/tile-gate.jpg",
         width: 1200,
         height: 630,
-        alt: "AMORTRAV smart luggage at an airport gate",
+        alt: "AMORTRAV travel concept",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AMORTRAV · Smart Luggage, Paired to Your Phone",
-    description:
-      "A card in the box and the app do the work. Box to boarding in three simple steps.",
+    title: "AMORTRAV · Travel technology in development",
+    description: "Discover the AMORTRAV vision for more confident journeys.",
     images: ["/img/tile-gate.jpg"],
   },
   alternates: {
@@ -84,7 +82,7 @@ const organizationSchema = {
       name: "AMORTRAV",
       url: "https://amortrav.com",
       logo: "https://amortrav.com/img/logo.png",
-      description: "Smart luggage paired to your phone.",
+      description: "A travel technology and luggage design vision in development.",
     },
     {
       "@type": "WebSite",
@@ -103,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior lets Next.js turn smooth scrolling off during route changes.
     // suppressHydrationWarning: the client preloader may set data-preloaded after hydration.
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className="antialiased">
+    <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning className="antialiased">
       <head>
         <script
           type="application/ld+json"

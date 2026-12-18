@@ -34,7 +34,7 @@ export default function LuxurySpecs() {
       image: "/images/trace/range-essential.png",
       capacity: "35 Liters",
       tripDuration: "2 – 4 Days",
-      overheadCompliant: true,
+      overheadCompliant: false,
       sku: "cabin-55",
       priceUsdMinor: 34900,
     },
@@ -104,7 +104,7 @@ export default function LuxurySpecs() {
               {t("landing.sizingTitle", "Choose Your Silhouette")}
             </h3>
             <p className="text-caption-m text-mid xl:text-caption">
-              {t("landing.sizingSubhead", "Calibrated dimensions crafted for global airline compliance.")}
+          {t("landing.sizingSubhead", "Compare proposed sizes and check the latest rules with your airline before travel.")}
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export default function LuxurySpecs() {
                 <h4 className="text-h2-m font-bold text-navy xl:text-h2">{current.name}</h4>
                 <div className="flex items-center gap-2.5">
                   <span className="font-mono text-caption font-bold text-navy bg-surface px-2.5 py-0.5 rounded-full border border-divider">
-                    {tr("From")} {formatPrice(current.priceUsdMinor)}
+                    {tr("Indicative")} {formatPrice(current.priceUsdMinor)}
                   </span>
                   <span className="font-mono text-caption font-semibold text-brand">{tr(current.capacity)}</span>
                 </div>
@@ -187,8 +187,8 @@ export default function LuxurySpecs() {
                 <p className="mt-1 font-mono text-[13px] font-bold text-navy">{tr(current.tripDuration)}</p>
               </div>
               <div className="rounded-xl border border-divider bg-surface p-3 col-span-2 sm:col-span-1">
-                <span className="text-[11px] font-medium text-mid uppercase">{tr("Smart Core Included")}</span>
-                <p className="mt-1 font-mono text-[13px] font-bold text-brand">TRACE v2.4 (GNSS + BLE)</p>
+                <span className="text-[11px] font-medium text-mid uppercase">{tr("Connected technology")}</span>
+                <p className="mt-1 font-mono text-[13px] font-bold text-brand">{tr("In development")}</p>
               </div>
             </div>
 
@@ -198,7 +198,7 @@ export default function LuxurySpecs() {
                 href="/shop"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-navy px-6 text-caption font-bold text-white transition-all hover:bg-navy-deep active:scale-95"
               >
-                <span>{tr("Order in")} {current.name}</span>
+                <span>{tr("Explore")} {current.name}</span>
                 <ArrowRight className="size-4" />
               </Link>
               <Link

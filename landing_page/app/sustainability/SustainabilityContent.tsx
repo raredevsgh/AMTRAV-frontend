@@ -5,31 +5,31 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 const METRICS = [
-  { value: "Lifetime", label: "Unconditional repair coverage across every shell, lock, handle, and wheel." },
-  { value: "94%", label: "Modular replaceable hardware servicing in under 15 minutes at our ateliers." },
-  { value: "100%", label: "Recyclable 6063-T5 aerospace aluminium & halogen-free virgin polycarbonate." },
+  { value: "Design", label: "Longevity and repairability are priorities in the product development process." },
+  { value: "Materials", label: "Material choices and their environmental impact are being evaluated." },
+  { value: "Care", label: "The intended care model aims to help travellers keep luggage longer." },
 ];
 
 const INITIATIVES = [
   {
-    title: "Built to Be Repaired, Never Replaced",
+    title: "Designed with repair in mind",
     description:
-      "Mechanical fasteners instead of permanent glues mean our workshops in Oslo, Berlin, London, Paris, New York, and Tokyo can swap Multiwheels, handles, or latches while you wait.",
+      "AMORTRAV is considering serviceable components. Repair locations, timings and coverage have not yet been confirmed.",
   },
   {
-    title: "Circular Metals & Virgin Polycarbonate",
+    title: "Thoughtful material choices",
     description:
-      "Grooved aluminium frames include post-industrial aerospace scrap alloy and stay infinitely recyclable. Polycarbonate shells use pure unblended resin with zero toxic composite laminates.",
+      "The team is evaluating materials and suppliers against durability and environmental criteria. Final material specifications are pending.",
   },
   {
-    title: "Serviceable TRACE Core Bay",
+    title: "Connected technology, considered carefully",
     description:
-      "The low-power TRACE Smart Core sits inside an accessible internal bay, letting battery cells and telemetry modules be serviced cleanly without retiring the suitcase shell.",
+      "The TRACE concept is being explored with maintenance and product lifespan in mind. Its hardware design is not final.",
   },
   {
-    title: "Plastic-Free Protective Packaging",
+    title: "Packaging with less waste",
     description:
-      "Orders arrive in unbleached FSC-certified corrugated cartons accompanied by heavy organic cotton dust bags tailored for long-term storage.",
+      "Packaging options are being reviewed. Certifications and final materials will be published once verified.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function SustainabilityContent() {
           {tr("Longevity is the purest form of sustainability.")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          {tr("A suitcase that endures twenty years of air transit generates a fraction of the waste of disposable luggage. Every rivet, wheel axle, and sensor module is built for perpetual repair.")}
+          {tr("AMORTRAV is exploring ways to make luggage last longer through durable design, considered materials and future care options.")}
         </p>
       </header>
 
@@ -87,7 +87,7 @@ export default function SustainabilityContent() {
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8">
         <span className="text-small text-mid">
-          {tr("Already own an AMORTRAV case in need of care?")}
+          {tr("Learn more about the care approach taking shape.")}
         </span>
         <div className="flex flex-wrap items-center gap-4">
           <Link href="/warranty" className="text-caption font-semibold text-navy underline underline-offset-4 hover:text-brand">
@@ -97,7 +97,7 @@ export default function SustainabilityContent() {
             href="/services/repairs"
             className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-caption font-semibold text-white transition-colors hover:bg-navy-deep"
           >
-            <span>{tr("Request Free Repair")}</span>
+            <span>{tr("Explore repair plans")}</span>
             <ArrowRight className="size-3.5" />
           </Link>
         </div>

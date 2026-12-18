@@ -1,8 +1,19 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { GET_THE_APP_HREF } from "./nav";
+
+function verifiedStoreUrl(value: string | undefined, host: string) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === host ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const appleUrl = verifiedStoreUrl(process.env.NEXT_PUBLIC_APP_STORE_URL, "apps.apple.com");
+const googleUrl = verifiedStoreUrl(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL, "play.google.com");
 
 interface AppStoreBadgesProps {
   className?: string;
@@ -35,10 +46,10 @@ export function AppleAppStoreBadge({
     : "bg-black hover:bg-neutral-900 text-white border border-white/10 shadow-md";
 
   return (
-    <Link
-      href={GET_THE_APP_HREF}
+    <a
+      href={appleUrl}
       className={`inline-flex items-center justify-center rounded-xl transition-all duration-200 active:scale-95 select-none ${heightClasses} ${bgClasses} ${className}`}
-      aria-label="Download on the Apple App Store"
+      aria-label={appleUrl ? "Download on the Apple App Store" : "Coming to the App Store"}
     >
       {/* Apple Logo SVG */}
       <svg
@@ -51,13 +62,13 @@ export function AppleAppStoreBadge({
       </svg>
       <div className="flex flex-col text-left leading-none">
         <span className={`font-medium tracking-tight ${isLight ? "text-slate-500" : "text-white/70"} ${size === "sm" ? "text-[8.5px]" : "text-[9.5px]"}`}>
-          Download on the
+          {appleUrl ? "Download on the" : "Coming to the"}
         </span>
         <span className={`font-bold tracking-tight ${isLight ? "text-navy" : "text-white"} ${size === "sm" ? "text-[13px]" : "text-[15px]"}`}>
           App Store
         </span>
       </div>
-    </Link>
+    </a>
   );
 }
 
@@ -86,10 +97,10 @@ export function GooglePlayBadge({
     : "bg-black hover:bg-neutral-900 text-white border border-white/10 shadow-md";
 
   return (
-    <Link
-      href={GET_THE_APP_HREF}
+    <a
+      href={googleUrl}
       className={`inline-flex items-center justify-center rounded-xl transition-all duration-200 active:scale-95 select-none ${heightClasses} ${bgClasses} ${className}`}
-      aria-label="Get it on Google Play"
+      aria-label={googleUrl ? "Get it on Google Play" : "Coming to Google Play"}
     >
       {/* Official Google Play Triangle Logo */}
       <svg
@@ -116,13 +127,13 @@ export function GooglePlayBadge({
       </svg>
       <div className="flex flex-col text-left leading-none">
         <span className={`font-semibold tracking-wider uppercase ${isLight ? "text-slate-500" : "text-white/70"} ${size === "sm" ? "text-[8px]" : "text-[8.5px]"}`}>
-          GET IT ON
+          {googleUrl ? "GET IT ON" : "COMING TO"}
         </span>
         <span className={`font-bold tracking-tight ${isLight ? "text-navy" : "text-white"} ${size === "sm" ? "text-[13px]" : "text-[15px]"}`}>
           Google Play
         </span>
       </div>
-    </Link>
+    </a>
   );
 }
 

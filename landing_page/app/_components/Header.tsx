@@ -7,12 +7,10 @@ import { usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
 import SiteNav, { ShopLink } from "./SiteNav";
 import HeaderActions from "./HeaderActions";
-import CartDrawer from "./CartDrawer";
 
 export default function Header() {
   const pathname = usePathname();
   const [isNegative, setIsNegative] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
     const updateContrast = () => {
@@ -65,7 +63,7 @@ export default function Header() {
       <div className="mx-auto max-w-[1440px] px-3 pt-[max(12px,env(safe-area-inset-top))] sm:px-4 xl:px-5 xl:pt-5">
         <header
           id="site-header"
-          className={`pointer-events-auto relative flex items-center justify-between gap-3 rounded-full py-2 pr-2.5 pl-4 transition-all duration-300 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-7 xl:py-2.5 xl:pr-2.5 xl:pl-7 ${
+          className={`pointer-events-auto relative flex items-center justify-between gap-3 rounded-full py-2 pr-2.5 pl-4 transition-all duration-300 xl:gap-4 xl:py-2.5 xl:pr-2.5 xl:pl-7 ${
             isNegative ? "glass-negative text-white shadow-lifted" : "glass text-navy shadow-card"
           }`}
         >
@@ -87,24 +85,22 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden xl:block">
+          <div className="hidden min-w-0 xl:mx-auto xl:block">
             <SiteNav isNegative={isNegative} />
           </div>
 
           {/* Mobile Actions: Clean Classic AMTRAV Style (Shop Icon + Hamburger Menu Only) */}
           <div className="flex items-center gap-2 xl:hidden">
-            <ShopLink isNegative={isNegative} onClick={() => setCartOpen(true)} />
+            <ShopLink isNegative={isNegative} />
             <MobileMenu isNegative={isNegative} />
           </div>
 
           {/* Desktop Header Actions */}
           <div className="hidden items-center gap-3 justify-self-end xl:flex">
-            <HeaderActions isNegative={isNegative} onOpenCart={() => setCartOpen(true)} />
+            <HeaderActions isNegative={isNegative} />
           </div>
         </header>
 
-        {/* Global Cart Slide-Over Drawer */}
-        <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
       </div>
     </div>
   );

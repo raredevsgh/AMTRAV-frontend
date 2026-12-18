@@ -7,51 +7,51 @@ import { useI18n } from "@/lib/i18n/context";
 const SERVICES = [
   {
     title: "Luggage Registration",
-    subtitle: "Lifetime Guarantee Activation",
-    description: "Register your case serial number to activate your Lifetime Functional Guarantee and digital passport.",
+    subtitle: "Planned service",
+    description: "Explore the proposed bag registration experience. Registration and guarantee terms will be confirmed before launch.",
     href: "/services/registration",
     icon: ShieldCheck,
-    badge: "Essential",
+    badge: "Preview",
   },
   {
     title: "TSA Lock Setup Tutorial",
     subtitle: "Interactive Combination Simulator",
-    description: "Step-by-step interactive simulator to set or reset your secret 3-digit combination lock.",
+    description: "Explore an interactive combination lock guide. Follow the instructions supplied with any finished product.",
     href: "/services/lock-tutorial",
     icon: KeyRound,
     badge: "Interactive",
   },
   {
     title: "Order & Return Tracking",
-    subtitle: "DHL Luxury Logistics",
-    description: "Follow your order through customs clearance, aircraft transit, and final courier delivery.",
+    subtitle: "Planned service",
+    description: "Order tracking will be available when verified orders and delivery partners are in place.",
     href: "/services/tracking",
     icon: Package,
-    badge: "Live Status",
+    badge: "Preview",
   },
   {
     title: "Official Repair Portal",
-    subtitle: "100+ Global Service Hubs",
-    description: "Submit a claim under our Lifetime Guarantee for free courier pick-up or boutique drop-off.",
+    subtitle: "Service planning",
+    description: "Repair arrangements and coverage are being developed. Contact the team for current support options.",
     href: "/services/repairs",
     icon: Wrench,
-    badge: "Free Service",
+    badge: "Planned",
   },
   {
     title: "Boutique Store Locator",
-    subtitle: "VIP Private Appointments",
-    description: "Locate our flagship stores in Oslo, London, Paris, New York, and Tokyo for bespoke consultations.",
+    subtitle: "Locations pending confirmation",
+    description: "See proposed retail locations. Addresses and opening hours will be shared once confirmed.",
     href: "/services/stores",
     icon: MapPin,
-    badge: "Global",
+    badge: "Proposed",
   },
   {
     title: "Airline Compatibility Matrix",
-    subtitle: "50+ Global Carriers Tested",
-    description: "Verify Cabin 55 compliance against overhead sizers for SAS, Lufthansa, Delta, Emirates, and more.",
+    subtitle: "Size guidance",
+    description: "Compare proposed dimensions, then check your airline’s latest cabin baggage rules before travel.",
     href: "/shop",
     icon: Plane,
-    badge: "Flight Safe",
+    badge: "Guide",
   },
 ];
 
@@ -65,10 +65,10 @@ export default function ServicesContent() {
           {tr("Client Concierge & Care")}
         </span>
         <h1 className="text-display-m font-bold text-navy md:text-h1 mt-1">
-          {tr("AMTRAV Services & Support")}
+          {tr("AMORTRAV Services & Support")}
         </h1>
         <p className="mt-2 text-small text-mid max-w-2xl">
-          {tr("From lifetime warranty registration and combination lock tutorials to worldwide repair dispatch and VIP appointments, our team is dedicated to supporting your lifetime of journeys.")}
+          {tr("Explore the support experiences AMORTRAV is developing, from bag registration and lock guidance to future repair and retail services.")}
         </p>
       </div>
 

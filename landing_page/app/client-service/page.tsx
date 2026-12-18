@@ -1,12 +1,12 @@
+import type { Metadata } from "next";
 import ClientServiceForm from "./ClientServiceForm";
 
-type ClientServicePageProps = {
-  searchParams: Promise<{ format?: string | string[] }>;
+export const metadata: Metadata = {
+  title: "Ask about AMORTRAV",
+  description: "Send a product or availability enquiry to AMORTRAV. No order or reservation is placed.",
+  robots: { index: false, follow: true },
 };
 
-export default async function ClientServicePage({ searchParams }: ClientServicePageProps) {
-  const params = await searchParams;
-  const format = Array.isArray(params.format) ? params.format[0] : params.format;
-
-  return <ClientServiceForm initialFormat={format} />;
+export default function ClientServicePage() {
+  return <ClientServiceForm />;
 }

@@ -1,271 +1,72 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
-import { useI18n } from "@/lib/i18n/context";
+import { ArrowLeft, ArrowRight, CheckCircle2, Mail } from "lucide-react";
 
-const REGIONAL_LINES = [
-  { region: "Norway & Nordic Concierge", number: "+47 22 41 80 00", tel: "tel:+4722418000", hours: "Mon – Sat · 09:00 – 19:00 CET" },
-  { region: "United Kingdom (Mayfair)", number: "+44 20 7493 8312", tel: "tel:+442074938312", hours: "Mon – Sat · 10:00 – 18:30 GMT" },
-  { region: "Germany & Central Europe", number: "+49 30 889 1300", tel: "tel:+49308891300", hours: "Mon – Sat · 09:00 – 19:00 CET" },
-  { region: "America & Canada", number: "+1 212 555 0199", tel: "tel:+12125550199", hours: "Mon – Sat · 09:00 – 19:00 EST" },
-  { region: "Australia & Asia", number: "+81 3 3572 1898", tel: "tel:+81335721898", hours: "Daily · 10:30 – 20:30 JST" },
-];
-
-const FORMAT_FAMILIES: Record<string, string> = {
-  essential: "Essential",
-  pro: "AMORTRAV Pro",
-  one: "AMORTRAV One",
-  executive: "AMORTRAV Executive",
-  flagship: "AMORTRAV Flagship",
-  family: "Family bundle",
-};
-
-const FORMAT_LABELS: Record<string, { base: string; size?: string }> = {
-  "cabin-small": { base: "Cabin 55", size: "Small" },
-  "cabin-normal": { base: "Cabin 55", size: "Standard" },
-  "cabin-plus": { base: "Cabin 55", size: "Plus" },
-  "checkin-medium": { base: "Check-In M", size: "Medium" },
-  "checkin-large": { base: "Check-In 76", size: "Large" },
-  trunk: { base: "Trunk" },
-  "trunk-small": { base: "Trunk", size: "Small" },
-  "trunk-plus": { base: "Trunk", size: "Plus" },
-  "trunk-xl": { base: "Trunk", size: "XL" },
-};
-
-export default function ClientServiceForm({ initialFormat = "" }: { initialFormat?: string }) {
-  const { tr } = useI18n();
-  const [familyKey = "", typeKey = ""] = initialFormat.split(":");
-  const familyName = FORMAT_FAMILIES[familyKey] ? tr(FORMAT_FAMILIES[familyKey]) : "";
-  const familyCount = typeKey.match(/^family-(\d)$/)?.[1];
-  const typeParts = FORMAT_LABELS[typeKey];
-  const typeName = familyCount
-    ? tr("Family of {count}", { count: familyCount })
-    : typeParts
-    ? `${tr(typeParts.base)}${typeParts.size ? ` · ${tr(typeParts.size)}` : ""}`
-    : "";
-  const selectedFormat = [familyName, typeName].filter(Boolean).join(" · ");
+export default function ClientServiceForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState(initialFormat ? "Bespoke Studio Commission" : "Order or Delivery Question");
-  const [reference, setReference] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
-  const messageValue = message ?? (selectedFormat ? `${tr(familyKey === "family" ? "I would like help planning this family set" : "I would like to learn more about this luggage format")}: ${selectedFormat}` : "");
-  const [submitting, setSubmitting] = useState(false);
-  const [sentTicket, setSentTicket] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !messageValue.trim()) return;
-    setSubmitting(true);
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
     try {
-      await fetch("/api/leads", {
+      const response = await fetch("/api/leads", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          kind: "support",
-          name: name.trim(),
-          email: email.trim(),
-          product: `${topic}${reference ? ` (${reference})` : ""}`,
-          message: messageValue.trim(),
-        }),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ kind: "product-enquiry", name: name.trim(), email: email.trim(), message: message.trim() }),
       });
-    } catch {
-      // ignore offline
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || "Your enquiry could not be delivered. Please try again.");
+      setSent(true);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Your enquiry could not be delivered. Please try again.");
     } finally {
-      setSubmitting(false);
-      setSentTicket(`AMT-CS-${Math.floor(10000 + Math.random() * 89999)}`);
+      setBusy(false);
     }
-  };
+  }
 
   return (
-    <article className="flex w-full flex-col gap-10 rounded-3xl bg-white px-6 py-8 shadow-card sm:px-10 sm:py-12 xl:rounded-[32px] xl:px-14 xl:py-14">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-divider pb-5">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
-        >
-          <ArrowLeft className="size-4" />
-          <span>{tr("Back to Home")}</span>
-        </Link>
-        <div className="flex items-center gap-2 text-caption text-mid">
-          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
-          <span>/</span>
-          <span className="font-semibold text-navy">{tr("Client Service")}</span>
-        </div>
-      </div>
-
-      <header className="max-w-3xl space-y-3">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
-          {tr("Personal Concierge")}
-        </span>
-        <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
-          {tr("Client Service")}
-        </h1>
-        <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          {tr("Dedicated luggage specialists for pairing guidance, courier inquiries, corporate requests, and lifetime guarantee assistance.")}
-        </p>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-caption font-semibold text-navy">
-          <Link href="/services/tracking" className="underline underline-offset-4 hover:text-brand">
-            {tr("Track Order or Return →")}
-          </Link>
-          <Link href="/services/repairs" className="underline underline-offset-4 hover:text-brand">
-            {tr("Request Free Repair →")}
-          </Link>
-          <Link href="/services/stores" className="underline underline-offset-4 hover:text-brand">
-            {tr("Store Locator →")}
-          </Link>
-        </div>
-      </header>
-
-      <div className="grid grid-cols-1 gap-12 border-t border-divider pt-10 lg:grid-cols-12">
-        <section id="concierge-line" className="scroll-mt-28 space-y-6 lg:col-span-5">
+    <article className="mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border border-divider bg-white shadow-card xl:rounded-[32px]">
+      <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div className="flex flex-col justify-between gap-10 bg-navy p-7 text-white sm:p-10 xl:p-14">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-              {tr("Direct Telephone Desk")}
-            </span>
-            <h2 className="mt-1.5 text-h3 font-bold text-navy">{tr("Regional Concierge Lines")}</h2>
+            <Link href="/" className="inline-flex items-center gap-2 text-caption text-blue-pale hover:text-white"><ArrowLeft className="size-4" /> Home</Link>
+            <p className="mt-14 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sky">AMORTRAV · Client care</p>
+            <h1 className="mt-3 text-display-m font-bold tracking-tight sm:text-h1">Let’s talk about your next journey.</h1>
+            <p className="mt-5 max-w-lg text-body-m leading-relaxed text-blue-pale">Explore the collection, then tell us what you would like to know. We can reply when product, pricing and availability details are confirmed.</p>
           </div>
-
-          <div className="divide-y divide-divider border-t border-b border-divider">
-            {REGIONAL_LINES.map((line) => (
-              <div key={line.region} className="flex items-center justify-between gap-4 py-4">
-                <div>
-                  <p className="text-caption font-semibold text-navy">{tr(line.region)}</p>
-                  <p className="font-mono text-small font-medium text-brand mt-0.5">{line.number}</p>
-                  <p className="text-[11px] font-mono text-mid mt-0.5">{tr(line.hours)}</p>
-                </div>
-                <a
-                  href={line.tel}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-divider px-4 py-1.5 text-caption-m font-semibold text-navy hover:border-navy hover:bg-navy hover:text-white transition-colors"
-                >
-                  <Phone className="size-3" />
-                  <span>{tr("Call")}</span>
-                </a>
-              </div>
-            ))}
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
+            <Mail className="size-5 text-sky" />
+            <h2 className="mt-3 text-h3-m font-semibold">Product enquiries</h2>
+            <p className="mt-2 text-caption leading-relaxed text-blue-pale">This form does not place an order or reserve stock. It only confirms delivery when our enquiry service accepts your message.</p>
           </div>
-
-          <div className="space-y-1 text-caption text-mid">
-            <p>{tr("General Inquiries")}: <a href="mailto:hello@amortrav.com" className="text-navy underline">hello@amortrav.com</a></p>
-            <p>{tr("Warranty & Claims")}: <a href="mailto:complaints@amortrav.com" className="text-navy underline">complaints@amortrav.com</a></p>
-          </div>
-        </section>
-
-        <section className="space-y-6 lg:col-span-7">
-          <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-              {tr("Written Dispatch")}
-            </span>
-            <h2 className="mt-1.5 text-h3 font-bold text-navy">{tr("Send an Inquiry")}</h2>
-            <p className="mt-1 text-small text-mid">{tr("Average response time under 4 business hours globally.")}</p>
-          </div>
-
-          {sentTicket ? (
-            <div className="space-y-3 border-t border-b border-divider py-6">
-              <div className="flex items-center gap-2 font-bold text-emerald-700 text-small">
-                <CheckCircle2 className="size-5 text-emerald-600" />
-                <span>{tr("Concierge Case Recorded")} ({sentTicket})</span>
-              </div>
-              <p className="text-small text-mid">
-                {tr("Thank you. A specialist has received your note and will reply shortly.")}{" "}
-                <strong>{email}</strong>
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSentTicket(null);
-                  setMessage("");
-                }}
-                className="rounded-full border border-divider px-5 py-2 text-caption font-semibold text-navy hover:bg-surface"
-              >
-                {tr("Send Another Message")}
-              </button>
+        </div>
+        <div className="flex flex-col justify-center p-7 sm:p-10 xl:p-14">
+          {sent ? (
+            <div role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 p-7 text-navy">
+              <CheckCircle2 className="size-9 text-emerald-600" />
+              <h2 className="mt-4 text-h3-m font-bold">Enquiry sent</h2>
+              <p className="mt-2 text-small leading-relaxed text-mid">Thank you. We’ll reply to {email} when we can confirm the details. No order or reservation has been made.</p>
+              <Link href="/shop" className="mt-6 inline-flex items-center gap-2 font-semibold text-brand">Explore the range <ArrowRight className="size-4" /></Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  {tr("Your Name *")}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Lindqvist"
-                  className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  {tr("Email Address *")}
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="traveler@example.com"
-                  className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  {tr("Topic")}
-                </label>
-                <select
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className="w-full rounded-xl border border-divider bg-white px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
-                >
-                  <option value="Order or Delivery Question">{tr("Order or Delivery Question")}</option>
-                  <option value="TRACE Pairing & App Support">{tr("TRACE Pairing & App Support")}</option>
-                  <option value="Return or Exchange Request">{tr("Return or Exchange Request")}</option>
-                  <option value="Repair & Lifetime Guarantee">{tr("Repair & Lifetime Guarantee")}</option>
-                  <option value="Bespoke Studio Commission">{tr("Bespoke Studio Commission")}</option>
-                </select>
-              </div>
-              <div>
-                <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  {tr("Order or Serial (Optional)")}
-                </label>
-                <input
-                  type="text"
-                  value={reference}
-                  onChange={(e) => setReference(e.target.value)}
-                  placeholder="AMT-..."
-                  className="w-full rounded-xl border border-divider px-3.5 py-2.5 font-mono text-small text-navy uppercase focus:border-navy focus:outline-none"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1.5 block font-mono text-[10.5px] font-semibold uppercase tracking-wider text-navy">
-                  {tr("Message *")}
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={messageValue}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder={tr("How can we assist you?")}
-                  className="w-full rounded-xl border border-divider px-3.5 py-2.5 text-small text-navy focus:border-navy focus:outline-none"
-                />
-              </div>
-              <div className="sm:col-span-2 flex justify-end pt-2">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-2.5 text-caption font-semibold text-white transition-colors hover:bg-navy-deep disabled:opacity-50"
-                >
-                  <span>{submitting ? tr("Sending...") : tr("Send Inquiry")}</span>
-                  <ArrowRight className="size-3.5" />
-                </button>
-              </div>
+            <form onSubmit={submit} className="space-y-5">
+              <div><p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">Get in touch</p><h2 className="mt-2 text-h2-m font-bold text-navy">Ask about AMORTRAV</h2><p className="mt-2 text-small leading-relaxed text-mid">Tell us which luggage or part of the AMORTRAV vision interests you.</p></div>
+              <label className="block text-caption font-semibold text-navy">Name<input required maxLength={100} autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className="mt-2 w-full rounded-xl border border-divider px-4 py-3 text-small focus:border-brand focus:outline-none" /></label>
+              <label className="block text-caption font-semibold text-navy">Email<input required type="email" maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 w-full rounded-xl border border-divider px-4 py-3 text-small focus:border-brand focus:outline-none" /></label>
+              <label className="block text-caption font-semibold text-navy">Your question<textarea required rows={5} maxLength={2000} value={message} onChange={(event) => setMessage(event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-divider px-4 py-3 text-small focus:border-brand focus:outline-none" /></label>
+              {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-caption text-red-700">{error}</p>}
+              <button type="submit" disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-small font-semibold text-white transition hover:bg-navy-deep disabled:opacity-60">{busy ? "Sending…" : "Send enquiry"} <ArrowRight className="size-4" /></button>
             </form>
           )}
-        </section>
+        </div>
       </div>
     </article>
   );

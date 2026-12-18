@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { resolveVisitorCountry } from "./visitor-country";
 
 export type Continent = "Europe" | "Americas" | "Asia & Pacific" | "Middle East & Africa" | "Global";
 
@@ -50,6 +51,7 @@ export const CURRENCIES: Record<string, CurrencyInfo> = {
   ZAR: { code: "ZAR", name: "South African Rand", symbol: "R", flag: "🇿🇦", rateVsUsd: 18.2, locale: "en-ZA" },
   TRY: { code: "TRY", name: "Turkish Lira", symbol: "₺", flag: "🇹🇷", rateVsUsd: 34.5, locale: "tr-TR" },
   PLN: { code: "PLN", name: "Polish Zloty", symbol: "zł", flag: "🇵🇱", rateVsUsd: 4.02, locale: "pl-PL" },
+  GHS: { code: "GHS", name: "Ghanaian Cedi", symbol: "GH₵", flag: "🇬🇭", rateVsUsd: 15.6, locale: "en-GH" },
   NZD: { code: "NZD", name: "New Zealand Dollar", symbol: "NZ$", flag: "🇳🇿", rateVsUsd: 1.675, locale: "en-NZ" },
 };
 
@@ -97,34 +99,72 @@ export const COUNTRIES: Record<string, CountryInfo> = {
 
 const COUNTRY_KEY = "amortrav.country";
 const CURRENCY_KEY = "amortrav.currency";
+const DETECTED_COUNTRY_KEY = "amortrav.detected-country";
 const listeners = new Set<() => void>();
 
-let cachedCountry: string = "NO";
-let cachedCurrency: string = "NOK";
+let cachedCountry: string = "GB";
+let cachedCurrency: string = "GBP";
 let dynamicRates: Record<string, number> = {};
+let ratesVersion = 0;
 let lastRatesFetch: number = 0;
+let detectionStarted = false;
+
+export async function detectVisitorCountry() {
+  if (typeof window === "undefined" || detectionStarted) return;
+  detectionStarted = true;
+  try {
+    if (localStorage.getItem(COUNTRY_KEY)) return;
+    let serverCountry: string | null = null;
+    try {
+      const response = await fetch("/api/currency/country", { cache: "no-store" });
+      if (response.ok) serverCountry = ((await response.json()) as { country?: string }).country ?? null;
+    } catch {
+      // Browser timezone and language still provide a useful fallback.
+    }
+    const detected = resolveVisitorCountry(
+      serverCountry,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      navigator.language,
+      COUNTRIES,
+    );
+    if (!detected || localStorage.getItem(COUNTRY_KEY)) return;
+    cachedCountry = detected;
+    if (!localStorage.getItem(CURRENCY_KEY)) cachedCurrency = COUNTRIES[detected].currency;
+    try {
+      sessionStorage.setItem(DETECTED_COUNTRY_KEY, detected);
+    } catch {
+      // The current page can still use the detected country.
+    }
+    listeners.forEach((listener) => listener());
+  } catch {
+    // Keep the current preference if browser storage is unavailable.
+  }
+}
 
 function getSnapshot(): string {
-  if (typeof window === "undefined") return "NO:NOK";
+  if (typeof window === "undefined") return "GB:GBP";
   try {
     const savedCountry = localStorage.getItem(COUNTRY_KEY);
     const savedCurrency = localStorage.getItem(CURRENCY_KEY);
     if (savedCountry && savedCountry in COUNTRIES) {
       cachedCountry = savedCountry;
+    } else {
+      const detectedCountry = sessionStorage.getItem(DETECTED_COUNTRY_KEY);
+      if (detectedCountry && detectedCountry in COUNTRIES) cachedCountry = detectedCountry;
     }
     if (savedCurrency && savedCurrency in CURRENCIES) {
       cachedCurrency = savedCurrency;
-    } else if (savedCountry && COUNTRIES[savedCountry]) {
-      cachedCurrency = COUNTRIES[savedCountry].currency;
+    } else {
+      cachedCurrency = COUNTRIES[cachedCountry].currency;
     }
   } catch {
     // Ignore
   }
-  return `${cachedCountry}:${cachedCurrency}`;
+  return `${cachedCountry}:${cachedCurrency}:${ratesVersion}`;
 }
 
 function getServerSnapshot(): string {
-  return "NO:NOK";
+  return "GB:GBP:0";
 }
 
 function subscribeRegion(callback: () => void) {
@@ -144,6 +184,7 @@ export function setCountryPreference(countryCode: string) {
   try {
     localStorage.setItem(COUNTRY_KEY, countryCode);
     localStorage.setItem(CURRENCY_KEY, cachedCurrency);
+    sessionStorage.removeItem(DETECTED_COUNTRY_KEY);
     document.cookie = `NEXT_COUNTRY=${countryCode}; path=/; max-age=31536000; SameSite=Lax`;
     document.cookie = `NEXT_CURRENCY=${cachedCurrency}; path=/; max-age=31536000; SameSite=Lax`;
   } catch {
@@ -164,6 +205,24 @@ export function setCurrencyPreference(currencyCode: string) {
   listeners.forEach((l) => l());
 }
 
+export async function resetRegionToLocation() {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(COUNTRY_KEY);
+    localStorage.removeItem(CURRENCY_KEY);
+    sessionStorage.removeItem(DETECTED_COUNTRY_KEY);
+    document.cookie = "NEXT_COUNTRY=; path=/; max-age=0; SameSite=Lax";
+    document.cookie = "NEXT_CURRENCY=; path=/; max-age=0; SameSite=Lax";
+  } catch {
+    // Re-detection can still update the current page when storage is blocked.
+  }
+  cachedCountry = "GB";
+  cachedCurrency = "GBP";
+  detectionStarted = false;
+  await detectVisitorCountry();
+  listeners.forEach((listener) => listener());
+}
+
 // Client-side background rate synchronizer
 export async function syncLiveRates() {
   if (typeof window === "undefined") return;
@@ -177,6 +236,7 @@ export async function syncLiveRates() {
       const data = await res.json();
       if (data && data.rates) {
         dynamicRates = data.rates;
+        ratesVersion += 1;
         listeners.forEach((l) => l());
       }
     }
@@ -252,6 +312,7 @@ export function useRegion() {
     rateVsUsd: currentRate,
     setCountry: setCountryPreference,
     setCurrency: setCurrencyPreference,
+    resetToLocation: resetRegionToLocation,
     convertPrice,
     formatPrice,
     isEcommerce: country.isEcommerce,

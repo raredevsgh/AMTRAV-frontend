@@ -131,24 +131,8 @@ function ensureBundleLoaded(loc: Locale) {
 }
 
 const listeners = new Set<() => void>();
-let currentLocale: Locale = "en";
-
 function getLocaleSnapshot(): Locale {
-  if (typeof window === "undefined") return "en";
-  try {
-    const saved = localStorage.getItem("amortrav.locale") as Locale;
-    if (saved && saved in MESSAGES) {
-      currentLocale = saved;
-      if (document?.documentElement) {
-        document.documentElement.lang = saved;
-        document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
-      }
-      return saved;
-    }
-  } catch {
-    // Ignore
-  }
-  return currentLocale;
+  return "en";
 }
 
 function getLocaleServerSnapshot(): Locale {
@@ -165,14 +149,14 @@ function subscribeLocale(callback: () => void) {
 async function updateLocale(newLocale: Locale) {
   // Keep the current language visible until its phrase bundle is ready so a
   // language change never briefly renders the page with English fallbacks.
-  await ensureBundleLoaded(newLocale);
-  currentLocale = newLocale;
+  if (newLocale !== "en") return;
+  await ensureBundleLoaded("en");
   try {
-    localStorage.setItem("amortrav.locale", newLocale);
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
+    localStorage.setItem("amortrav.locale", "en");
+    document.cookie = "NEXT_LOCALE=en; path=/; max-age=31536000; SameSite=Lax";
     if (document?.documentElement) {
-      document.documentElement.lang = newLocale;
-      document.documentElement.dir = newLocale === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = "en-GB";
+      document.documentElement.dir = "ltr";
     }
   } catch {
     // Ignore

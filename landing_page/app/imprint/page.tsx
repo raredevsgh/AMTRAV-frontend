@@ -3,9 +3,10 @@ import { imprintDoc } from "@/lib/policies";
 import LegalView from "../_components/LegalView";
 
 export const metadata: Metadata = {
-  title: "Imprint & Legal Notice",
-  description: "Official corporate registration, Oslo headquarters details, and regulatory compliance information for Amortrav AS.",
+  title: "Company information",
+  description: "Company and seller information pending confirmation before publication.",
   alternates: { canonical: "/imprint" },
+  robots: { index: false, follow: true },
 };
 
 export default function ImprintPage() {

@@ -19,46 +19,6 @@ function allowed(path: string, method: string) {
   return false;
 }
 
-// Fallback catalog when developing offline without the backend
-const FALLBACK_PRODUCTS = [
-  {
-    sku: "cabin-55",
-    name: "Cabin 55",
-    description: "Graphite polycarbonate carry-on with TRACE built in.",
-    image: "/images/trace/range-essential.png",
-    price_minor: 34900,
-    currency: "USD",
-    available: 50,
-  },
-  {
-    sku: "checkin-68",
-    name: "Check-in 68",
-    description: "Navy check-in suitcase with impact and journey tracking.",
-    image: "/images/trace/range-flagship.png",
-    price_minor: 42900,
-    currency: "USD",
-    available: 40,
-  },
-  {
-    sku: "checkin-76",
-    name: "Check-in 76",
-    description: "Extended check-in suitcase with self-weighing handle.",
-    image: "/images/trace/range-executive.png",
-    price_minor: 46900,
-    currency: "USD",
-    available: 25,
-  },
-  {
-    sku: "the-pair",
-    name: "The Pair",
-    description: "Cabin 55 and Check-in 68 bundled with matching Smart Cores.",
-    image: "/images/trace/hero-pair.jpg",
-    price_minor: 71900,
-    currency: "USD",
-    available: 20,
-  },
-];
-
 async function handle(
   request: Request,
   context: { params: Promise<{ path: string[] }> },
@@ -71,7 +31,10 @@ async function handle(
     return json({ error: "Please order from this site." }, 403);
   }
 
-  const origin = (process.env.BACKEND_API_URL || "http://127.0.0.1:8090/api/v1").replace(/\/$/, "");
+  if (!process.env.BACKEND_API_URL) {
+    return json({ error: "Ordering is not available yet. Please explore the collection and check back later." }, 503);
+  }
+  const origin = process.env.BACKEND_API_URL.replace(/\/$/, "");
   const headers: Record<string, string> = { accept: "application/json" };
   let body: string | undefined;
 
@@ -109,18 +72,6 @@ async function handle(
       headers: { "content-type": "application/json", "Cache-Control": "no-store" },
     });
   } catch {
-    // Offline / Mock fallback when local dev backend isn't running
-    if (path === "products" && method === "GET") {
-      return json(FALLBACK_PRODUCTS, 200);
-    }
-    if (path === "checkout" && method === "POST") {
-      const orderId = "order-" + Math.random().toString(36).substring(2, 10);
-      return json({
-        order_id: orderId,
-        status: "confirmed",
-        message: "Pre-order reservation confirmed (demo mode).",
-      }, 200);
-    }
     return json(
       { error: "We couldn’t reach the servers. Please try again in a moment." },
       503,

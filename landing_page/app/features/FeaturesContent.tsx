@@ -23,10 +23,10 @@ function FeatureCard({ title, text, children }: { title: string; text: string; c
 }
 
 const STATUS = [
-  { label: "Pairing and account setup", live: true },
-  { label: "Private documents", live: true },
-  { label: "Private files", live: true },
-  { label: "Location tracking", live: true },
+  { label: "Pairing and account setup", live: false },
+  { label: "Private documents", live: false },
+  { label: "Private files", live: false },
+  { label: "Location tracking", live: false },
   { label: "Fingerprint access", live: false },
   { label: "Flight-safe power modes", live: false },
 ];
@@ -39,7 +39,7 @@ export default function FeaturesContent() {
       <PageHeader
         page="Features"
         title="Everything your bag should've done already."
-        intro="Pair your bag, keep its documents handy and receive important updates. Location tracking, biometric security and flight-safe power modes are on the way."
+        intro="Explore how pairing, travel records and connected features could work together. This is a product preview; availability and specifications are still being confirmed."
         media="/img/page-header-media.png"
         mediaAlt="Three black AMORTRAV suitcases"
         crop
@@ -48,15 +48,15 @@ export default function FeaturesContent() {
       <section className="flex flex-col gap-6 overflow-clip py-8 xl:gap-9 xl:rounded-[32px] xl:px-14 xl:py-16">
         <div data-reveal className="flex flex-col px-5 xl:flex-row xl:items-end xl:justify-between xl:gap-8 xl:px-0">
           <h2 className="text-h1-m font-bold text-navy xl:w-[620px] xl:text-h1">{tr("Your bag has a few new tricks.")}</h2>
-          <p className="text-body-m text-mid xl:w-[380px] xl:shrink-0 xl:text-body">{tr("Some features are ready to use. Others are still in development.")}</p>
+          <p className="text-body-m text-mid xl:w-[380px] xl:shrink-0 xl:text-body">{tr("A preview of the experience we are developing. Features shown are illustrative.")}</p>
         </div>
 
         <div data-reveal className="px-5 xl:px-0">
           <div className="flex flex-col items-center gap-5 rounded-3xl bg-blue-pale px-4 pt-6 pb-4 xl:min-h-[300px] xl:flex-row xl:gap-8 xl:rounded-[28px] xl:p-8">
             <div className="flex w-full flex-col gap-3.5 px-2 xl:w-[596px] xl:shrink-0 xl:px-0">
-              <h3 className="text-h2-m font-semibold text-navy xl:text-h3">{tr("Pair your bag in seconds")}</h3>
+              <h3 className="text-h2-m font-semibold text-navy xl:text-h3">{tr("A simpler way to connect your bag")}</h3>
               <p className="text-body-m text-mid xl:text-body">
-                {tr("Type the serial and the one-time code from the box. The bag is yours, and that code never works again.")}
+                {tr("The concept brings a bag and its travel information together in one account. Final setup and security details are still being developed.")}
               </p>
             </div>
             <ClaimPanel />
@@ -117,18 +117,14 @@ export default function FeaturesContent() {
       <section className="flex flex-col gap-6 overflow-clip rounded-3xl bg-white px-5 pt-8 pb-6 xl:flex-row xl:items-start xl:gap-10 xl:rounded-[32px] xl:p-14">
         <div data-reveal className="flex flex-col gap-4 xl:w-[429px] xl:shrink-0">
           <h2 className="text-h1-m font-bold text-navy xl:text-h1">
-            {tr("What's live,")} <br />
-            {tr("what's next")}
+            {tr("What we're")} <br />
+            {tr("exploring")}
           </h2>
-          <p className="text-body-m text-mid xl:text-body">{tr("No vapor. Anything marked Planned arrives as a free update to bags you already own.")}</p>
+          <p className="text-body-m text-mid xl:text-body">{tr("These capabilities are design goals. Final functionality and availability will be confirmed before launch.")}</p>
           <div className="flex flex-wrap gap-x-2.5 gap-y-2">
             <span className="flex flex-wrap items-center gap-2 text-caption-m text-mid xl:text-caption">
-              <StatusPill live />
-              {tr("works today")}
-            </span>
-            <span className="flex flex-wrap items-center gap-2 text-caption-m text-mid xl:text-caption">
               <StatusPill live={false} />
-              {tr("on the roadmap")}
+              {tr("in development")}
             </span>
           </div>
         </div>
