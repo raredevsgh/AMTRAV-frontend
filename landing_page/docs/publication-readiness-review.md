@@ -18,6 +18,7 @@
 - Restored a designed Client Service enquiry page and aligned the 3D viewer, Customise studio and FAQ with the same enquiry model. Unverified regional phone lines, instant ticket numbers, included taxes and shipping, and automatic warranty claims are not shown as live services.
 - Restored App Store and Google Play logo badges. Download links only activate when a valid official store URL is configured; otherwise the badges say “Coming to”.
 - Added a changing hero phrase with a reduced motion fallback. Currency detection uses the request country when available and preserves a visitor's manual currency choice; the interface describes conversions as indicative.
+- The hero now types complete English headlines rather than changing one adjective. Country detection uses the server country first, then the browser timezone, then the language region. In Ghana, `Africa/Accra` selects Ghana and GHS even if the browser language is `en-US`; a visitor's explicit country or currency choice still wins. The currency selector also offers “Use my current location and currency” to clear a previous manual choice. The detected country is kept for the tab session so prices remain consistent across pages. The rates endpoint requests fresh data on its first call, and a new rate now refreshes displayed prices rather than only updating an internal cache.
 - Adjusted the desktop header layout so navigation has its own space beside currency, language, cart and Join controls.
 - Restored concept visuals while replacing many categorical claims about shipping, certification, warranties, TRACE technology, retail support and product readiness with proposed or pending language.
 
@@ -41,7 +42,7 @@ The current site is a presentation of intended products and services. It cannot 
 
 - `pnpm lint:landing` — passed with 0 errors and 5 pre-existing warnings in legacy viewer and PostCSS files.
 - `pnpm --filter landing_page exec tsc --noEmit` — passed.
-- `pnpm test:all` — passed, 309 tests.
+- `pnpm test:all` — passed, 313 tests, including Ghana country detection when the browser language is `en-US`.
 - `pnpm sprint:test` — passed, 15 tests.
 - `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 44 routes generated after the Client Service, FAQ and Customise corrections.
 - Production server HTTP smoke — the home, About, Shop, How it works, Features, For brands, Services, Sustainability and Customise routes returned 200. The country endpoint returned `GH` for the Ghana request header. The enquiry endpoint returned 503 when no lead service was configured, so the UI cannot claim a delivered enquiry.

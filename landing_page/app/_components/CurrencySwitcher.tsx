@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
-import { Coins, ChevronDown, Check, RefreshCw, Calculator, Search } from "lucide-react";
+import { Coins, ChevronDown, Check, RefreshCw, Calculator, MapPin, Search } from "lucide-react";
 import { detectVisitorCountry, useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
 
@@ -22,6 +22,7 @@ export default function CurrencySwitcher({
     convertPrice,
     rateVsUsd,
     syncLiveRates,
+    resetToLocation,
   } = useRegion();
   const { tr } = useI18n();
 
@@ -143,6 +144,18 @@ export default function CurrencySwitcher({
               <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin text-brand" : ""}`} />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={async () => {
+              await resetToLocation();
+              setIsOpen(false);
+            }}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-divider bg-surface px-3 py-2 text-caption font-semibold text-navy transition hover:border-brand hover:bg-white"
+          >
+            <MapPin className="size-4 text-brand" />
+            {tr("Use my current location and currency")}
+          </button>
 
           {/* Interactive Live Converter Calculator */}
           <div className="my-3 rounded-2xl bg-surface/80 border border-divider p-3.5">

@@ -27,29 +27,45 @@ const ROUTES = [
   "GRU → LHR",
 ];
 
-const HERO_WORDS = ["better", "clearer", "stronger"];
+const HERO_HEADLINES = [
+  { text: "Travel with a better sense of control", accent: "better" },
+  { text: "Move through every journey with confidence", accent: "confidence" },
+  { text: "Make room for a world of possibility", accent: "possibility" },
+];
 
 function Hero({ onWatchFilm }: { onWatchFilm: () => void }) {
-  const { t } = useI18n();
-  const [wordIndex, setWordIndex] = useState(0);
-  const [letters, setLetters] = useState(HERO_WORDS[0].length);
+  const { t, locale } = useI18n();
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [letters, setLetters] = useState(HERO_HEADLINES[0].text.length);
   const [deleting, setDeleting] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const word = HERO_WORDS[wordIndex];
-    const finished = deleting ? letters === 0 : letters === word.length;
-    const delay = finished ? (deleting ? 250 : 2100) : (deleting ? 55 : 95);
+    if (locale !== "en" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const headline = HERO_HEADLINES[headlineIndex].text;
+    const finished = deleting ? letters === 0 : letters === headline.length;
+    const delay = finished ? (deleting ? 180 : 2400) : (deleting ? 24 : 58);
     const timer = window.setTimeout(() => {
       if (finished) {
-        if (deleting) setWordIndex((current) => (current + 1) % HERO_WORDS.length);
+        if (deleting) setHeadlineIndex((current) => (current + 1) % HERO_HEADLINES.length);
         setDeleting(!deleting);
       } else {
         setLetters((current) => current + (deleting ? -1 : 1));
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [wordIndex, letters, deleting]);
+  }, [headlineIndex, letters, deleting, locale]);
+
+  const headline = HERO_HEADLINES[headlineIndex];
+  const visibleHeadline = headline.text.slice(0, letters);
+  const accentStart = headline.text.indexOf(headline.accent);
+  const beforeAccent = visibleHeadline.slice(0, accentStart);
+  const visibleAccent = visibleHeadline.slice(accentStart, accentStart + headline.accent.length);
+  const afterAccent = visibleHeadline.slice(accentStart + headline.accent.length);
+  const localizedHeadline = [
+    t("landing.heroTitleLead", "Travel with a"),
+    t("landing.heroTitleBetter", "better"),
+    t("landing.heroTitleEnd", "sense of control"),
+  ].join(" ");
 
   return (
     <section
@@ -65,17 +81,18 @@ function Hero({ onWatchFilm }: { onWatchFilm: () => void }) {
           <Image src="/icons/eyebrow-new.svg" alt="" width={26} height={24} />
           {t("landing.heroEyebrow", "Travel technology in development")}
         </p>
-        <h1 data-enter className="text-display-m font-bold text-white xl:text-display" aria-label="Travel with a better sense of control">
-          {t("landing.heroTitleLead", "Travel with a")}{" "}
-          <span className="relative text-sky">
-          <span aria-hidden="true" className="inline-block min-w-[4.5ch]">{HERO_WORDS[wordIndex].slice(0, letters)}<span className="motion-safe:animate-pulse">|</span></span>
-            {/* The underline draws in once the heading has risen. */}
-            <span data-enter="grow" className="absolute inset-0 [--motion-delay:550ms]">
-              <Image src="/icons/hero-underline-m.svg" alt="" width={121} height={3} className="absolute top-[51px] left-0 max-w-none xl:hidden" />
-              <Image src="/icons/hero-underline.svg" alt="" width={231} height={6} className="absolute top-[67px] left-0 hidden max-w-none xl:block" />
-            </span>
-          </span>{" "}
-          {t("landing.heroTitleEnd", "sense of control")}
+        <h1 data-enter className="min-h-[2.4em] text-display-m font-bold text-white xl:min-h-[2.6em] xl:text-display">
+          <span className="sr-only">{localizedHeadline}</span>
+          <span aria-hidden="true">
+            {locale === "en" ? <>
+              {beforeAccent}
+              {visibleAccent && <span className="relative inline-block text-sky">
+                {visibleAccent}
+                <Image src="/icons/hero-underline.svg" alt="" width={231} height={6} className="absolute bottom-0 left-0 h-auto w-full" />
+              </span>}
+              {afterAccent}<span className="motion-safe:animate-pulse">|</span>
+            </> : localizedHeadline}
+          </span>
         </h1>
         <p data-enter className="text-small text-blue-pale xl:w-[500px] xl:text-lead xl:tracking-normal">
           {t("landing.heroSubhead", "AMORTRAV is developing premium luggage and connected travel technology. Explore the vision behind AMORTRAV TRACE™; product features, availability and launch timing are still being confirmed.")}
