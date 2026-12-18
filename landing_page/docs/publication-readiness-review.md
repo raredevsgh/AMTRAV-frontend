@@ -1,57 +1,50 @@
-# AMORTRAV website content and publication review
+# AMORTRAV website presentation and publication review
 
-**Review date:** 16 December 2026  
-**Scope:** `landing_page` website and its customer-facing API routes  
-**Source material:** AMORTRAV Website UX Writing & Content Review, AMORTRAV About Us, and the supplied annotated screenshots.
+**Updated:** 18 December 2026
+**Scope:** `landing_page` website and customer facing API routes
+**Source material:** AMORTRAV About Us, Website UX Writing & Content Review, supplied screenshots, and the client's subsequent clarifications.
 
-## Publication decision
+## Client decisions applied
 
-The website is now presented as a development-stage brand and product concept. It does not offer checkout, reservations, account registration, product registration, repairs, shipment tracking, customer support submissions, or in-person store visits. The concept catalogue remains interactive for exploring model families, luggage formats, materials and colours, but it does not represent confirmed products, specifications, availability or prices.
+- Restore the earlier premium layouts, motion, film, shop catalogue, model options, indicative pricing and App Store / Google Play badges. The review PDF was guidance rather than approval to remove all commercial presentation.
+- The About Us document is correct about twin co-founders. The client confirmed that Bernard Senior Ansah is one of them. The other co-founder's name, founding date and legal company identity remain unconfirmed.
+- London is the requested brand destination. It is not evidence of an operational office, shop, headquarters or seller entity.
 
-**Publication remains blocked** until the identity, product, operations, legal and privacy facts below are confirmed by the people responsible for them. This review deliberately does not choose between conflicting company identities or invent a London presence.
+## Implemented presentation and behaviour
 
-## Material corrections
+- Restored the designed About, Shop, Features, How it works, For brands, Services, Customise and Sustainability experiences. The About film is back and the story names Bernard as one of the twin co-founders. The original page structure, product controls and premium visual language are retained.
+- Restored Essential, Pro, AMORTRAV One, Executive, Flagship and Family bundle presentation. Luggage formats now reveal a detail panel and can lead to matching product cards or a family enquiry. Product options and prices are visible as **indicative design previews**, with taxes, delivery, availability and final specifications requiring confirmation.
+- Replaced the local fake reservation confirmation with an availability enquiry. It reports success only when `/api/leads` accepts the request. If no lead service is configured, the request fails visibly. Family bundles use this same path and show price on enquiry. Accessory actions also open the enquiry rather than a local cart confirmation.
+- Restored App Store and Google Play logo badges. Download links only activate when a valid official store URL is configured; otherwise the badges say “Coming to”.
+- Added a changing hero phrase with a reduced motion fallback. Currency detection uses the request country when available and preserves a visitor's manual currency choice; the interface describes conversions as indicative.
+- Adjusted the desktop header layout so navigation has its own space beside currency, language, cart and Join controls.
+- Restored concept visuals while replacing many categorical claims about shipping, certification, warranties, TRACE technology, retail support and product readiness with proposed or pending language.
 
-- **Corporate identity and history:** About Us now names Bernard Senior Ansah as founder, without repeating the unverified twin-brother account. It identifies the founding date, founding location and legal operating entity as awaiting confirmation. The supplied materials conflict between AMORTRAV INC and Amortrav AS; neither is represented as the confirmed website operator or seller.
-- **London references:** London is used as the requested brand destination and design direction. It is not presented as an office, headquarters, engineering location, shop, service centre, or operating base. Unsupported Oslo/Cologne origin copy and fabricated London addresses and opening hours were removed from active pages.
-- **Product readiness and naming:** Active copy consistently uses AMORTRAV. Product and TRACE™ capabilities are described as concepts under development. The concept hierarchy includes Essential, Flagship, Pro, Executive, AMORTRAV One and Family; the last two remain unconfirmed concepts rather than launch commitments.
-- **Commercial claims:** Active catalogue and customisation pages no longer show prices, stock status, reservation or purchase controls, warranty promises, airline compatibility, certifications, material specifications, or delivery claims. Support, payment, shipping, return, registration, repair and tracking pages disclose that those services are not available and/or that terms remain drafts.
-- **Locations, service and news:** Store and support pages no longer list unverified boutiques, addresses, hours, a 100+ centre network, or operating response times. Unsupported launch, certification and retail-opening announcements were removed.
-- **Brand and language:** Active page metadata, navigation, footer, structured data and customer copy use AMORTRAV consistently. The interface defaults to English (UK) and GBP while translation bundles are not enabled for customer use.
-- **Accessibility and discoverability:** Existing premium component layouts and motion treatments are retained where practical. Draft legal and unconfirmed commercial pages are marked `noindex`; site metadata and language metadata have been aligned with the development-stage status.
-- **Functional safeguards:** Checkout and product-order endpoints return service-unavailable responses; the support lead endpoint no longer reports success when no support service is configured. Product-service API routes report that those services are not available.
+## Publication blockers
 
-## Publication blockers and owners
-
-| Priority | Confirmation required | Owner |
+| Priority | Confirmation needed | Owner |
 | --- | --- | --- |
-| Critical | Confirm the legal entity that owns the AMORTRAV brand, operates the website and would sell products; provide verified registered address and registration details. Resolve the AMORTRAV INC / Amortrav AS conflict. | Legal and company leadership |
-| Critical | Confirm founder biography, founding date and place, and the accurate account of the company’s origins. | Founder and company leadership |
-| Critical | Confirm which products and model names will launch, and substantiate materials, dimensions, weights, capacity, airline compatibility, TRACE™ features, safety and certification claims. | Product and engineering |
-| Critical | Confirm launch markets, prices, currency/tax presentation, stock, ordering, delivery, returns, warranty, repair coverage, customer support channels and operational service levels. | Commercial and operations |
-| Critical | Confirm whether any retail or service locations are operational. Supply verified addresses, hours and booking details before adding them. | Retail and operations |
-| High | Complete privacy, cookie, terms, withdrawal, imprint and consumer-rights text against the confirmed controller, actual data flows, vendors and launch jurisdictions. | Privacy counsel and legal |
-| High | Review every translation against approved English source copy before re-enabling any additional locale. | Content and localisation |
-| High | Confirm company-controlled social profile URLs before restoring social links. | Brand and communications |
+| Critical | Confirm which legal entity owns AMORTRAV, operates the site and will sell products; resolve AMORTRAV INC versus Amortrav AS and provide registration details. | Company leadership and legal |
+| Critical | Confirm the other twin co-founder's approved name and biography, founding date and place. | Founders |
+| Critical | Approve model hierarchy, available variants, materials, dimensions, weights, capacities, airline compatibility, TRACE capabilities and any certifications. | Product and engineering |
+| Critical | Approve actual prices, launch currencies and markets, taxes, stock, delivery, returns, warranty, support and repair operations. Indicative catalogue prices are not offers. | Commercial and operations |
+| Critical | Verify store and service locations before listing them as operational. | Retail and operations |
+| High | Complete legal and privacy pages against the actual controller, seller, vendors and markets. | Legal and privacy |
+| High | Supply official App Store and Google Play URLs when the apps are approved and available. | Product and release |
+| High | Confirm lead service integration and recipient handling before using the enquiry form as a live contact channel. | Engineering and operations |
+| High | Review translations and official social links before enabling them publicly. | Content and communications |
 
-The `/imprint`, `/privacy`, `/terms`, `/cookies`, warranty and consumer-rights pages are drafts or placeholders, not reviewed legal advice. The English (UK)/GBP defaults describe the requested London-oriented design and do not establish UK incorporation, a UK seller, UK tax treatment, or UK market availability.
+The current site is a presentation of intended products and services. It cannot guarantee ordering, delivery, connected features or support availability. No simulated order reference is treated as a real purchase. The legal pages remain drafts.
 
-## Verification record
+## Verification
 
-The following checks were run in the workspace:
-
-- `pnpm install --frozen-lockfile` — passed for all three workspace projects.
-- `pnpm lint:landing` — passed with 0 errors and 5 existing warnings in legacy files (`ARProjectionModal.tsx`, `BagViewer.tsx`, `InteractiveBagHeroSimulation.tsx`, and `postcss.config.mjs`).
-- `pnpm lint:admin` — passed.
+- `pnpm lint:landing` — passed with 0 errors and 5 pre-existing warnings in legacy viewer and PostCSS files.
+- `pnpm --filter landing_page exec tsc --noEmit` — passed.
 - `pnpm test:all` — passed, 309 tests.
 - `pnpm sprint:test` — passed, 15 tests.
-- `pnpm build:admin` — passed.
-- `pnpm --filter landing_page exec next build --webpack` — passed; TypeScript and static generation completed for 43 routes.
-- `pnpm build:landing` using the default Turbopack builder — blocked by the environment’s port/process permission error (`Operation not permitted`). The webpack production build completed successfully as a fallback.
-- Local HTTP/browser smoke test — not completed because the sandbox denied binding the development server to a local port (`EPERM`).
+- `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 44 routes generated.
+- Production server HTTP smoke — the home, About, Shop, How it works, Features, For brands, Services, Sustainability and Customise routes returned 200. The country endpoint returned `GH` for the Ghana request header. The enquiry endpoint returned 503 when no lead service was configured, so the UI cannot claim a delivered enquiry.
+- `git diff --check` — passed.
+- Browser visual QA could not run because the browser access host was unavailable and the user's Edge browser could not access the sandboxed local server. The page layouts should be reviewed in an interactive browser before presentation.
 
-This evidence covers local lint, tests and production compilation. It does not establish hosted deployment success, legal readiness, commercial readiness, or correctness of any product claims awaiting confirmation.
-
-## Dormant legacy material
-
-The repository still contains old, currently unmounted commerce/configurator components and translation catalogues with pre-review copy. The active routes, locale selection and ordering endpoints have been gated so those claims are not presented through the current site. Do not re-enable the legacy components, commerce flows or additional locales until their copy and functionality have been reviewed against the confirmations above. The old support form with fictional regional phone numbers and response times was removed rather than retained as dormant code.
+The earlier verified frozen lockfile and admin checks are recorded in the prior revision of this document; they were not repeated for this page focused change.

@@ -1,22 +1,160 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+"use client";
 
-const planned = [
-  ["Location and journey information", "Exploratory direction only. Availability, accuracy, connectivity and supported markets are not confirmed."],
-  ["Security and notifications", "Possible future capabilities remain under development and are not presented as live product features."],
-  ["Weight and impact information", "These ideas require product engineering and validation before any performance claims can be made."],
-  ["App and family features", "An app, multi-bag experience and family tools are concepts; no app is currently available."],
+import Image from "next/image";
+import Button from "../_components/Button";
+import PageHeader from "../_components/PageHeader";
+import StatusPill from "../_components/StatusPill";
+import ClaimPanel from "./ClaimPanel";
+import PowerModes from "./PowerModes";
+import { useI18n } from "@/lib/i18n/context";
+
+function FeatureCard({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
+  const { tr } = useI18n();
+  return (
+    <div className="flex min-h-[354px] w-[296px] shrink-0 flex-col gap-3.5 rounded-3xl bg-white p-6 shadow-card transition-[translate,box-shadow] duration-300 ease-out-soft hover:shadow-card-hover motion-safe:hover:-translate-y-1 xl:min-h-[363px] xl:w-auto xl:flex-1 xl:rounded-[28px] xl:p-7">
+      <div className="flex min-h-14 w-full items-start gap-2">
+        <h3 className="flex-1 text-h3-m font-semibold text-navy xl:text-h4">{tr(title)}</h3>
+        <StatusPill live={false} />
+      </div>
+      {children}
+      <p className="text-body-m text-mid xl:text-body">{tr(text)}</p>
+    </div>
+  );
+}
+
+const STATUS = [
+  { label: "Pairing and account setup", live: false },
+  { label: "Private documents", live: false },
+  { label: "Private files", live: false },
+  { label: "Location tracking", live: false },
+  { label: "Fingerprint access", live: false },
+  { label: "Flight-safe power modes", live: false },
 ];
 
 export default function FeaturesContent() {
+  const { tr } = useI18n();
+
   return (
-    <article className="overflow-hidden rounded-3xl bg-white shadow-card xl:rounded-[32px]">
-      <header className="grid items-center gap-8 px-6 py-10 sm:px-10 sm:py-14 xl:grid-cols-[1fr_0.8fr] xl:px-14">
-        <div className="max-w-2xl space-y-4"><span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">AMORTRAV TRACE™ · In development</span><h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">A more connected way to travel.</h1><p className="text-body-m leading-relaxed text-mid sm:text-body">AMORTRAV TRACE™ is being developed as part of a wider travel ecosystem. The ideas below describe areas of exploration, not features available today.</p><Link href="/about" className="inline-flex items-center gap-2 pt-2 text-caption font-semibold text-navy underline underline-offset-4 hover:text-brand">Read about the vision<ArrowRight aria-hidden="true" className="size-4" /></Link></div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface"><Image src="/img/page-header-media.png" alt="AMORTRAV luggage concept" fill sizes="(min-width: 1280px) 40vw, 100vw" className="object-cover" /></div>
-      </header>
-      <section className="border-t border-divider px-6 py-8 sm:px-10 xl:px-14 xl:py-12"><h2 className="text-h2-m font-bold text-navy sm:text-h2">Areas being explored</h2><ul className="mt-6 grid gap-4 sm:grid-cols-2">{planned.map(([title, text]) => <li key={title} className="rounded-2xl border border-divider bg-surface/40 p-5"><span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">Planned concept</span><h3 className="mt-2 font-semibold text-navy">{title}</h3><p className="mt-2 text-small leading-relaxed text-mid">{text}</p></li>)}</ul><p className="mt-6 text-caption leading-relaxed text-mid">No launch date, compatibility, certification, warranty or service coverage is confirmed. Final product details will be published after validation.</p></section>
-    </article>
+    <>
+      <PageHeader
+        page="Features"
+        title="Everything your bag should've done already."
+        intro="Explore how pairing, travel records and connected features could work together. This is a product preview; availability and specifications are still being confirmed."
+        media="/img/page-header-media.png"
+        mediaAlt="Three black AMORTRAV suitcases"
+        crop
+      />
+
+      <section className="flex flex-col gap-6 overflow-clip py-8 xl:gap-9 xl:rounded-[32px] xl:px-14 xl:py-16">
+        <div data-reveal className="flex flex-col px-5 xl:flex-row xl:items-end xl:justify-between xl:gap-8 xl:px-0">
+          <h2 className="text-h1-m font-bold text-navy xl:w-[620px] xl:text-h1">{tr("Your bag has a few new tricks.")}</h2>
+          <p className="text-body-m text-mid xl:w-[380px] xl:shrink-0 xl:text-body">{tr("A preview of the experience we are developing. Features shown are illustrative.")}</p>
+        </div>
+
+        <div data-reveal className="px-5 xl:px-0">
+          <div className="flex flex-col items-center gap-5 rounded-3xl bg-blue-pale px-4 pt-6 pb-4 xl:min-h-[300px] xl:flex-row xl:gap-8 xl:rounded-[28px] xl:p-8">
+            <div className="flex w-full flex-col gap-3.5 px-2 xl:w-[596px] xl:shrink-0 xl:px-0">
+              <h3 className="text-h2-m font-semibold text-navy xl:text-h3">{tr("A simpler way to connect your bag")}</h3>
+              <p className="text-body-m text-mid xl:text-body">
+                {tr("The concept brings a bag and its travel information together in one account. Final setup and security details are still being developed.")}
+              </p>
+            </div>
+            <ClaimPanel />
+          </div>
+        </div>
+
+        <div className="flex flex-col xl:gap-[18px]">
+          <div data-reveal="group" data-stagger className="flex gap-3 overflow-x-auto px-5 pt-1 pb-6 [scrollbar-width:none] xl:gap-[18px] xl:overflow-visible xl:p-0">
+            <FeatureCard title="Know where it is" text="Last known spot, and how fresh that fix is.">
+              <div className="flex h-[156px] w-full shrink-0 items-center justify-center rounded-[20px] bg-surface">
+                <Image src="/img/location-map-m.svg" alt="" width={240} height={120} className="h-[119.94px] w-[239.88px] xl:hidden" />
+                <Image src="/img/location-map.svg" alt="" width={253} height={126} className="hidden h-[126.25px] w-[252.5px] xl:block" />
+              </div>
+            </FeatureCard>
+            <FeatureCard title="Opens for you only" text="Biometric unlock. Your fingerprint stays on the bag, never in the cloud.">
+              <div className="flex h-[156px] w-full shrink-0 items-center justify-center rounded-[20px] bg-surface">
+                <Image src="/icons/fingerprint.svg" alt="" width={84} height={84} />
+              </div>
+            </FeatureCard>
+            <FeatureCard title="Flight-safe by design" text="Power modes that drop radios for takeoff and save battery when it counts.">
+              <PowerModes />
+            </FeatureCard>
+            <FeatureCard title="Gets better over time" text="Over-the-air updates, with rollback if anything looks off.">
+              <div className="flex h-[156px] w-full shrink-0 flex-col justify-center gap-2.5 rounded-[20px] bg-surface p-5">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <span className="text-caption-m text-navy xl:text-caption">{tr("Firmware update")}</span>
+                  <span className="font-mono text-mono-m font-medium text-mid xl:text-mono">v2.4.1-signed</span>
+                </div>
+                <div className="h-2.5 w-full overflow-clip rounded-full bg-blue-pale">
+                  <div data-reveal="grow" className="h-2.5 w-[62%] rounded-full bg-brand [--motion-delay:300ms]" />
+                </div>
+                <span className="text-caption-m text-mid xl:text-caption">{tr("Signed and verified before install")}</span>
+              </div>
+            </FeatureCard>
+          </div>
+
+          <div data-reveal className="px-5 xl:px-0">
+            <div className="flex flex-col items-center gap-5 overflow-clip rounded-3xl bg-white p-6 shadow-card xl:flex-row xl:gap-10 xl:rounded-[28px] xl:p-7">
+              <div className="flex w-full flex-col gap-3.5 xl:flex-1">
+                <h3 className="text-h3-m font-semibold text-navy xl:text-h4">{tr("Your docs, in the app")}</h3>
+                <p className="text-body-m text-mid xl:text-body">{tr("Receipts and warranty cards, private to you.")}</p>
+              </div>
+              <ul className="flex w-full min-w-0 flex-col gap-2 text-caption-m xl:flex-1 xl:text-caption">
+                <li className="flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5">
+                  <span className="text-warning">PDF</span>
+                  <span className="text-navy">{tr("Carry-on receipt")}</span>
+                </li>
+                <li className="flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5">
+                  <span className="text-brand">JPG</span>
+                  <span className="text-navy">{tr("Warranty card")}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-6 overflow-clip rounded-3xl bg-white px-5 pt-8 pb-6 xl:flex-row xl:items-start xl:gap-10 xl:rounded-[32px] xl:p-14">
+        <div data-reveal className="flex flex-col gap-4 xl:w-[429px] xl:shrink-0">
+          <h2 className="text-h1-m font-bold text-navy xl:text-h1">
+            {tr("What we're")} <br />
+            {tr("exploring")}
+          </h2>
+          <p className="text-body-m text-mid xl:text-body">{tr("These capabilities are design goals. Final functionality and availability will be confirmed before launch.")}</p>
+          <div className="flex flex-wrap gap-x-2.5 gap-y-2">
+            <span className="flex flex-wrap items-center gap-2 text-caption-m text-mid xl:text-caption">
+              <StatusPill live={false} />
+              {tr("in development")}
+            </span>
+          </div>
+        </div>
+        <ul data-stagger className="flex flex-col xl:min-w-0 xl:flex-1">
+          {STATUS.map(({ label, live }) => (
+            <li key={label} data-reveal className="flex items-center gap-3 border-t border-surface py-4 xl:gap-5 xl:px-1 xl:py-[18px]">
+              <span className="flex-1 text-h3-m font-semibold text-navy xl:text-h4">{tr(label)}</span>
+              <StatusPill live={live} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section data-stagger className="flex flex-col gap-4 xl:flex-row xl:gap-5">
+        <div data-reveal className="relative h-[300px] overflow-hidden rounded-3xl xl:h-[420px] xl:flex-[610_1_0] xl:rounded-[32px]">
+          <Image src="/img/tile-carryon.jpg" alt={tr("A traveller wheeling a silver suitcase")} fill sizes="(min-width: 1280px) 610px, 100vw" className="object-cover" />
+        </div>
+        <div data-reveal className="flex flex-col items-start justify-center gap-4 rounded-3xl bg-blue-faint px-6 py-8 xl:min-h-[420px] xl:flex-[770_1_0] xl:gap-[18px] xl:rounded-[32px] xl:p-12">
+          <h2 className="text-h1-m font-bold text-navy xl:w-[441px] xl:text-h1">{tr("Looks like a bag. Thinks like a phone.")}</h2>
+          <p className="text-body-m text-navy xl:w-[456px] xl:text-body">
+            {tr("The familiar design of everyday luggage, with a connected system built into its shell.")}
+          </p>
+          <div className="xl:hidden">
+            <Button href="/how-it-works" label={tr("See how it works")} />
+          </div>
+          <div className="hidden xl:block">
+            <Button href="/how-it-works" label={tr("See how it works")} size="l" />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

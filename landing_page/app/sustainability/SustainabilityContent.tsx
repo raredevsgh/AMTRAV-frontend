@@ -4,21 +4,104 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
-const PRINCIPLES = [
-  ["Design for repair", "We are exploring product designs and service approaches that could make repair easier. No repair network or repair commitment is currently confirmed."],
-  ["Choose materials with care", "Material selection and sourcing are being assessed. We will publish verified material and environmental information with the relevant product specifications."],
-  ["Build responsibly", "Our product development includes research, prototyping, testing and manufacturing collaboration. Quantified environmental claims will only be published when independently supported."],
-] as const;
+const METRICS = [
+  { value: "Design", label: "Longevity and repairability are priorities in the product development process." },
+  { value: "Materials", label: "Material choices and their environmental impact are being evaluated." },
+  { value: "Care", label: "The intended care model aims to help travellers keep luggage longer." },
+];
+
+const INITIATIVES = [
+  {
+    title: "Designed with repair in mind",
+    description:
+      "AMORTRAV is considering serviceable components. Repair locations, timings and coverage have not yet been confirmed.",
+  },
+  {
+    title: "Thoughtful material choices",
+    description:
+      "The team is evaluating materials and suppliers against durability and environmental criteria. Final material specifications are pending.",
+  },
+  {
+    title: "Connected technology, considered carefully",
+    description:
+      "The TRACE concept is being explored with maintenance and product lifespan in mind. Its hardware design is not final.",
+  },
+  {
+    title: "Packaging with less waste",
+    description:
+      "Packaging options are being reviewed. Certifications and final materials will be published once verified.",
+  },
+];
 
 export default function SustainabilityContent() {
   const { tr } = useI18n();
+
   return (
     <article className="flex w-full flex-col gap-10 rounded-3xl bg-white px-6 py-8 shadow-card sm:px-10 sm:py-12 xl:rounded-[32px] xl:px-14 xl:py-14">
-      <Link href="/" className="inline-flex w-fit items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy hover:bg-blue-pale hover:text-brand"><ArrowLeft className="size-4" />{tr("Back to Home")}</Link>
-      <header className="max-w-3xl space-y-3"><span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">{tr("Our approach")}</span><h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">{tr("A more considered journey.")}</h1><p className="text-body-m leading-relaxed text-mid sm:text-body">{tr("We want to make thoughtful choices throughout product development. Our environmental and repair plans are still being assessed, so we are not publishing unverified performance or impact figures.")}</p></header>
-      <section className="grid gap-6 border-t border-divider pt-8 md:grid-cols-3">{PRINCIPLES.map(([title, description], index) => <div key={title} className="space-y-3 rounded-2xl border border-divider bg-surface/50 p-6"><span className="font-mono text-caption font-semibold text-brand">0{index + 1}</span><h2 className="text-h3-m font-bold text-navy">{tr(title)}</h2><p className="text-small leading-relaxed text-mid">{tr(description)}</p></div>)}</section>
-      <p className="border-t border-divider pt-6 text-small leading-relaxed text-mid">{tr("Repairability, recycled content, recyclability, certifications, packaging and product lifespan claims require supporting evidence before publication.")}</p>
-      <Link href="/about" className="inline-flex w-fit items-center gap-2 text-caption font-semibold text-navy underline underline-offset-4 hover:text-brand">{tr("Read about AMORTRAV")}<ArrowRight className="size-4" /></Link>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-divider pb-5">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-full border border-divider bg-surface px-4 py-1.5 text-caption font-semibold text-navy transition-colors hover:bg-blue-pale hover:text-brand"
+        >
+          <ArrowLeft className="size-4" />
+          <span>{tr("Back to Home")}</span>
+        </Link>
+        <div className="flex items-center gap-2 text-caption text-mid">
+          <Link href="/" className="hover:text-navy">{tr("Home")}</Link>
+          <span>/</span>
+          <span className="font-semibold text-navy">{tr("Sustainability")}</span>
+        </div>
+      </div>
+
+      <header className="max-w-3xl space-y-3">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mid">
+          {tr("Circular Engineering")}
+        </span>
+        <h1 className="text-display-m font-bold tracking-tight text-navy sm:text-h1">
+          {tr("Longevity is the purest form of sustainability.")}
+        </h1>
+        <p className="text-body-m leading-relaxed text-mid sm:text-body">
+          {tr("AMORTRAV is exploring ways to make luggage last longer through durable design, considered materials and future care options.")}
+        </p>
+      </header>
+
+      <section className="grid grid-cols-1 gap-8 border-t border-divider pt-10 md:grid-cols-3">
+        {METRICS.map((m) => (
+          <div key={m.value} className="space-y-2">
+            <p className="text-h1 font-bold tracking-tight text-navy">{tr(m.value)}</p>
+            <p className="text-small leading-relaxed text-mid">{tr(m.label)}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="divide-y divide-divider border-t border-divider">
+        {INITIATIVES.map((item) => (
+          <div key={item.title} className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-12">
+            <h2 className="text-h3-m font-bold text-navy md:col-span-4">{tr(item.title)}</h2>
+            <p className="text-body-m leading-relaxed text-mid sm:text-body md:col-span-8">
+              {tr(item.description)}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8">
+        <span className="text-small text-mid">
+          {tr("Learn more about the care approach taking shape.")}
+        </span>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/warranty" className="text-caption font-semibold text-navy underline underline-offset-4 hover:text-brand">
+            {tr("Read Guarantee Terms")}
+          </Link>
+          <Link
+            href="/services/repairs"
+            className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-caption font-semibold text-white transition-colors hover:bg-navy-deep"
+          >
+            <span>{tr("Explore repair plans")}</span>
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+      </footer>
     </article>
   );
 }

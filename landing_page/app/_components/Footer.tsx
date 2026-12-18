@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import AppStoreBadges from "./AppStoreBadges";
 
 type FooterLink = { label: string; href: string };
 type FooterGroup = { title: string; links: readonly FooterLink[] };
@@ -158,8 +159,8 @@ export default function Footer() {
                 className="h-auto w-[116px]"
               />
             </Link>
-
-
+            <p className="max-w-[220px] text-[12px] leading-relaxed text-mid">Travel technology, shaped around the journey ahead.</p>
+            <AppStoreBadges variant="light" size="sm" className="max-w-[230px]" />
           </div>
 
           {/* Desktop 4 Compact Editorial Columns */}

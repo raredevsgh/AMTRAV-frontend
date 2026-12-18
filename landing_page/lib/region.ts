@@ -50,6 +50,7 @@ export const CURRENCIES: Record<string, CurrencyInfo> = {
   ZAR: { code: "ZAR", name: "South African Rand", symbol: "R", flag: "🇿🇦", rateVsUsd: 18.2, locale: "en-ZA" },
   TRY: { code: "TRY", name: "Turkish Lira", symbol: "₺", flag: "🇹🇷", rateVsUsd: 34.5, locale: "tr-TR" },
   PLN: { code: "PLN", name: "Polish Zloty", symbol: "zł", flag: "🇵🇱", rateVsUsd: 4.02, locale: "pl-PL" },
+  GHS: { code: "GHS", name: "Ghanaian Cedi", symbol: "GH₵", flag: "🇬🇭", rateVsUsd: 15.6, locale: "en-GH" },
   NZD: { code: "NZD", name: "New Zealand Dollar", symbol: "NZ$", flag: "🇳🇿", rateVsUsd: 1.675, locale: "en-NZ" },
 };
 
@@ -103,6 +104,30 @@ let cachedCountry: string = "GB";
 let cachedCurrency: string = "GBP";
 let dynamicRates: Record<string, number> = {};
 let lastRatesFetch: number = 0;
+let detectionStarted = false;
+
+export async function detectVisitorCountry() {
+  if (typeof window === "undefined" || detectionStarted) return;
+  detectionStarted = true;
+  try {
+    if (localStorage.getItem(COUNTRY_KEY)) return;
+    const response = await fetch("/api/currency/country", { cache: "no-store" });
+    const result = response.ok ? (await response.json()) as { country?: string } : {};
+    const localeCountry = navigator.language.split("-")[1]?.toUpperCase();
+    const detected = result.country && result.country in COUNTRIES ? result.country : localeCountry;
+    if (!detected || !(detected in COUNTRIES) || localStorage.getItem(COUNTRY_KEY)) return;
+    cachedCountry = detected;
+    if (!localStorage.getItem(CURRENCY_KEY)) cachedCurrency = COUNTRIES[detected].currency;
+    listeners.forEach((listener) => listener());
+  } catch {
+    const localeCountry = navigator.language.split("-")[1]?.toUpperCase();
+    if (localeCountry && localeCountry in COUNTRIES && !localStorage.getItem(COUNTRY_KEY)) {
+      cachedCountry = localeCountry;
+      if (!localStorage.getItem(CURRENCY_KEY)) cachedCurrency = COUNTRIES[localeCountry].currency;
+      listeners.forEach((listener) => listener());
+    }
+  }
+}
 
 function getSnapshot(): string {
   if (typeof window === "undefined") return "GB:GBP";

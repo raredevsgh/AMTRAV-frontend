@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Coins, ChevronDown, Check, RefreshCw, Calculator, Search } from "lucide-react";
-import { useRegion } from "@/lib/region";
+import { detectVisitorCountry, useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
 
 export default function CurrencySwitcher({
@@ -35,6 +35,10 @@ export default function CurrencySwitcher({
   useEffect(() => {
     syncLiveRates();
   }, [syncLiveRates]);
+
+  useEffect(() => {
+    void detectVisitorCountry();
+  }, []);
 
   // Click outside to close
   useEffect(() => {
@@ -82,7 +86,7 @@ export default function CurrencySwitcher({
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label={tr("Current currency {code}. Click to open real-time currency converter.", { code: currency.code })}
+        aria-label={tr("Current currency {code}. Open currency selector.", { code: currency.code })}
         className={`flex h-9 items-center gap-1.5 rounded-full px-2.5 sm:px-3 text-caption font-semibold backdrop-blur-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky active:scale-95 ${
           isNegative
             ? "border border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 shadow-xs"
@@ -109,7 +113,7 @@ export default function CurrencySwitcher({
       {isOpen && (
         <div
           role="dialog"
-          aria-label={tr("Real-time currency converter")}
+          aria-label={tr("Currency selector and indicative converter")}
           className={`absolute right-0 z-50 ${
             direction === "up" ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right"
           } w-[300px] sm:w-[400px] max-w-[90vw] rounded-3xl border border-divider bg-white p-4 sm:p-5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 text-navy`}
@@ -122,10 +126,10 @@ export default function CurrencySwitcher({
               </div>
               <div>
                 <h3 className="text-caption font-bold text-navy">
-                  {tr("Real-Time Currency & Forex")}
+                  {tr("Currency & conversion")}
                 </h3>
                 <p className="text-[11px] font-mono text-mid">
-                  {tr("1 USD = {rate} {code} · Live", { rate: String(rateVsUsd), code: currency.code })}
+                  {tr("1 USD ≈ {rate} {code} · indicative", { rate: String(rateVsUsd), code: currency.code })}
                 </p>
               </div>
             </div>
@@ -147,7 +151,7 @@ export default function CurrencySwitcher({
                 <Calculator className="size-3 text-brand" /> {tr("Live Converter Tool")}
               </span>
               <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                {tr("Live Rates Active")}
+                {tr("Estimate")}
               </span>
             </div>
 

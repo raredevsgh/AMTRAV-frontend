@@ -48,14 +48,14 @@ export default function CartDrawer({
         }),
       });
       const data = await res.json();
-      if (res.ok) {
+      if (res.ok && typeof data.order_id === "string" && data.order_id) {
         setOrderConfirmation({
-          id: data.order_id || "AMR-" + Math.floor(100000 + Math.random() * 900000),
-          message: data.message || tr("Your pre-order has been secured!"),
+          id: data.order_id,
+          message: data.message || tr("Your order request was received."),
         });
         clearCart();
       } else {
-        alert(data.error || tr("Unable to proceed to checkout."));
+        alert(data.error || tr("We could not confirm checkout. Please try again later."));
       }
     } catch {
       alert(tr("Network error connecting to checkout."));

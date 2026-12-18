@@ -65,7 +65,7 @@ async function handle(request: Request) {
   }
 
   if (upstream.status === 204 || upstream.status === 200 || upstream.status === 201) {
-    return json({ ok: true, message: "Thank you for joining our waitlist!" }, 200);
+    return json({ ok: true, message: "Your request was received." }, 200);
   }
   if (upstream.status === 429) {
     return json({ error: "Thanks, we already have this. Please try again later." }, 429);
