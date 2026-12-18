@@ -41,13 +41,13 @@ const FAQS: FaqEntry[] = [
     category: "Airline & Locks",
     question: "Can I buy or reserve a product today?",
     answer:
-      "No. The product concepts are not presented as available for purchase or reservation. Confirmed availability and pricing will be announced when launch details are approved.",
+      "You can explore the proposed range and ask about availability. The displayed prices are indicative; no purchase or reservation is completed on this site.",
   },
   {
     category: "Materials & Care",
     question: "What is the model hierarchy?",
     answer:
-      "The collection concepts are Essential, Flagship, Pro and Executive, in that intended order. Final models, materials, sizes and specifications are being confirmed.",
+      "The proposed range shows Essential, Pro, AMORTRAV One, Executive, Flagship and Family bundles. The final line-up and hierarchy are being confirmed.",
   },
   {
     category: "Materials & Care",
@@ -153,7 +153,7 @@ export default function FaqPage() {
       </div>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8 text-small text-mid">
-        <span>{tr("Need direct assistance? Call +47 22 41 80 00 or reach our concierge desk.")}</span>
+        <span>{tr("Questions about a design? Send an availability enquiry and we’ll reply when the team can confirm the details.")}</span>
         <Link href="/client-service" className="font-semibold text-navy underline underline-offset-4 hover:text-brand">
           {tr("Contact Client Service →")}
         </Link>

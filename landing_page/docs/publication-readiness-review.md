@@ -15,6 +15,7 @@
 - Restored the designed About, Shop, Features, How it works, For brands, Services, Customise and Sustainability experiences. The About film is back and the story names Bernard as one of the twin co-founders. The original page structure, product controls and premium visual language are retained.
 - Restored Essential, Pro, AMORTRAV One, Executive, Flagship and Family bundle presentation. Luggage formats now reveal a detail panel and can lead to matching product cards or a family enquiry. Product options and prices are visible as **indicative design previews**, with taxes, delivery, availability and final specifications requiring confirmation.
 - Replaced the local fake reservation confirmation with an availability enquiry. It reports success only when `/api/leads` accepts the request. If no lead service is configured, the request fails visibly. Family bundles use this same path and show price on enquiry. Accessory actions also open the enquiry rather than a local cart confirmation.
+- Restored a designed Client Service enquiry page and aligned the 3D viewer, Customise studio and FAQ with the same enquiry model. Unverified regional phone lines, instant ticket numbers, included taxes and shipping, and automatic warranty claims are not shown as live services.
 - Restored App Store and Google Play logo badges. Download links only activate when a valid official store URL is configured; otherwise the badges say “Coming to”.
 - Added a changing hero phrase with a reduced motion fallback. Currency detection uses the request country when available and preserves a visitor's manual currency choice; the interface describes conversions as indicative.
 - Adjusted the desktop header layout so navigation has its own space beside currency, language, cart and Join controls.
@@ -42,7 +43,7 @@ The current site is a presentation of intended products and services. It cannot 
 - `pnpm --filter landing_page exec tsc --noEmit` — passed.
 - `pnpm test:all` — passed, 309 tests.
 - `pnpm sprint:test` — passed, 15 tests.
-- `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 44 routes generated.
+- `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 44 routes generated after the Client Service, FAQ and Customise corrections.
 - Production server HTTP smoke — the home, About, Shop, How it works, Features, For brands, Services, Sustainability and Customise routes returned 200. The country endpoint returned `GH` for the Ghana request header. The enquiry endpoint returned 503 when no lead service was configured, so the UI cannot claim a delivered enquiry.
 - `git diff --check` — passed.
 - Browser visual QA could not run because the browser access host was unavailable and the user's Edge browser could not access the sandboxed local server. The page layouts should be reviewed in an interactive browser before presentation.

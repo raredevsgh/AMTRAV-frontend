@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import LaunchNotice from "../services/LaunchNotice";
+import ClientServiceForm from "./ClientServiceForm";
 
 export const metadata: Metadata = {
-  title: "Client support in development",
-  description: "AMORTRAV support channels are being prepared and are not yet available.",
+  title: "Ask about AMORTRAV",
+  description: "Send a product or availability enquiry to AMORTRAV. No order or reservation is placed.",
   robots: { index: false, follow: true },
 };
 
 export default function ClientServicePage() {
-  return <LaunchNotice title="Client support" description="AMORTRAV is preparing its support channels. Product, order and repair enquiries cannot yet be handled through this website." />;
+  return <ClientServiceForm />;
 }

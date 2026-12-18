@@ -7,7 +7,6 @@ import type * as Three from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
-import CartDrawer from "./CartDrawer";
 import ARProjectionModal from "./ARProjectionModal";
 import ReservationModal from "./ReservationModal";
 
@@ -133,7 +132,7 @@ export default function BagViewer({
   onMaterialChange,
 }: BagViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const { formatPrice, isEcommerce } = useRegion();
+  const { formatPrice } = useRegion();
   const { tr } = useI18n();
 
   // Tier (Essential, Pro, Executive, Flagship)
@@ -212,8 +211,6 @@ export default function BagViewer({
   const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [addedNotice, setAddedNotice] = useState(false);
   const [showHumanScale, setShowHumanScale] = useState(false);
   const [arRoomOpen, setArRoomOpen] = useState(false);
 
@@ -566,8 +563,8 @@ export default function BagViewer({
     };
   }, [selectedTier, selectedLuggageType, selectedFinish, isCustomColor, activeColor, activeMaterial, basePriceMinor]);
 
-  // Add to cart / reserve handler
-  const handleReserve = () => {
+  // Open an availability enquiry for the selected design.
+  const handleEnquiry = () => {
     setReservationOpen(true);
   };
 
@@ -1161,7 +1158,7 @@ export default function BagViewer({
         )}
       </div>
 
-      {/* Bottom Action Bar: Specs Summary, Price & Reserve CTA */}
+      {/* Bottom action bar: design summary and enquiry */}
       <div
         className={`mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t pt-4 ${
           isLight ? "border-divider" : "border-white/10"
@@ -1173,7 +1170,7 @@ export default function BagViewer({
               {formatPrice(basePriceMinor)}
             </span>
             <span className={`text-[11px] ${isLight ? "text-mid" : "text-blue-pale"}`}>
-              {tr("incl. VAT & global shipping")}
+              {tr("Indicative price; taxes and delivery to be confirmed")}
             </span>
           </div>
           <span className={`text-[12px] ${isLight ? "text-mid" : "text-light-white"}`}>
@@ -1183,19 +1180,14 @@ export default function BagViewer({
                 : selectedLuggageType === "checkin"
                 ? "Check-In 68 (65L)"
                 : "Cabin 55 (35L)"
-            } · ${tr("Lifetime Guarantee")}`}
+            } · ${tr("Design preview")}`}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          {addedNotice && (
-            <span className="text-caption font-semibold text-success animate-in fade-in">
-              {tr("✓ Added to Cart!")}
-            </span>
-          )}
           <button
             type="button"
-            onClick={handleReserve}
+            onClick={handleEnquiry}
             className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-small font-bold shadow-md active:scale-95 transition-all ${
               isLight
                 ? "bg-navy text-white hover:bg-navy-deep"
@@ -1204,13 +1196,11 @@ export default function BagViewer({
           >
             <ShoppingBag className="size-4" />
             <span>
-              {isEcommerce ? tr("Reserve Luggage") : tr("Inquire Now")}
+              {tr("Ask about availability")}
             </span>
           </button>
         </div>
       </div>
-
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
 
       {/* Real-World WebAR Camera Projection Modal */}
       <ARProjectionModal
@@ -1227,10 +1217,6 @@ export default function BagViewer({
         isOpen={reservationOpen}
         onClose={() => setReservationOpen(false)}
         product={reservationProduct}
-        onSuccess={() => {
-          setAddedNotice(true);
-          setTimeout(() => setAddedNotice(false), 3000);
-        }}
       />
     </div>
   );

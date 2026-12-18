@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
 import {
   Check,
   ShoppingBag,
@@ -10,7 +9,6 @@ import {
 } from "lucide-react";
 import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
-import CartDrawer from "../_components/CartDrawer";
 import BagViewer, { type LuggageTier } from "../_components/BagViewer";
 import ReservationModal from "../_components/ReservationModal";
 
@@ -34,19 +32,19 @@ const SHELLS: ShellOption[] = [
   { id: "ess-both-pair", name: "Essential The Pair (Duo)", tier: "Essential", size: "Both (The Pair)", finish: "Matched Cabin + Check-In", finishColor: "#1e2d42", priceUsdMinor: 65900, image: "/images/trace/hero-pair.jpg" },
 
   // Pro & Flagship Collection (Photo 2 colors)
-  { id: "pro-c55-silver", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Titanium Silver", finishColor: "#c5cbd3", priceUsdMinor: 38900, image: "/images/trace/range-pro.png" },
-  { id: "pro-c55-black", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Graphite Black", finishColor: "#2b2d2f", priceUsdMinor: 38900, image: "/images/trace/range-essential.png" },
-  { id: "pro-c55-blue", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Midnight Blue", finishColor: "#1d3356", priceUsdMinor: 38900, image: "/images/trace/range-flagship.png" },
-  { id: "pro-c55-white", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Pearl White", finishColor: "#f4f5f7", priceUsdMinor: 38900, image: "/images/trace/range-essential.png" },
-  { id: "pro-c55-gold", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Champagne Gold", finishColor: "#d8b888", priceUsdMinor: 38900, image: "/images/trace/range-executive.png" },
-  { id: "pro-c55-green", name: "AMTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Forest Green", finishColor: "#3e533e", priceUsdMinor: 38900, image: "/images/trace/range-flagship.png" },
+  { id: "pro-c55-silver", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Titanium Silver", finishColor: "#c5cbd3", priceUsdMinor: 38900, image: "/images/trace/range-pro.png" },
+  { id: "pro-c55-black", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Graphite Black", finishColor: "#2b2d2f", priceUsdMinor: 38900, image: "/images/trace/range-essential.png" },
+  { id: "pro-c55-blue", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Midnight Blue", finishColor: "#1d3356", priceUsdMinor: 38900, image: "/images/trace/range-flagship.png" },
+  { id: "pro-c55-white", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Pearl White", finishColor: "#f4f5f7", priceUsdMinor: 38900, image: "/images/trace/range-essential.png" },
+  { id: "pro-c55-gold", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Champagne Gold", finishColor: "#d8b888", priceUsdMinor: 38900, image: "/images/trace/range-executive.png" },
+  { id: "pro-c55-green", name: "AMORTRAV Pro Cabin 55", tier: "Pro", size: "Cabin 55", finish: "Forest Green", finishColor: "#3e533e", priceUsdMinor: 38900, image: "/images/trace/range-flagship.png" },
 
   // Pro Check-in & Duo
-  { id: "pro-c68-silver", name: "AMTRAV Pro Check-In 68", tier: "Pro", size: "Check-In 68", finish: "Titanium Silver", finishColor: "#c5cbd3", priceUsdMinor: 48900, image: "/images/trace/range-pro.png" },
-  { id: "pro-both-pair", name: "AMTRAV Pro The Pair (Duo)", tier: "Pro", size: "Both (The Pair)", finish: "Titanium Silver Duo Set", finishColor: "#c5cbd3", priceUsdMinor: 77900, image: "/images/trace/hero-pair.jpg" },
+  { id: "pro-c68-silver", name: "AMORTRAV Pro Check-In 68", tier: "Pro", size: "Check-In 68", finish: "Titanium Silver", finishColor: "#c5cbd3", priceUsdMinor: 48900, image: "/images/trace/range-pro.png" },
+  { id: "pro-both-pair", name: "AMORTRAV Pro The Pair (Duo)", tier: "Pro", size: "Both (The Pair)", finish: "Titanium Silver Duo Set", finishColor: "#c5cbd3", priceUsdMinor: 77900, image: "/images/trace/hero-pair.jpg" },
 
   // Trunk
-  { id: "t90-silver", name: "AMTRAV Original Trunk 90", tier: "Executive", size: "Trunk 90", finish: "Brushed Aluminium", finishColor: "#c5cbd3", priceUsdMinor: 59000, image: "/images/trace/range-flagship.png" },
+  { id: "t90-silver", name: "AMORTRAV Original Trunk 90", tier: "Executive", size: "Trunk 90", finish: "Brushed Aluminium", finishColor: "#c5cbd3", priceUsdMinor: 59000, image: "/images/trace/range-flagship.png" },
 ];
 
 const TAG_COLORS = [
@@ -79,8 +77,7 @@ const WHEEL_SETS = [
 ];
 
 export default function ConfiguratorClient() {
-  const router = useRouter();
-  const { formatPrice, isEcommerce } = useRegion();
+  const { formatPrice } = useRegion();
   const { tr } = useI18n();
 
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
@@ -96,7 +93,6 @@ export default function ConfiguratorClient() {
   const [selectedHandle, setSelectedHandle] = useState(HANDLE_COLORS[0]);
   const [selectedWheels, setSelectedWheels] = useState(WHEEL_SETS[0]);
 
-  const [cartOpen, setCartOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
 
   // Essential is locked to Polycarbonate; other collections allow choosing material
@@ -125,7 +121,7 @@ export default function ConfiguratorClient() {
 
     return {
       sku: baseSku,
-      name: `AMTRAV ${selectedShell.tier} ${selectedShell.size} (${activeMaterial})`,
+      name: `AMORTRAV ${selectedShell.tier} ${selectedShell.size} (${activeMaterial})`,
       subtitle: `${selectedShell.name} · ${activeMaterial} · Custom Configuration`,
       sizeName: selectedShell.size,
       colorName: `${colorDesc} · ${activeMaterial}`,
@@ -139,13 +135,7 @@ export default function ConfiguratorClient() {
     };
   }, [selectedShell, activeMaterial, isCustomShellColor, customShellHex, totalMinor, includeTag, selectedTag, monogramText, monogramFoil]);
 
-  const handleAddCustomToBag = () => {
-    if (!isEcommerce) {
-      router.push("/services/stores");
-      return;
-    }
-    setReservationOpen(true);
-  };
+  const handleAddCustomToBag = () => setReservationOpen(true);
 
   return (
     <div className="min-h-screen bg-surface/30 pt-0 sm:pt-2 pb-16">
@@ -699,26 +689,21 @@ export default function ConfiguratorClient() {
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 text-small font-semibold text-white shadow-md hover:bg-navy-deep active:scale-95 transition-all"
               >
                 <ShoppingBag className="size-4" />
-                <span>{isEcommerce ? tr("Reserve Custom Build") : tr("Store Appointment")}</span>
+                <span>{tr("Ask about this design")}</span>
               </button>
               <p className="text-[10px] text-center text-mid">
-                {tr("Includes Lifetime Functional Guarantee & priority atelier allocation.")}
+                {tr("Indicative configuration and price. Final details are subject to confirmation.")}
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
-
       {/* Custom Build Reservation Modal */}
       <ReservationModal
         isOpen={reservationOpen}
         onClose={() => setReservationOpen(false)}
         product={configuredProductForReservation}
-        onSuccess={() => {
-          setCartOpen(true);
-        }}
       />
     </div>
   );
