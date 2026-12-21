@@ -5,22 +5,37 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import StoryFilmPlayer from "./StoryFilmPlayer";
 import { useI18n } from "@/lib/i18n/context";
 
-const PILLARS = [
+const CORE_VALUES = [
   {
     index: "01",
-    title: "Design for the journey",
-    body: "AMORTRAV explores thoughtful luggage design, considered materials and a more confident travel experience.",
+    title: "Innovation with Purpose",
+    body: "We innovate because travellers deserve better solutions to real problems.",
   },
   {
     index: "02",
-    title: "Technology with purpose",
-    body: "AMORTRAV TRACE™ is the vision for connected travel. Location, security and journey information are areas of development.",
+    title: "Uncompromising Quality",
+    body: "Quality guides our choices, from materials to the way technology is integrated.",
   },
   {
     index: "03",
-    title: "A wider travel ecosystem",
-    body: "The ambition reaches beyond luggage to services that make travel feel clearer and more connected.",
+    title: "Security and Trust",
+    body: "Protecting belongings, information and privacy calls for responsible innovation.",
   },
+  { index: "04", title: "Customer-Centred Excellence", body: "We begin with the needs, expectations and challenges of travellers." },
+  { index: "05", title: "Distinctive Craftsmanship", body: "Intelligent technology should complement elegance and timeless design." },
+  { index: "06", title: "Integrity and Accountability", body: "We are committed to transparency, responsibility and respect." },
+  { index: "07", title: "Continuous Evolution", body: "We keep learning, improving and challenging conventional boundaries." },
+];
+
+const DEVELOPING_CAPABILITIES = [
+  "Intelligent luggage tracking and location monitoring",
+  "Security and anti-theft protection",
+  "Digital weight measurement",
+  "Impact and mishandling detection",
+  "Journey logging",
+  "Notifications and travel insights",
+  "Mobile application connectivity",
+  "Family and multi-luggage management",
 ];
 
 export default function AboutContent() {
@@ -51,7 +66,7 @@ export default function AboutContent() {
           {tr("Redefining the way the world travels.")}
         </h1>
         <p className="text-body-m leading-relaxed text-mid sm:text-body">
-          {tr("AMORTRAV was co-founded by twin brothers, including Bernard Senior Ansah, with a shared vision for travel that feels more confident, comfortable and connected.")}
+          {tr("Travel should be an experience of freedom, confidence, comfort and discovery. AMORTRAV brings together intelligent engineering, sophisticated design, security and innovation around the traveller.")}
         </p>
       </header>
 
@@ -66,7 +81,7 @@ export default function AboutContent() {
       <section className="grid grid-cols-1 gap-6 border-t border-divider pt-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-4">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mid">
-            {tr("Our founder")}
+            {tr("Our story")}
           </span>
           <h2 className="mt-2 text-h3-m font-bold text-navy sm:text-h3">
             {tr("A shared vision for better journeys.")}
@@ -74,10 +89,10 @@ export default function AboutContent() {
         </div>
         <div className="space-y-4 text-body-m leading-relaxed text-mid sm:text-body md:col-span-8">
           <p>
-            {tr("Bernard Senior Ansah and his twin brother co-founded AMORTRAV to address the everyday uncertainty travellers face, from lost luggage and theft to baggage charges and limited visibility.")}
+            {tr("AMORTRAV was co-founded by twin brothers, including Bernard Senior Ansah, to address the uncertainty behind many journeys: lost luggage, theft, unexpected baggage charges, mishandling and security concerns.")}
           </p>
           <p>
-            {tr("Their vision brings together thoughtful luggage design and connected technology to give travellers a stronger sense of control. AMORTRAV is developing that ambition through research, responsible engineering, prototyping and collaboration.")}
+            {tr("Their ambition grew from solving real problems in aviation and travel into a vision for a globally recognised brand where technology, luxury, functionality and security work together. They believe travellers deserve an intelligent companion, not simply a container for their belongings.")}
           </p>
         </div>
       </section>
@@ -85,18 +100,39 @@ export default function AboutContent() {
       <section className="grid gap-5 border-t border-divider pt-10 md:grid-cols-2">
         <div className="rounded-3xl bg-blue-pale/45 p-6 sm:p-8">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">{tr("Our mission")}</span>
-          <h2 className="mt-3 text-h3-m font-bold text-navy">{tr("Make travel feel more confident.")}</h2>
-          <p className="mt-3 text-small leading-relaxed text-mid">{tr("To develop intelligent, secure and beautifully considered travel solutions that respond to real challenges and put the traveller first.")}</p>
+          <h2 className="mt-3 text-h3-m font-bold text-navy">{tr("Confidence in every journey.")}</h2>
+          <p className="mt-3 text-small leading-relaxed text-mid">{tr("To transform the global travel experience through intelligent, secure, innovative and beautifully engineered travel solutions that address real-world challenges and empower people to travel with greater confidence.")}</p>
         </div>
         <div className="rounded-3xl bg-navy p-6 text-white sm:p-8">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-pale">{tr("Our vision")}</span>
           <h2 className="mt-3 text-h3-m font-bold">{tr("Beyond luggage. Beyond boundaries.")}</h2>
-          <p className="mt-3 text-small leading-relaxed text-blue-pale">{tr("A future where technology accompanies each journey, security feels intuitive and travellers remain connected to what matters most.")}</p>
+          <p className="mt-3 text-small leading-relaxed text-blue-pale">{tr("To become a globally recognised leader in intelligent travel technology, establishing a new standard for luggage innovation, travel security, premium craftsmanship and connected travel experiences.")}</p>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-8 border-t border-divider pt-10 md:grid-cols-3">
-        {PILLARS.map((pillar) => (
+      <section className="grid gap-8 border-t border-divider pt-10 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-4">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">{tr("Beyond conventional luggage")}</span>
+          <h2 className="mt-2 text-h3-m font-bold text-navy sm:text-h3">{tr("Innovation with a purpose.")}</h2>
+          <p className="mt-3 text-small leading-relaxed text-mid">{tr("AMORTRAV combines premium materials, distinctive craftsmanship and intelligent technology. These capabilities are development goals, not available product features.")}</p>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 md:col-span-8">
+          {DEVELOPING_CAPABILITIES.map((capability) => (
+            <li key={capability} className="rounded-2xl border border-divider bg-surface px-4 py-3 text-small font-medium text-navy">{tr(capability)}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rounded-3xl bg-navy px-6 py-8 text-white sm:px-8">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sky">{tr("Powered by AMORTRAV TRACE™")}</span>
+        <h2 className="mt-3 text-h3-m font-bold sm:text-h3">{tr("A vision for connected travel security.")}</h2>
+        <p className="mt-3 max-w-3xl text-small leading-relaxed text-blue-pale">{tr("AMORTRAV TRACE™ is a developing technology platform intended to give travellers greater visibility, awareness and control over their belongings. Location intelligence, movement detection, security alerts and connected product management are part of that ambition.")}</p>
+      </section>
+
+      <section className="border-t border-divider pt-10">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">{tr("Our core values")}</span>
+        <div className="mt-5 grid grid-cols-1 gap-8 md:grid-cols-3">
+        {CORE_VALUES.map((pillar) => (
           <div key={pillar.index} className="space-y-2.5">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
               {pillar.index}
@@ -105,6 +141,22 @@ export default function AboutContent() {
             <p className="text-small leading-relaxed text-mid">{tr(pillar.body)}</p>
           </div>
         ))}
+        </div>
+      </section>
+
+      <section className="grid gap-5 border-t border-divider pt-10 md:grid-cols-3">
+        <div className="rounded-3xl bg-blue-pale/45 p-6">
+          <h2 className="text-h3-m font-bold text-navy">{tr("Designed for every journey")}</h2>
+          <p className="mt-3 text-small leading-relaxed text-mid">{tr("From business professionals and explorers to families and individuals, AMORTRAV is developing a premium range for different lifestyles and travel needs.")}</p>
+        </div>
+        <div className="rounded-3xl bg-blue-pale/45 p-6">
+          <h2 className="text-h3-m font-bold text-navy">{tr("A global ambition")}</h2>
+          <p className="mt-3 text-small leading-relaxed text-mid">{tr("AMORTRAV INC. is built with an international vision. Partnerships, product development, responsible manufacturing and customer-focused distribution are part of its ambitions for the future.")}</p>
+        </div>
+        <div className="rounded-3xl bg-blue-pale/45 p-6">
+          <h2 className="text-h3-m font-bold text-navy">{tr("Our commitment to the future")}</h2>
+          <p className="mt-3 text-small leading-relaxed text-mid">{tr("Research, collaboration, responsible engineering and rigorous testing guide the work ahead. AMORTRAV aims to create lasting value rather than follow temporary trends.")}</p>
+        </div>
       </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-divider pt-8">

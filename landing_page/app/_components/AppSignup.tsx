@@ -39,6 +39,13 @@ export default function AppSignup() {
   return (
     <section id="join" aria-labelledby="join-title" className="relative scroll-mt-32 overflow-hidden rounded-[32px] bg-navy px-6 py-12 text-center text-white sm:px-10 sm:py-16 xl:px-16 xl:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 18% 22%, #4a91f2 0 4%, transparent 4.2%), radial-gradient(circle at 78% 80%, #4a91f2 0 7%, transparent 7.2%)" }} />
+      <svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
+        <path d="M -60 380 C 240 375, 480 244, 780 247 C 1080 250, 1280 170, 1460 70" fill="none" stroke="#416196" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" />
+        <g className="motion-reduce:hidden">
+          <path d="M12 0 C12 -1.5 10.5 -2 9 -2 L3 -2 L-4 -10 L-7 -10 L-3 -2 L-8 -2 L-10 -5 L-12 -5 L-11 0 L-12 5 L-10 5 L-8 2 L-3 2 L-7 10 L-4 10 L3 2 L9 2 C10.5 2 12 1.5 12 0 Z" fill="white" transform="scale(1.5)" />
+          <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" path="M -60 380 C 240 375, 480 244, 780 247 C 1080 250, 1280 170, 1460 70" />
+        </g>
+      </svg>
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
         <Image src="/img/cta-mark.png" alt="" width={60} height={60} className="mb-5 object-contain" />
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[.2em] text-sky">{tr("Stay connected")}</p>

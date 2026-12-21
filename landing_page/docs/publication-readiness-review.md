@@ -23,6 +23,8 @@
 - Restored concept visuals while replacing many categorical claims about shipping, certification, warranties, TRACE technology, retail support and product readiness with proposed or pending language.
 - Added a dedicated page for each catalogue item and the Family bundle. The luggage pages bring together a product gallery, format selection, finish and material previews, an optional 3D studio, indicative pricing, proposed dimensions with metric and imperial units, and expandable details. The Family page lets visitors choose a proposed piece count and enquire. The shop cards link to these pages, following the interaction pattern reviewed on the RIMOWA product page without copying its content or asserting AMORTRAV production readiness.
 - Restored the navy “Ready when your flight is” signup section and app badges above the footer. Signup reports success only after the lead endpoint accepts an address. With no lead service configured, it displays an error.
+- Restored the plane moving along the homepage hero orbit and the signup section's flight path. Both paths remain decorative, and the moving planes are hidden when reduced motion is requested.
+- Expanded the About page from the approved About Us PDF: twin co-founder origin, mission, vision, developing luggage capabilities, TRACE ambition, seven values, global ambition and future commitment. The film and existing page design remain in place. The About metadata now identifies Bernard as one of the twin co-founders.
 
 ## Publication blockers
 
@@ -52,3 +54,5 @@ The current site is a presentation of intended products and services. It cannot 
 - Headless Chrome browser QA at 390 px confirmed the product page remains within the viewport before and after opening the 3D studio. Product finish, shell material, format navigation and measurement unit controls responded; Ghana displayed GHS. The signup endpoint returned 503 without a configured lead service. Desktop and mobile product and signup screenshots were reviewed. Headless Chrome did not render a WebGL canvas, so the 3D renderer itself still needs a manual check in a browser with WebGL support before presentation.
 
 The earlier verified frozen lockfile and admin checks are recorded in the prior revision of this document; they were not repeated for this page focused change.
+
+For the latest About and flight animation change, landing lint and TypeScript passed; `pnpm test:all` passed 313 tests; the webpack production build generated 80 pages; SVG XML validation and `git diff --check` passed. The default Turbopack build could not bind a local port in the sandbox, and the browser automation host was unavailable, so this iteration's animation could not be visually replayed in the browser here. The local production server started successfully and the About route served the updated copy.
