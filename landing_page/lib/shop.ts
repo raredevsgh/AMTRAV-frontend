@@ -1,7 +1,3 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
-
 export interface ColorSwatch {
   name: string;
   color: string;
@@ -1213,7 +1209,7 @@ export function readCart(): CartItems {
   return cachedCart ?? EMPTY_CART;
 }
 
-function getCartServerSnapshot(): CartItems {
+export function getCartServerSnapshot(): CartItems {
   return EMPTY_CART;
 }
 
@@ -1227,7 +1223,7 @@ function writeCart(cart: CartItems) {
   listeners.forEach((l) => l());
 }
 
-function subscribe(callback: () => void) {
+export function subscribeCart(callback: () => void) {
   listeners.add(callback);
   return () => {
     listeners.delete(callback);
@@ -1263,24 +1259,4 @@ export function updateQuantity(sku: string, qty: number) {
 
 export function clearCart() {
   writeCart({});
-}
-
-export function useCart() {
-  const cart: CartItems = useSyncExternalStore<CartItems>(subscribe, readCart, getCartServerSnapshot);
-  const totalItems: number = Object.values(cart).reduce((a: number, b: number) => a + b, 0);
-
-  const subtotalMinor: number = Object.entries(cart).reduce((total: number, [sku, qty]: [string, number]) => {
-    const resolved = resolveProduct(sku);
-    return total + (resolved ? resolved.price_minor * qty : 0);
-  }, 0);
-
-  return {
-    cart,
-    totalItems,
-    subtotalMinor,
-    addToCart,
-    removeFromCart,
-    updateQuantity,
-    clearCart,
-  };
 }

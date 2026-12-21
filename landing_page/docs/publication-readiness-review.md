@@ -1,6 +1,6 @@
 # AMORTRAV website presentation and publication review
 
-**Updated:** 18 December 2026
+**Updated:** 21 December 2026
 **Scope:** `landing_page` website and customer facing API routes
 **Source material:** AMORTRAV About Us, Website UX Writing & Content Review, supplied screenshots, and the client's subsequent clarifications.
 
@@ -21,6 +21,8 @@
 - The hero now types complete English headlines rather than changing one adjective. Country detection uses the server country first, then the browser timezone, then the language region. In Ghana, `Africa/Accra` selects Ghana and GHS even if the browser language is `en-US`; a visitor's explicit country or currency choice still wins. The currency selector also offers “Use my current location and currency” to clear a previous manual choice. The detected country is kept for the tab session so prices remain consistent across pages. The rates endpoint requests fresh data on its first call, and a new rate now refreshes displayed prices rather than only updating an internal cache.
 - Adjusted the desktop header layout so navigation has its own space beside currency, language, cart and Join controls.
 - Restored concept visuals while replacing many categorical claims about shipping, certification, warranties, TRACE technology, retail support and product readiness with proposed or pending language.
+- Added a dedicated page for each catalogue item and the Family bundle. The luggage pages bring together a product gallery, format selection, finish and material previews, an optional 3D studio, indicative pricing, proposed dimensions with metric and imperial units, and expandable details. The Family page lets visitors choose a proposed piece count and enquire. The shop cards link to these pages, following the interaction pattern reviewed on the RIMOWA product page without copying its content or asserting AMORTRAV production readiness.
+- Restored the navy “Ready when your flight is” signup section and app badges above the footer. Signup reports success only after the lead endpoint accepts an address. With no lead service configured, it displays an error.
 
 ## Publication blockers
 
@@ -44,9 +46,9 @@ The current site is a presentation of intended products and services. It cannot 
 - `pnpm --filter landing_page exec tsc --noEmit` — passed.
 - `pnpm test:all` — passed, 313 tests, including Ghana country detection when the browser language is `en-US`.
 - `pnpm sprint:test` — passed, 15 tests.
-- `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 44 routes generated after the Client Service, FAQ and Customise corrections.
+- `pnpm --filter landing_page exec next build --webpack` — passed, with TypeScript and 80 static pages generated, including 36 product paths.
 - Production server HTTP smoke — the home, About, Shop, How it works, Features, For brands, Services, Sustainability and Customise routes returned 200. The country endpoint returned `GH` for the Ghana request header. The enquiry endpoint returned 503 when no lead service was configured, so the UI cannot claim a delivered enquiry.
 - `git diff --check` — passed.
-- Browser visual QA could not run because the browser access host was unavailable and the user's Edge browser could not access the sandboxed local server. The page layouts should be reviewed in an interactive browser before presentation.
+- Headless Chrome browser QA at 390 px confirmed the product page remains within the viewport before and after opening the 3D studio. Product finish, shell material, format navigation and measurement unit controls responded; Ghana displayed GHS. The signup endpoint returned 503 without a configured lead service. Desktop and mobile product and signup screenshots were reviewed. Headless Chrome did not render a WebGL canvas, so the 3D renderer itself still needs a manual check in a browser with WebGL support before presentation.
 
 The earlier verified frozen lockfile and admin checks are recorded in the prior revision of this document; they were not repeated for this page focused change.

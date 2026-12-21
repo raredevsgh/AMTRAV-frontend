@@ -3,7 +3,8 @@
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown, X, Info, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown, Info, ArrowRight } from "lucide-react";
 import Button from "../_components/Button";
 import ProductVideo from "../_components/ProductVideo";
 import BagViewer, { LUXURY_PALETTE_PRESETS } from "../_components/BagViewer";
@@ -24,13 +25,6 @@ import { useI18n } from "@/lib/i18n/context";
 type SizeOption = "cabin" | "checkin" | "both";
 type FilterType = "all" | "cabin" | "checkin" | "both";
 type SortOption = "top-sellers" | "price-asc" | "price-desc" | "volume";
-
-interface ProductDetailSelection {
-  product: ShopProduct;
-  colorName: string;
-  colorHex: string;
-  onPurchase: () => void;
-}
 
 interface CollectionCardData {
   tier: "essential" | "pro" | "one" | "executive" | "flagship";
@@ -347,18 +341,15 @@ function luggageTypeLabel(id: LuggageTypeKey, translate: (text: string, vars?: R
 function InteractiveLuggageCard({
   collection,
   onSelectForSpecs,
-  onViewDetails,
-  onReserve,
   initialSize = "cabin",
 }: {
   collection: CollectionCardData;
   onSelectForSpecs: (product: ShopProduct) => void;
-  onViewDetails: (selection: ProductDetailSelection) => void;
-  onReserve?: (product: ReservationProductProps) => void;
   initialSize?: SizeOption;
 }) {
   const { formatPrice } = useRegion();
   const { tr } = useI18n();
+  const router = useRouter();
   const [selectedSize, setSelectedSize] = useState<SizeOption>(initialSize);
   const [selectedMaterial, setSelectedMaterial] = useState<"Aluminium" | "Polycarbonate">("Aluminium");
   const [selectedSwatch, setSelectedSwatch] = useState<ColorSwatch>(collection.swatches[0]);
@@ -379,34 +370,10 @@ function InteractiveLuggageCard({
   const currentDimensions = collection.dimensions[selectedSize];
 
   // Active color code
-  const activeColorHex = isCustomColor ? customHex : selectedSwatch.color;
   const activeColorName = isCustomColor ? "Custom Color" : selectedSwatch.name;
 
   // Active product image
   const displayImage = selectedSize === "both" ? "/images/trace/hero-pair.jpg" : selectedSwatch.image;
-
-  const handleReserve = () => {
-    const baseSku = collection.baseSkus[selectedSize];
-    const sizeName = selectedSize === "both"
-      ? "Cabin 55 + Check-In 68 Duo Set (100L)"
-      : selectedSize === "checkin"
-      ? "Check-In 68 (65L)"
-      : "Cabin 55 (35L)";
-
-    if (onReserve) {
-      onReserve({
-        sku: `${baseSku}__mat-${currentMaterial.toLowerCase()}`,
-        name: `${collection.name} (${selectedSize === "both" ? "The Pair" : selectedSize === "checkin" ? "Check-In 68" : "Cabin 55"})`,
-        subtitle: `${currentMaterial} Precision · TRACE Smart Core`,
-        sizeName,
-        colorName: `${activeColorName} · ${currentMaterial}`,
-        colorHex: activeColorHex,
-        priceMinor: currentPrice,
-      });
-      return;
-    }
-
-  };
 
   const handleSpecsClick = () => {
     const baseSku = collection.baseSkus[selectedSize];
@@ -417,22 +384,7 @@ function InteractiveLuggageCard({
 
   const handleViewDetails = () => {
     const baseSku = collection.baseSkus[selectedSize];
-    const resolved = CATALOG.find((p) => p.sku === baseSku) || CATALOG[0];
-    const sizeName = selectedSize === "both" ? "Travel Duo Set" : selectedSize === "checkin" ? "Check-In 68" : "Cabin 55";
-    onViewDetails({
-      product: {
-        ...resolved,
-        name: `${collection.name} ${sizeName}`,
-        subtitle: `${currentMaterial} · ${resolved.subtitle}`,
-        description: resolved.description,
-        price_minor: currentPrice,
-        material: currentMaterial,
-        features: collection.features,
-      },
-      colorName: activeColorName,
-      colorHex: activeColorHex,
-      onPurchase: handleReserve,
-    });
+    router.push(`/shop/${baseSku}`);
   };
 
   return (
@@ -749,35 +701,14 @@ function InteractiveLuggageCard({
 
 function AccessoryCard({
   product,
-  onEnquire,
-  onViewDetails,
 }: {
   product: ShopProduct;
-  onEnquire: (product: ReservationProductProps) => void;
-  onViewDetails: (selection: ProductDetailSelection) => void;
 }) {
   const { formatPrice } = useRegion();
   const { tr } = useI18n();
+  const router = useRouter();
   const [selectedSwatch, setSelectedSwatch] = useState<ColorSwatch>(product.swatches[0]);
-  const handleAdd = () => {
-    onEnquire({
-      sku: product.sku,
-      name: product.name,
-      sizeName: product.sizeCategory,
-      colorName: selectedSwatch.name,
-      colorHex: selectedSwatch.color,
-      priceMinor: product.price_minor,
-    });
-  };
-
-  const handleViewDetails = () => {
-    onViewDetails({
-      product,
-      colorName: selectedSwatch.name,
-      colorHex: selectedSwatch.color,
-      onPurchase: handleAdd,
-    });
-  };
+  const handleViewDetails = () => router.push(`/shop/${product.sku}`);
 
   return (
     <article className="group flex flex-col justify-between rounded-3xl bg-white p-5 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
@@ -912,65 +843,9 @@ function FamilyBundleCard({ onEnquire }: { onEnquire: (pieceCount: number) => vo
         >
           {tr("Plan a family set")} <ArrowRight className="size-4" />
         </button>
+        <Link href="/shop/family-bundle" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-divider px-5 py-3 text-caption font-semibold text-navy hover:border-brand">{tr("Explore the family concept")} <ArrowRight className="size-4" /></Link>
       </div>
     </article>
-  );
-}
-
-function ProductDetailsModal({
-  selection,
-  onClose,
-}: {
-  selection: ProductDetailSelection;
-  onClose: () => void;
-}) {
-  const { tr } = useI18n();
-  const { formatPrice } = useRegion();
-  const { product } = selection;
-
-  return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="product-details-title">
-      <button type="button" onClick={onClose} className="absolute inset-0 bg-ink/70 backdrop-blur-sm" aria-label={tr("Close")} />
-      <section className="relative z-10 grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-divider bg-white shadow-2xl md:grid-cols-2">
-        <div className="relative min-h-64 bg-surface p-5 sm:min-h-80">
-          <Image src={product.image} alt={tr(product.name)} fill sizes="(min-width: 768px) 400px, 90vw" className="object-contain p-5" />
-          <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-caption font-medium text-navy shadow-sm">
-            <span className="size-3 rounded-full border border-black/20" style={{ backgroundColor: selection.colorHex }} />
-            {tr(selection.colorName)}
-          </span>
-        </div>
-        <div className="flex flex-col p-6 sm:p-8">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <div>
-              <span className="text-caption font-mono uppercase tracking-wider text-brand">{tr(product.collection)}</span>
-              <h2 id="product-details-title" className="mt-1 text-h2-m font-bold text-navy">{tr(product.name)}</h2>
-              <p className="mt-1 text-caption text-mid">{tr(product.subtitle)}</p>
-            </div>
-            <button type="button" onClick={onClose} className="rounded-full p-2 text-mid hover:bg-surface hover:text-navy" aria-label={tr("Close")}><X className="size-5" /></button>
-          </div>
-          <p className="text-body-m leading-relaxed text-mid">{tr(product.description)}</p>
-          <p className="mt-3 text-caption text-mid">{tr("Design preview. Materials, dimensions, capacity, weight and price require final confirmation.")}</p>
-          <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-surface p-4 text-caption">
-            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Size")}</span><span className="font-semibold text-navy">{tr(product.sizeCategory)}</span></div>
-            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Shell Material")}</span><span className="font-semibold text-navy">{tr(product.material)}</span></div>
-            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Volume (Liters)")}</span><span className="font-semibold text-navy">{product.volumeL}L</span></div>
-            <div><span className="block text-[10px] font-mono uppercase text-mid">{tr("Weight")}</span><span className="font-semibold text-navy">{product.weightKg} kg</span></div>
-          </div>
-          <div className="mt-5">
-            <h3 className="text-caption font-bold uppercase tracking-wider text-navy">{tr("Details")}</h3>
-            <ul className="mt-2 space-y-2">
-              {product.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-caption leading-relaxed text-mid"><Check className="mt-0.5 size-4 shrink-0 text-brand" />{tr(feature)}</li>)}
-            </ul>
-          </div>
-          <div className="mt-auto flex items-center justify-between gap-4 border-t border-divider pt-5">
-            <span className="text-h3-m font-bold text-navy">{formatPrice(product.price_minor)}</span>
-            <button type="button" onClick={() => { onClose(); selection.onPurchase(); }} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white hover:bg-navy-deep">
-              <ShoppingBag className="size-4" />{tr("Ask about availability")}
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
   );
 }
 
@@ -978,7 +853,6 @@ export default function ShopView() {
   const { t, tr } = useI18n();
   const [selectedProductForSpecs, setSelectedProductForSpecs] = useState<ShopProduct>(CATALOG[1]);
   const [reservationProduct, setReservationProduct] = useState<ReservationProductProps | null>(null);
-  const [productDetails, setProductDetails] = useState<ProductDetailSelection | null>(null);
 
   // Filters
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
@@ -1380,8 +1254,6 @@ export default function ShopView() {
                 collection={col}
                 initialSize={initialSize}
                 onSelectForSpecs={(prod) => setSelectedProductForSpecs(prod)}
-                onViewDetails={setProductDetails}
-                onReserve={(prod) => setReservationProduct(prod)}
               />
             );
           })}
@@ -1520,8 +1392,6 @@ export default function ShopView() {
             <AccessoryCard
               key={accessory.sku}
               product={accessory}
-              onEnquire={setReservationProduct}
-              onViewDetails={setProductDetails}
             />
           ))}
         </div>
@@ -1607,9 +1477,6 @@ export default function ShopView() {
       </section>
 
       {/* Luggage Reservation & Delivery Modal */}
-      {productDetails && (
-        <ProductDetailsModal selection={productDetails} onClose={() => setProductDetails(null)} />
-      )}
       {reservationProduct && (
         <ReservationModal
           isOpen={!!reservationProduct}
