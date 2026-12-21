@@ -10,6 +10,7 @@ import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
 import BagViewer, { LUXURY_PALETTE_PRESETS, type LuggageTier } from "../../_components/BagViewer";
 import ReservationModal from "../../_components/ReservationModal";
+import { InteriorPreview, ProductFeatures, ProductPersonalisation, RelatedProducts } from "./ProductDiscovery";
 
 type Units = "metric" | "imperial";
 
@@ -45,6 +46,7 @@ export default function ProductDetailView({ product }: { product: ShopProduct })
   const [units, setUnits] = useState<Units>("metric");
   const [pieceCount, setPieceCount] = useState(4);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [tagSelection, setTagSelection] = useState<string | null>(null);
 
   const gallery = useMemo(() => {
     const sources = [selectedSwatch?.image, product.image, product.sku.includes("pair") || isFamily ? "/images/trace/hero-pair.jpg" : null]
@@ -130,13 +132,21 @@ export default function ProductDetailView({ product }: { product: ShopProduct })
         <div className="rounded-[28px] border border-divider bg-white p-7 sm:p-10"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("At a glance")}</p><div className="mt-6 grid gap-3 sm:grid-cols-2">{(isFamily ? ["3–6 coordinated cases", "Case mix planned together", "Finishes to discuss", "Price on enquiry"] : [product.sizeCategory, isLuggage ? selectedMaterial : product.material, colorName, isLuggage ? "Connected features in development" : "Design details pending confirmation"]).map((item) => <div key={item} className="rounded-2xl bg-surface p-4 text-caption font-semibold text-navy"><Check className="mb-3 size-4 text-brand" />{tr(item)}</div>)}</div></div>
       </section>
 
+      <ProductFeatures product={product} />
+
+      {isLuggage && !isFamily && <InteriorPreview />}
+
       {tier && <section id="product-3d" className="w-full min-w-0 scroll-mt-32 overflow-hidden rounded-[28px] border border-divider bg-white p-4 sm:p-7"><div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Interactive design preview")}</p><h2 className="mt-1 text-h2-m font-bold text-navy sm:text-h2">{tr("Explore every angle")}</h2></div>{!show3D && <button type="button" onClick={() => setShow3D(true)} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white"><Rotate3d className="size-4" />{tr("Open 3D studio")}</button>}</div>{show3D ? <BagViewer defaultTier={tier} defaultLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalTier={tier} externalLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalMaterial={selectedMaterial} externalColorHex={colorHex} /> : <div className="relative min-h-80 overflow-hidden rounded-2xl bg-surface"><Image src={product.image} alt={`${product.name} 3D preview poster`} fill sizes="100vw" className="object-contain p-5" /></div>}<p className="mt-3 text-caption text-mid">{tr("The interactive model is a visual concept. Final materials and production details may differ.")}</p></section>}
 
       <section className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="product-specifications"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Proposed specification")}</p><h2 id="product-specifications" className="mt-1 text-h2-m font-bold text-navy sm:text-h2">{tr("Size and materials")}</h2></div>{!isFamily && <div className="flex rounded-full border border-divider bg-surface p-1" aria-label={tr("Measurement units")}>{(["metric", "imperial"] as const).map((unit) => <button key={unit} type="button" aria-pressed={units === unit} onClick={() => setUnits(unit)} className={`rounded-full px-4 py-1.5 text-caption font-semibold ${units === unit ? "bg-navy text-white" : "text-mid"}`}>{tr(unit === "metric" ? "Metric" : "Imperial")}</button>)}</div>}</div>{isFamily ? <p className="mt-6 text-body-m text-mid">{tr("Dimensions and total capacity depend on the final set of cases. We will confirm them with you before any order opens.")}</p> : <div className="mt-7 grid gap-3 sm:grid-cols-3">{[["Dimensions", dims], ["Capacity", capacity], ["Weight", weight]].map(([label, value]) => <div key={label} className="rounded-2xl bg-surface p-5"><Ruler className="mb-5 size-5 text-brand" /><span className="block font-mono text-[10px] uppercase tracking-widest text-mid">{tr(label)}</span><strong className="mt-1 block text-h3-m text-navy">{value}</strong></div>)}</div>}<p className="mt-5 text-caption leading-relaxed text-mid">{tr("Figures shown are design targets, not certified production measurements. Always check current airline rules before travel.")}</p><div className="mt-6 divide-y divide-divider border-y border-divider">{[["Materials and finishes", "Shell material and colour options shown here are design previews. Final production choices will be confirmed before launch."], ["Connected features", "TRACE and other connected features are in development; capabilities and availability have not been confirmed."], ["Availability and care", "Launch timing, warranty and aftercare terms will be published when confirmed."]].map(([title, body]) => <details key={title} className="group py-4"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy">{tr(title)}<ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary><p className="mt-3 max-w-3xl text-caption leading-relaxed text-mid">{tr(body)}</p></details>)}</div></section>
 
+      {isLuggage && !isFamily && <ProductPersonalisation onEnquire={(selection) => { setTagSelection(selection); setEnquiryOpen(true); }} />}
+
+      <RelatedProducts product={product} />
+
       <div className="rounded-[28px] border border-divider bg-white p-7 sm:p-10"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Stay close to the journey")}</p><h2 className="mt-2 text-h2-m font-bold text-navy">{tr("Be first to hear when this concept moves forward.")}</h2><p className="mt-2 text-caption leading-relaxed text-mid">{tr("Explore the rest of the range or leave your email for product updates below.")}</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/shop" className="inline-flex items-center gap-2 rounded-full border border-divider px-5 py-3 text-caption font-semibold text-navy hover:border-brand">{tr("Back to the range")}<ArrowRight className="size-4" /></Link><a href="#join" className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white hover:bg-navy-deep">{tr("Get product updates")}<ArrowRight className="size-4" /></a></div></div>
 
-      <ReservationModal isOpen={enquiryOpen} onClose={() => setEnquiryOpen(false)} product={{ sku: product.sku, name: product.name, sizeName, colorName: `${colorName} · ${isLuggage ? selectedMaterial : product.material}`, colorHex, priceMinor: product.price_minor }} />
+      <ReservationModal isOpen={enquiryOpen} onClose={() => { setEnquiryOpen(false); setTagSelection(null); }} product={{ sku: product.sku, name: product.name, sizeName, colorName: `${colorName} · ${isLuggage ? selectedMaterial : product.material}${tagSelection ? ` · Tag: ${tagSelection}` : ""}`, colorHex, priceMinor: product.price_minor }} />
     </div>
   );
 }

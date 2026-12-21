@@ -12,7 +12,7 @@
 
 ## Implemented presentation and behaviour
 
-- Restored the designed About, Shop, Features, How it works, For brands, Services, Customise and Sustainability experiences. The About film is back and the story names Bernard as one of the twin co-founders. The original page structure, product controls and premium visual language are retained.
+- Restored the designed About, Shop, Features, How it works, For brands, Services, Customise and Sustainability experiences. The About film is back. The original page structure, product controls and premium visual language are retained.
 - Restored Essential, Pro, AMORTRAV One, Executive, Flagship and Family bundle presentation. Luggage formats now reveal a detail panel and can lead to matching product cards or a family enquiry. Product options and prices are visible as **indicative design previews**, with taxes, delivery, availability and final specifications requiring confirmation.
 - Replaced the local fake reservation confirmation with an availability enquiry. It reports success only when `/api/leads` accepts the request. If no lead service is configured, the request fails visibly. Family bundles use this same path and show price on enquiry. Accessory actions also open the enquiry rather than a local cart confirmation.
 - Restored a designed Client Service enquiry page and aligned the 3D viewer, Customise studio and FAQ with the same enquiry model. Unverified regional phone lines, instant ticket numbers, included taxes and shipping, and automatic warranty claims are not shown as live services.
@@ -22,9 +22,10 @@
 - Adjusted the desktop header layout so navigation has its own space beside currency, language, cart and Join controls.
 - Restored concept visuals while replacing many categorical claims about shipping, certification, warranties, TRACE technology, retail support and product readiness with proposed or pending language.
 - Added a dedicated page for each catalogue item and the Family bundle. The luggage pages bring together a product gallery, format selection, finish and material previews, an optional 3D studio, indicative pricing, proposed dimensions with metric and imperial units, and expandable details. The Family page lets visitors choose a proposed piece count and enquire. The shop cards link to these pages, following the interaction pattern reviewed on the RIMOWA product page without copying its content or asserting AMORTRAV production readiness.
+- Extended product detail pages with explained design directions, an explicitly illustrative interior packing view, related concept links, and a leather tag finish and monogram preview for individual cases. The tag selection is carried into the availability enquiry. Charm designs and availability remain unconfirmed; the case exterior 3D viewer remains a concept preview rather than a claim of a production-ready interior model.
 - Restored the navy “Ready when your flight is” signup section and app badges above the footer. Signup reports success only after the lead endpoint accepts an address. With no lead service configured, it displays an error.
 - Restored the plane moving along the homepage hero orbit and the signup section's flight path. Both paths remain decorative, and the moving planes are hidden when reduced motion is requested.
-- Expanded the About page from the approved About Us PDF: twin co-founder origin, mission, vision, developing luggage capabilities, TRACE ambition, seven values, global ambition and future commitment. The film and existing page design remain in place. The About metadata now identifies Bernard as one of the twin co-founders.
+- The About page uses the About Us PDF's wording for the twin co-founder origin, mission, vision, developing luggage capabilities, TRACE ambition, seven values, global ambition and future commitment. The film and existing page design remain in place. Bernard's name and all paraphrased About copy were removed from the page and metadata because they are absent from the PDF, per the client's latest instruction.
 
 ## Publication blockers
 
