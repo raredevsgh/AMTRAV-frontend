@@ -1,11 +1,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers3, LockKeyhole, MapPin, PackageCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ACCESSORIES_CATALOG, CATALOG, type ShopProduct } from "@/lib/shop";
 import { useI18n } from "@/lib/i18n";
+import LuggageFinishVisual from "../LuggageFinishVisual";
 
-const featureIcons = [LockKeyhole, Layers3, MapPin, PackageCheck];
 const tag = ACCESSORIES_CATALOG.find((item) => item.sku === "accessory-leather-tag")!;
 
 function featureExplanation(feature: string) {
@@ -36,16 +36,12 @@ export function ProductFeatures({ product }: { product: ShopProduct }) {
   if (!features.length) return null;
 
   return (
-    <section className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="product-features">
-      <p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Design details")}</p>
-      <h2 id="product-features" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Explore the proposed features")}</h2>
-      <p className="mt-3 max-w-2xl text-caption leading-relaxed text-mid">{tr("These details describe the current concept. Features and materials will be confirmed before launch.")}</p>
-      <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((feature, index) => {
-          const Icon = featureIcons[index];
-          return <div key={feature} className="flex min-h-52 flex-col rounded-2xl bg-surface p-5"><Icon className="size-6 text-brand" aria-hidden="true" /><span className="mt-6 text-body-m font-semibold leading-snug text-navy">{tr(featureTitle(feature))}</span><p className="mt-3 text-caption leading-relaxed text-mid">{tr(featureExplanation(feature))}</p><span className="mt-auto pt-5 font-mono text-[10px] uppercase tracking-wider text-mid">{tr("Proposed detail")}</span></div>;
-        })}
+    <section className="border-t border-divider pt-7" aria-labelledby="product-features">
+      <h2 id="product-features" className="text-body-m font-semibold text-navy">{tr("Key elements")}</h2>
+      <div className="mt-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+        {features.map((feature) => <div key={feature} className="border-t border-divider pt-3"><h3 className="text-caption font-semibold text-navy">{tr(featureTitle(feature))}</h3><p className="mt-2 text-caption leading-relaxed text-mid">{tr(featureExplanation(feature))}</p></div>)}
       </div>
+      <p className="mt-5 text-caption leading-relaxed text-mid">{tr("These are proposed details; final features and materials remain to be confirmed.")}</p>
     </section>
   );
 }
@@ -54,24 +50,15 @@ export function InteriorPreview() {
   const { tr } = useI18n();
   const [view, setView] = useState<"empty" | "packed">("empty");
   return (
-    <section className="grid overflow-hidden rounded-[28px] border border-divider bg-white lg:grid-cols-[.8fr_1.2fr]" aria-labelledby="interior-preview">
-      <div className="p-7 sm:p-10">
-        <p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Inside the concept")}</p>
-        <h2 id="interior-preview" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Imagine the packing layout")}</h2>
-        <p className="mt-4 text-body-m leading-relaxed text-mid">{tr("Switch between an open case and a suggested packing layout. This diagram illustrates a possible arrangement, not a confirmed interior design or capacity test.")}</p>
-        <div className="mt-7 inline-flex rounded-full border border-divider bg-surface p-1" aria-label={tr("Interior view")}>
+    <section data-product-reveal className="overflow-hidden bg-[#f7f6f4]" aria-labelledby="interior-preview">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-mid">{tr("Inside the concept")}</p><h2 id="interior-preview" className="mt-1 text-h3-m font-semibold text-navy">{tr("Interior layout preview")}</h2></div>
+        <div className="inline-flex rounded-full border border-divider bg-white p-1" aria-label={tr("Interior view")}>
           {(["empty", "packed"] as const).map((option) => <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)} className={`rounded-full px-5 py-2 text-caption font-semibold ${view === option ? "bg-navy text-white" : "text-mid"}`}>{tr(option === "empty" ? "Open case" : "Packing idea")}</button>)}
         </div>
       </div>
-      <div className="flex min-h-[360px] items-center justify-center bg-[#f4f5f6] p-6 sm:p-10">
-        <div role="img" aria-label={tr(view === "empty" ? "Diagram of two empty case compartments" : "Diagram of two case compartments with suggested packing blocks")} className="relative grid aspect-[1.35] w-full max-w-xl grid-cols-2 gap-3 rounded-[36px] border-[12px] border-navy bg-navy p-2 shadow-xl sm:gap-5 sm:p-3">
-          {([0, 1] as const).map((side) => <div key={side} className="relative overflow-hidden rounded-2xl border-2 border-dashed border-slate-400 bg-[#cbd1d6] p-3 sm:p-5">
-            <div className="absolute inset-x-4 top-3 h-1 rounded-full bg-slate-500/45" />
-            {view === "packed" && <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 pt-3 sm:gap-3"><div className="rounded-lg bg-navy/90 shadow-sm" /><div className="rounded-lg bg-[#8d9baa] shadow-sm" /><div className="rounded-lg bg-[#64788d] shadow-sm" /><div className="rounded-lg bg-navy/75 shadow-sm" /></div>}
-          </div>)}
-          <span className="absolute bottom-[-17px] left-1/2 h-3 w-20 -translate-x-1/2 rounded-b-xl bg-navy" />
-        </div>
-      </div>
+      <div className="relative aspect-square w-full overflow-hidden"><Image data-product-depth src={view === "empty" ? "/images/trace/case-interior-open.png" : "/images/trace/case-interior-packed.png"} alt={tr(view === "empty" ? "Photoreal concept of the open suitcase interior" : "Photoreal suggested packing arrangement inside the suitcase")} fill sizes="(min-width: 1024px) 55vw, 100vw" className="scale-[1.08] object-cover" /></div>
+      <p className="px-5 py-4 text-caption leading-relaxed text-mid sm:px-8">{tr("Illustrative design preview. Final interior construction and packing capacity are pending confirmation.")}</p>
     </section>
   );
 }
@@ -81,7 +68,7 @@ export function ProductPersonalisation({ onEnquire }: { onEnquire: (selection: s
   const [selected, setSelected] = useState(tag.swatches[0]);
   const [initials, setInitials] = useState("");
   return (
-    <section className="grid overflow-hidden rounded-[28px] border border-divider bg-white lg:grid-cols-2" aria-labelledby="personalisation-title">
+    <section data-product-reveal className="grid overflow-hidden rounded-[28px] border border-divider bg-white lg:grid-cols-2" aria-labelledby="personalisation-title">
       <div className="relative min-h-[320px] bg-surface sm:min-h-[440px]"><Image src={selected.image || tag.image} alt={`${tag.name} concept in ${selected.name}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /><span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-navy">{tr("Accessory concept preview")}</span></div>
       <div className="p-7 sm:p-10">
         <p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Make it yours")}</p>
@@ -106,5 +93,5 @@ export function RelatedProducts({ product }: { product: ShopProduct }) {
     ? [...CATALOG.filter((item) => item.sku.startsWith(`${product.collection.toLowerCase()}-`) && item.sku !== product.sku).slice(0, 2), ...accessories]
     : [...accessories, ...CATALOG.filter((item) => item.sku === "essential-cabin-55")];
   const related = candidates.slice(0, 4);
-  return <section className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="related-products"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Explore the range")}</p><h2 id="related-products" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Related concepts")}</h2></div><Link href="/shop" className="inline-flex items-center gap-2 text-caption font-semibold text-navy hover:text-brand">{tr("View all concepts")}<ArrowRight className="size-4" /></Link></div><div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.sku} href={`/shop/${item.sku}`} className="group min-w-0 overflow-hidden rounded-2xl border border-divider transition-colors hover:border-brand"><div className="relative aspect-square bg-surface"><Image src={item.image} alt={`${item.name} concept render`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-4 transition-transform group-hover:scale-105" /></div><div className="p-4"><p className="font-mono text-[10px] uppercase tracking-wider text-brand">{tr(item.collection)}</p><h3 className="mt-1 text-caption font-semibold text-navy">{tr(item.name)}</h3><span className="mt-3 inline-flex items-center gap-1 text-caption text-mid">{tr("Explore concept")}<ArrowRight className="size-3.5" /></span></div></Link>)}</div></section>;
+  return <section data-product-reveal className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="related-products"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Explore the range")}</p><h2 id="related-products" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Related concepts")}</h2></div><Link href="/shop" className="inline-flex items-center gap-2 text-caption font-semibold text-navy hover:text-brand">{tr("View all concepts")}<ArrowRight className="size-4" /></Link></div><div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.sku} href={`/shop/${item.sku}`} className="group min-w-0 overflow-hidden rounded-2xl border border-divider transition-colors hover:border-brand"><div className="relative aspect-square bg-surface">{item.category === "Luggage" || item.category === "Bundles" ? <div className="absolute inset-4 transition-transform group-hover:scale-105"><LuggageFinishVisual color={item.swatches[0]?.color || "#b4b7ba"} name={item.name} count={item.category === "Bundles" ? 2 : 1} /></div> : <Image src={item.image} alt={`${item.name} concept render`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-4 transition-transform group-hover:scale-105" />}</div><div className="p-4"><p className="font-mono text-[10px] uppercase tracking-wider text-brand">{tr(item.collection)}</p><h3 className="mt-1 text-caption font-semibold text-navy">{tr(item.name)}</h3><span className="mt-3 inline-flex items-center gap-1 text-caption text-mid">{tr("Explore concept")}<ArrowRight className="size-3.5" /></span></div></Link>)}</div></section>;
 }

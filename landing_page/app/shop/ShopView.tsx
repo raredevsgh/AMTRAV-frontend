@@ -386,7 +386,7 @@ function InteractiveLuggageCard({
   };
 
   return (
-    <article className="group flex flex-col justify-between rounded-3xl bg-white p-4 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
+    <article data-reveal className="group flex flex-col justify-between rounded-3xl bg-white p-4 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
       {/* Product Image Frame */}
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-surface/50 p-4 transition-colors group-hover:bg-surface/80">
         <button type="button" onClick={handleViewDetails} className="absolute inset-0 z-0" aria-label={`${tr("Details")} ${collection.name}`}>
@@ -705,7 +705,7 @@ function AccessoryCard({
   const handleViewDetails = () => router.push(`/shop/${product.sku}`);
 
   return (
-    <article className="group flex flex-col justify-between rounded-3xl bg-white p-5 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
+    <article data-reveal className="group flex flex-col justify-between rounded-3xl bg-white p-5 shadow-card transition-all duration-300 hover:shadow-xl border border-divider">
       {/* Real Product Image */}
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-white">
         <button type="button" onClick={handleViewDetails} className="absolute inset-0 z-0" aria-label={`${tr("Details")} ${tr(product.name)}`}>
@@ -795,7 +795,7 @@ function FamilyBundleCard({ onEnquire }: { onEnquire: (pieceCount: number) => vo
   const [pieceCount, setPieceCount] = useState(4);
 
   return (
-    <article className="flex flex-col rounded-3xl border border-divider bg-white p-4 shadow-card">
+    <article data-reveal className="flex flex-col rounded-3xl border border-divider bg-white p-4 shadow-card">
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-surface/50 p-4">
         <Image
           src="/images/trace/hero-pair.jpg"
