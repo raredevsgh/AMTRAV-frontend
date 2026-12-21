@@ -11,6 +11,7 @@ import BagViewer, { LUXURY_PALETTE_PRESETS } from "../_components/BagViewer";
 import TechnicalBlueprint from "../_components/TechnicalBlueprint";
 import ReservationModal, { type ReservationProductProps } from "../_components/ReservationModal";
 import AccessoryVisual from "./AccessoryVisual";
+import LuggageFinishVisual from "./LuggageFinishVisual";
 import {
   CATALOG,
   ACCESSORIES_CATALOG,
@@ -372,9 +373,6 @@ function InteractiveLuggageCard({
   // Active color code
   const activeColorName = isCustomColor ? "Custom Color" : selectedSwatch.name;
 
-  // Active product image
-  const displayImage = selectedSize === "both" ? "/images/trace/hero-pair.jpg" : selectedSwatch.image;
-
   const handleSpecsClick = () => {
     const baseSku = collection.baseSkus[selectedSize];
     const resolved = CATALOG.find((p) => p.sku === baseSku) || CATALOG[1];
@@ -392,13 +390,9 @@ function InteractiveLuggageCard({
       {/* Product Image Frame */}
       <div className="relative aspect-[1.3] overflow-hidden rounded-2xl bg-surface/50 p-4 transition-colors group-hover:bg-surface/80">
         <button type="button" onClick={handleViewDetails} className="absolute inset-0 z-0" aria-label={`${tr("Details")} ${collection.name}`}>
-          <Image
-            src={displayImage}
-            alt={`${collection.name} in ${activeColorName}`}
-            fill
-            sizes="(min-width: 1024px) 380px, 90vw"
-            className="object-contain transition-transform duration-300 group-hover:scale-104"
-          />
+          <span className="absolute inset-3 block transition-transform duration-500 ease-out motion-safe:group-hover:[transform:perspective(900px)_rotateY(-16deg)_translateX(12px)_scale(1.04)]">
+            <LuggageFinishVisual color={isCustomColor ? customHex : selectedSwatch.color} name={`${collection.name} in ${activeColorName}`} count={selectedSize === "both" ? 2 : 1} />
+          </span>
         </button>
 
         {/* Badges */}

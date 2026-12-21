@@ -1,7 +1,7 @@
 export interface ColorSwatch {
   name: string;
   color: string;
-  image: string;
+  image?: string;
 }
 
 export interface ShopProduct {
@@ -49,19 +49,19 @@ export const MAX_LINES = 6;
 
 // Swatches from Photo 1: Essential (Midnight Black, Space Grey, Navy Blue)
 export const ESSENTIAL_SWATCHES: ColorSwatch[] = [
-  { name: "Midnight Black", color: "#1a1a1c", image: "/images/trace/range-essential.png" },
-  { name: "Space Grey", color: "#7d828a", image: "/images/trace/range-pro.png" },
-  { name: "Navy Blue", color: "#1e2d42", image: "/images/trace/range-flagship.png" },
+  { name: "Midnight Black", color: "#1a1a1c" },
+  { name: "Space Grey", color: "#7d828a" },
+  { name: "Navy Blue", color: "#1e2d42" },
 ];
 
 // Swatches from Photo 2: Pro, Executive, Flagship (Graphite Black, Midnight Blue, Titanium Silver, Pearl White, Champagne Gold, Forest Green)
 export const PRO_FLAGSHIP_SWATCHES: ColorSwatch[] = [
-  { name: "Graphite Black", color: "#2b2d2f", image: "/images/trace/range-essential.png" },
-  { name: "Midnight Blue", color: "#1d3356", image: "/images/trace/range-flagship.png" },
-  { name: "Titanium Silver", color: "#c5cbd3", image: "/images/trace/range-pro.png" },
-  { name: "Pearl White", color: "#f4f5f7", image: "/images/trace/range-essential.png" },
-  { name: "Champagne Gold", color: "#d8b888", image: "/images/trace/range-executive.png" },
-  { name: "Forest Green", color: "#3e533e", image: "/images/trace/range-flagship.png" },
+  { name: "Graphite Black", color: "#2b2d2f" },
+  { name: "Midnight Blue", color: "#1d3356" },
+  { name: "Titanium Silver", color: "#c5cbd3" },
+  { name: "Pearl White", color: "#f4f5f7" },
+  { name: "Champagne Gold", color: "#d8b888" },
+  { name: "Forest Green", color: "#3e533e" },
 ];
 
 export const CATALOG: ShopProduct[] = [

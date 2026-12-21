@@ -82,7 +82,7 @@ export function ProductPersonalisation({ onEnquire }: { onEnquire: (selection: s
   const [initials, setInitials] = useState("");
   return (
     <section className="grid overflow-hidden rounded-[28px] border border-divider bg-white lg:grid-cols-2" aria-labelledby="personalisation-title">
-      <div className="relative min-h-[320px] bg-surface sm:min-h-[440px]"><Image src={selected.image} alt={`${tag.name} concept in ${selected.name}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /><span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-navy">{tr("Accessory concept preview")}</span></div>
+      <div className="relative min-h-[320px] bg-surface sm:min-h-[440px]"><Image src={selected.image || tag.image} alt={`${tag.name} concept in ${selected.name}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /><span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-navy">{tr("Accessory concept preview")}</span></div>
       <div className="p-7 sm:p-10">
         <p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Make it yours")}</p>
         <h2 id="personalisation-title" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Personalised leather tag & charms")}</h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,6 +10,7 @@ import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
 import BagViewer, { LUXURY_PALETTE_PRESETS, type LuggageTier } from "../../_components/BagViewer";
 import ReservationModal from "../../_components/ReservationModal";
+import LuggageFinishVisual from "../LuggageFinishVisual";
 import { InteriorPreview, ProductFeatures, ProductPersonalisation, RelatedProducts } from "./ProductDiscovery";
 
 type Units = "metric" | "imperial";
@@ -48,12 +49,8 @@ export default function ProductDetailView({ product }: { product: ShopProduct })
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [tagSelection, setTagSelection] = useState<string | null>(null);
 
-  const gallery = useMemo(() => {
-    const sources = [selectedSwatch?.image, product.image, product.sku.includes("pair") || isFamily ? "/images/trace/hero-pair.jpg" : null]
-      .filter((source): source is string => Boolean(source));
-    return [...new Set(sources)].slice(0, 3);
-  }, [isFamily, product.image, product.sku, selectedSwatch]);
-  const activeImage = gallery[Math.min(imageIndex, gallery.length - 1)] || product.image;
+  const accessoryGallery = [...new Set([selectedSwatch?.image, product.image, ...product.swatches.map((swatch) => swatch.image)].filter((image): image is string => Boolean(image)))];
+  const activeImage = accessoryGallery[Math.min(imageIndex, accessoryGallery.length - 1)] || product.image;
   const colorHex = customHex || selectedSwatch?.color || "#1a1a1c";
   const colorName = customHex ? `Custom ${customHex.toUpperCase()}` : selectedSwatch?.name || "Concept finish";
   const sizeName = isFamily ? `${pieceCount} coordinated cases` : product.sizeCategory;
@@ -85,16 +82,12 @@ export default function ProductDetailView({ product }: { product: ShopProduct })
       <article className="grid min-w-0 overflow-hidden rounded-[28px] border border-divider bg-white shadow-card lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,.75fr)]">
         <div className="min-w-0 bg-surface/70 p-4 sm:p-7 lg:p-9">
           <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-[24px] bg-[#f7f7f8] sm:min-h-[540px]">
-            <Image key={activeImage} src={activeImage} alt={`${product.name} concept render in ${colorName}`} fill sizes="(min-width: 1024px) 60vw, 100vw" priority className="object-contain p-5 sm:p-10" />
+            {isLuggage ? <div className="absolute inset-5 sm:inset-10"><LuggageFinishVisual color={colorHex} name={`${product.name} in ${colorName}`} count={isFamily ? 4 : product.category === "Bundles" ? 2 : 1} /></div> : <Image key={activeImage} src={activeImage} alt={`${product.name} concept render in ${colorName}`} fill sizes="(min-width: 1024px) 60vw, 100vw" priority className="object-contain p-5 sm:p-10" />}
             <span className="absolute left-4 top-4 rounded-full border border-divider bg-white/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-navy">{tr("Concept render")}</span>
-            <span className="absolute bottom-4 right-4 rounded-full border border-divider bg-white/90 px-3 py-1.5 text-caption text-navy">{imageIndex + 1} / {gallery.length}</span>
+            {!isLuggage && accessoryGallery.length > 1 && <span className="absolute bottom-4 right-4 rounded-full border border-divider bg-white/90 px-3 py-1.5 text-caption text-navy">{imageIndex + 1} / {accessoryGallery.length}</span>}
           </div>
           <div className="mt-3 flex flex-wrap gap-2" aria-label={tr("Product views")}>
-            {gallery.map((source, index) => (
-              <button key={source} type="button" aria-label={`${tr("View image")} ${index + 1}`} aria-pressed={imageIndex === index} onClick={() => setImageIndex(index)} className={`relative size-20 overflow-hidden rounded-xl border bg-white transition-colors ${imageIndex === index ? "border-brand ring-2 ring-brand/20" : "border-divider hover:border-navy"}`}>
-                <Image src={source} alt="" fill sizes="80px" className="object-contain p-1" />
-              </button>
-            ))}
+            {!isLuggage && accessoryGallery.map((source, index) => <button key={source} type="button" aria-label={`${tr("View image")} ${index + 1}`} aria-pressed={imageIndex === index} onClick={() => setImageIndex(index)} className={`relative size-20 overflow-hidden rounded-xl border bg-white transition-colors ${imageIndex === index ? "border-brand ring-2 ring-brand/20" : "border-divider hover:border-navy"}`}><Image src={source} alt="" fill sizes="80px" className="object-contain p-1" /></button>)}
             {tier && <button type="button" onClick={() => { setShow3D(true); document.getElementById("product-3d")?.scrollIntoView({ behavior: "smooth" }); }} className="flex size-20 flex-col items-center justify-center gap-1 rounded-xl border border-divider bg-white text-caption font-semibold text-navy transition-colors hover:border-brand"><Rotate3d className="size-5 text-brand" />3D</button>}
           </div>
         </div>
@@ -136,7 +129,7 @@ export default function ProductDetailView({ product }: { product: ShopProduct })
 
       {isLuggage && !isFamily && <InteriorPreview />}
 
-      {tier && <section id="product-3d" className="w-full min-w-0 scroll-mt-32 overflow-hidden rounded-[28px] border border-divider bg-white p-4 sm:p-7"><div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Interactive design preview")}</p><h2 className="mt-1 text-h2-m font-bold text-navy sm:text-h2">{tr("Explore every angle")}</h2></div>{!show3D && <button type="button" onClick={() => setShow3D(true)} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white"><Rotate3d className="size-4" />{tr("Open 3D studio")}</button>}</div>{show3D ? <BagViewer defaultTier={tier} defaultLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalTier={tier} externalLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalMaterial={selectedMaterial} externalColorHex={colorHex} /> : <div className="relative min-h-80 overflow-hidden rounded-2xl bg-surface"><Image src={product.image} alt={`${product.name} 3D preview poster`} fill sizes="100vw" className="object-contain p-5" /></div>}<p className="mt-3 text-caption text-mid">{tr("The interactive model is a visual concept. Final materials and production details may differ.")}</p></section>}
+      {tier && <section id="product-3d" className="w-full min-w-0 scroll-mt-32 overflow-hidden rounded-[28px] border border-divider bg-white p-4 sm:p-7"><div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Interactive design preview")}</p><h2 className="mt-1 text-h2-m font-bold text-navy sm:text-h2">{tr("Explore every angle")}</h2></div>{!show3D && <button type="button" onClick={() => setShow3D(true)} className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-caption font-semibold text-white"><Rotate3d className="size-4" />{tr("Open 3D studio")}</button>}</div>{show3D ? <BagViewer defaultTier={tier} defaultLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalTier={tier} externalLuggageType={product.sku.includes("checkin") ? "checkin" : product.sku.includes("pair") ? "both" : "cabin"} externalMaterial={selectedMaterial} externalColorHex={colorHex} /> : <div className="relative min-h-80 overflow-hidden rounded-2xl bg-surface"><div className="absolute inset-4"><LuggageFinishVisual color={colorHex} name={`${product.name} in ${colorName}`} count={product.category === "Bundles" ? 2 : 1} /></div></div>}<p className="mt-3 text-caption text-mid">{tr("The interactive model is a visual concept. Final materials and production details may differ.")}</p></section>}
 
       <section className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="product-specifications"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Proposed specification")}</p><h2 id="product-specifications" className="mt-1 text-h2-m font-bold text-navy sm:text-h2">{tr("Size and materials")}</h2></div>{!isFamily && <div className="flex rounded-full border border-divider bg-surface p-1" aria-label={tr("Measurement units")}>{(["metric", "imperial"] as const).map((unit) => <button key={unit} type="button" aria-pressed={units === unit} onClick={() => setUnits(unit)} className={`rounded-full px-4 py-1.5 text-caption font-semibold ${units === unit ? "bg-navy text-white" : "text-mid"}`}>{tr(unit === "metric" ? "Metric" : "Imperial")}</button>)}</div>}</div>{isFamily ? <p className="mt-6 text-body-m text-mid">{tr("Dimensions and total capacity depend on the final set of cases. We will confirm them with you before any order opens.")}</p> : <div className="mt-7 grid gap-3 sm:grid-cols-3">{[["Dimensions", dims], ["Capacity", capacity], ["Weight", weight]].map(([label, value]) => <div key={label} className="rounded-2xl bg-surface p-5"><Ruler className="mb-5 size-5 text-brand" /><span className="block font-mono text-[10px] uppercase tracking-widest text-mid">{tr(label)}</span><strong className="mt-1 block text-h3-m text-navy">{value}</strong></div>)}</div>}<p className="mt-5 text-caption leading-relaxed text-mid">{tr("Figures shown are design targets, not certified production measurements. Always check current airline rules before travel.")}</p><div className="mt-6 divide-y divide-divider border-y border-divider">{[["Materials and finishes", "Shell material and colour options shown here are design previews. Final production choices will be confirmed before launch."], ["Connected features", "TRACE and other connected features are in development; capabilities and availability have not been confirmed."], ["Availability and care", "Launch timing, warranty and aftercare terms will be published when confirmed."]].map(([title, body]) => <details key={title} className="group py-4"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy">{tr(title)}<ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary><p className="mt-3 max-w-3xl text-caption leading-relaxed text-mid">{tr(body)}</p></details>)}</div></section>
 
