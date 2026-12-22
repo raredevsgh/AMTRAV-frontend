@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { ACCESSORIES_CATALOG, CATALOG, type ShopProduct } from "@/lib/shop";
+import { PRODUCT_MEDIA } from "@/lib/productMedia";
 import { useI18n } from "@/lib/i18n";
 import LuggageFinishVisual from "../LuggageFinishVisual";
 
@@ -33,15 +34,28 @@ function featureTitle(feature: string) {
 export function ProductFeatures({ product }: { product: ShopProduct }) {
   const { tr } = useI18n();
   const features = product.features.slice(0, 4);
+  const alternate = PRODUCT_MEDIA[product.sku]?.alternate;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [activeFeature, setActiveFeature] = useState<number | null>(null);
+  const featureImage = (feature: string, index: number) => {
+    if (product.category === "Luggage" || product.category === "Bundles") {
+      if (/divider|packing|compression|organis/i.test(feature)) return "/images/trace/case-interior-open.png";
+      if (/wheel|handle|steering|grip/i.test(feature)) return "/images/trace/case-studio-rear.png";
+    }
+    return index % 2 === 1 && alternate ? alternate : product.image;
+  };
   if (!features.length) return null;
 
   return (
-    <section className="border-t border-divider pt-7" aria-labelledby="product-features">
-      <h2 id="product-features" className="text-body-m font-semibold text-navy">{tr("Key elements")}</h2>
-      <div className="mt-5 grid gap-x-5 gap-y-7 sm:grid-cols-2">
-        {features.map((feature) => <div key={feature} className="border-t border-divider pt-3"><h3 className="text-caption font-semibold text-navy">{tr(featureTitle(feature))}</h3><p className="mt-2 text-caption leading-relaxed text-mid">{tr(featureExplanation(feature))}</p></div>)}
+    <section data-product-reveal className="w-full rounded-[28px] border border-divider bg-white p-6 sm:p-9" aria-labelledby="product-features">
+      <div className="flex flex-wrap items-end justify-between gap-2"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Inside the concept")}</p><h2 id="product-features" className="mt-1 text-h3-m font-semibold text-navy">{tr("Key elements")}</h2></div><p className="text-caption text-mid">{tr("Select a detail to take a closer look")}</p></div>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {features.map((feature, index) => <button key={`${feature}-${index}`} type="button" onClick={() => { setActiveFeature(index); dialogRef.current?.showModal(); }} className="group min-w-0 rounded-2xl border border-divider p-4 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#f7f6f4]"><Image src={featureImage(feature, index)} alt={`${product.name} illustrative concept view`} fill sizes="(min-width: 1024px) 28vw, 45vw" className={`transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none ${index > 1 ? "scale-125 object-cover" : "object-contain p-2"}`} /></div><div className="mt-4 flex items-start justify-between gap-3"><h3 className="text-caption font-semibold text-navy">{tr(featureTitle(feature))}</h3><ArrowRight aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" /></div><p className="mt-2 text-caption leading-relaxed text-mid">{tr(featureExplanation(feature))}</p></button>)}
       </div>
       <p className="mt-5 text-caption leading-relaxed text-mid">{tr("These are proposed details; final features and materials remain to be confirmed.")}</p>
+      <dialog ref={dialogRef} onClose={() => setActiveFeature(null)} onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current.close(); }} className="fixed left-1/2 top-1/2 m-0 max-h-[calc(100dvh-2rem)] w-[min(92vw,860px)] max-w-none -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[28px] border border-divider bg-white p-0 text-navy shadow-2xl backdrop:bg-navy/70">
+        {activeFeature !== null && <div><div className="flex items-center justify-between gap-4 border-b border-divider px-5 py-4 sm:px-7"><h3 className="text-h3-m font-semibold">{tr(featureTitle(features[activeFeature]))}</h3><button type="button" onClick={() => dialogRef.current?.close()} aria-label={tr("Close detail view")} className="flex size-10 shrink-0 items-center justify-center rounded-full border border-divider hover:border-brand"><X className="size-5" /></button></div><div className="relative aspect-[4/3] max-h-[65vh] bg-[#f7f6f4]"><Image src={featureImage(features[activeFeature], activeFeature)} alt={`${product.name} illustrative concept view`} fill sizes="(min-width: 768px) 860px, 92vw" className="object-contain p-4" /></div><p className="px-5 py-5 text-body-m leading-relaxed text-mid sm:px-7">{tr(featureExplanation(features[activeFeature]))}</p></div>}
+      </dialog>
     </section>
   );
 }
@@ -57,7 +71,7 @@ export function InteriorPreview() {
           {(["empty", "packed"] as const).map((option) => <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)} className={`rounded-full px-5 py-2 text-caption font-semibold ${view === option ? "bg-navy text-white" : "text-mid"}`}>{tr(option === "empty" ? "Open case" : "Packing idea")}</button>)}
         </div>
       </div>
-      <div className="relative aspect-square w-full overflow-hidden"><Image data-product-depth src={view === "empty" ? "/images/trace/case-interior-open.png" : "/images/trace/case-interior-packed.png"} alt={tr(view === "empty" ? "Photoreal concept of the open suitcase interior" : "Photoreal suggested packing arrangement inside the suitcase")} fill sizes="(min-width: 1024px) 55vw, 100vw" className="scale-[1.08] object-cover" /></div>
+      <div className="relative aspect-[4/3] max-h-[700px] w-full overflow-hidden sm:aspect-[16/9]"><Image data-product-depth src={view === "empty" ? "/images/trace/case-interior-open.png" : "/images/trace/case-interior-packed.png"} alt={tr(view === "empty" ? "Photoreal concept of the open suitcase interior" : "Photoreal suggested packing arrangement inside the suitcase")} fill sizes="100vw" className="scale-[1.08] object-cover" /></div>
       <p className="px-5 py-4 text-caption leading-relaxed text-mid sm:px-8">{tr("Illustrative design preview. Final interior construction and packing capacity are pending confirmation.")}</p>
     </section>
   );
@@ -86,12 +100,27 @@ export function ProductPersonalisation({ onEnquire }: { onEnquire: (selection: s
 
 export function RelatedProducts({ product }: { product: ShopProduct }) {
   const { tr } = useI18n();
+  const row = useRef<HTMLDivElement>(null);
   const isCase = product.category === "Luggage" || product.category === "Bundles";
-  const accessorySkus = ["accessory-leather-tag", "accessory-compression-cubes", "accessory-passport-wallet", "accessory-luxury-pouch"];
+  const accessorySkus = ["accessory-leather-tag", "accessory-compression-cubes", "accessory-passport-wallet", "accessory-luxury-pouch", "accessory-duffel-side-bag", "accessory-pet-carrier", "accessory-luggage-cover"];
   const accessories = accessorySkus.map((sku) => ACCESSORIES_CATALOG.find((item) => item.sku === sku)).filter((item): item is ShopProduct => item !== undefined && item.sku !== product.sku);
   const candidates = isCase
     ? [...CATALOG.filter((item) => item.sku.startsWith(`${product.collection.toLowerCase()}-`) && item.sku !== product.sku).slice(0, 2), ...accessories]
     : [...accessories, ...CATALOG.filter((item) => item.sku === "essential-cabin-55")];
-  const related = candidates.slice(0, 4);
-  return <section data-product-reveal className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="related-products"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Explore the range")}</p><h2 id="related-products" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Related concepts")}</h2></div><Link href="/shop" className="inline-flex items-center gap-2 text-caption font-semibold text-navy hover:text-brand">{tr("View all concepts")}<ArrowRight className="size-4" /></Link></div><div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <Link key={item.sku} href={`/shop/${item.sku}`} className="group min-w-0 overflow-hidden rounded-2xl border border-divider transition-colors hover:border-brand"><div className="relative aspect-square bg-surface">{item.category === "Luggage" || item.category === "Bundles" ? <div className="absolute inset-4 transition-transform group-hover:scale-105"><LuggageFinishVisual color={item.swatches[0]?.color || "#b4b7ba"} name={item.name} count={item.category === "Bundles" ? 2 : 1} /></div> : <Image src={item.image} alt={`${item.name} concept render`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-4 transition-transform group-hover:scale-105" />}</div><div className="p-4"><p className="font-mono text-[10px] uppercase tracking-wider text-brand">{tr(item.collection)}</p><h3 className="mt-1 text-caption font-semibold text-navy">{tr(item.name)}</h3><span className="mt-3 inline-flex items-center gap-1 text-caption text-mid">{tr("Explore concept")}<ArrowRight className="size-3.5" /></span></div></Link>)}</div></section>;
+  const scrollRelated = (direction: number) => row.current?.scrollBy({ left: direction * 320, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return (
+    <section data-product-reveal className="rounded-[28px] border border-divider bg-white p-7 sm:p-10" aria-labelledby="related-products">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-brand">{tr("Explore the range")}</p><h2 id="related-products" className="mt-2 text-h2-m font-bold text-navy sm:text-h2">{tr("Related concepts")}</h2></div>
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label={tr("Previous concepts")} onClick={() => scrollRelated(-1)} className="flex size-10 items-center justify-center rounded-full border border-divider text-navy hover:border-brand"><ArrowLeft className="size-4" /></button>
+          <button type="button" aria-label={tr("Next concepts")} onClick={() => scrollRelated(1)} className="flex size-10 items-center justify-center rounded-full border border-divider text-navy hover:border-brand"><ArrowRight className="size-4" /></button>
+          <Link href="/shop" className="ml-2 hidden items-center gap-2 text-caption font-semibold text-navy hover:text-brand sm:inline-flex">{tr("View all concepts")}<ArrowRight className="size-4" /></Link>
+        </div>
+      </div>
+      <div ref={row} className="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" aria-label={tr("Related concepts")}>
+        {candidates.map((item) => <Link key={item.sku} href={`/shop/${item.sku}`} className="group w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl border border-divider transition-colors hover:border-brand sm:w-[290px]"><div className="relative aspect-square bg-surface">{item.category === "Luggage" || item.category === "Bundles" ? <div className="absolute inset-4 transition-transform group-hover:scale-105"><LuggageFinishVisual color={item.swatches[0]?.color || "#b4b7ba"} name={item.name} count={item.category === "Bundles" ? 2 : 1} /></div> : <Image src={item.image} alt={`${item.name} concept render`} fill sizes="290px" className="object-contain p-4 transition-transform group-hover:scale-105" />}</div><div className="p-4"><p className="font-mono text-[10px] uppercase tracking-wider text-brand">{tr(item.collection)}</p><h3 className="mt-1 text-caption font-semibold text-navy">{tr(item.name)}</h3><span className="mt-3 inline-flex items-center gap-1 text-caption text-mid">{tr("Explore concept")}<ArrowRight className="size-3.5" /></span></div></Link>)}
+      </div>
+    </section>
+  );
 }

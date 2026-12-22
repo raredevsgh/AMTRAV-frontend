@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-// Reveals [data-reveal] elements as they scroll into view (see "Motion" in globals.css).
+// Reveals marked elements and page sections as they scroll into view (see "Motion" in globals.css).
 // It drives the Web Animations API and never changes attributes or classes: parts of the page
 // can still be hydrating when this runs, and React reports anything it did not render as a
 // hydration mismatch.
@@ -62,17 +62,31 @@ export default function RevealObserver() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
-    for (const el of document.querySelectorAll<HTMLElement>("[data-reveal]")) {
-      if (handled.has(el)) continue;
-      handled.add(el);
-      // On first load, content on or above the screen has already been painted: leave it.
-      if (!hydrated && el.getBoundingClientRect().top < window.innerHeight) continue;
-      pending.set(el, hold(el));
-      observer.observe(el);
-    }
+    const scan = () => {
+      for (const el of document.querySelectorAll<HTMLElement>("[data-reveal], #main-content section, #main-content article")) {
+        if (handled.has(el) || el.closest("[data-product-reveal]")) continue;
+        // A marked parent owns its descendants' entrance; product pages use GSAP separately.
+        if (!el.hasAttribute("data-reveal") && el.parentElement?.closest("[data-reveal]")) continue;
+        handled.add(el);
+        // On first load, content already on screen stays visible for prompt first paint.
+        if (!hydrated && el.getBoundingClientRect().top < window.innerHeight) continue;
+        pending.set(el, hold(el));
+        observer.observe(el);
+      }
+    };
+    scan();
     hydrated = true;
+    // Client navigation and filter changes can mount sections after the first scan.
+    let frame = 0;
+    const changes = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(scan);
+    });
+    changes.observe(document.getElementById("main-content") || document.body, { childList: true, subtree: true });
 
     return () => {
+      changes.disconnect();
+      cancelAnimationFrame(frame);
       observer.disconnect();
       // Show anything still waiting, and let the next run pick it up again.
       for (const [el, animations] of pending) {

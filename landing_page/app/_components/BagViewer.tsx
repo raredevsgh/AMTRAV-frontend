@@ -117,6 +117,7 @@ export interface BagViewerProps {
   externalTier?: LuggageTier;
   externalMaterial?: ShellMaterial;
   onMaterialChange?: (material: ShellMaterial) => void;
+  initialYaw?: number;
 }
 
 export default function BagViewer({
@@ -129,6 +130,7 @@ export default function BagViewer({
   externalTier,
   externalMaterial,
   onMaterialChange,
+  initialYaw = 0,
 }: BagViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const { formatPrice } = useRegion();
@@ -417,7 +419,7 @@ export default function BagViewer({
           camera.updateProjectionMatrix();
         };
 
-        let angle = 0;
+        let angle = initialYaw;
         let pitchAngle = 0;
         let dragging = false;
         let lastX = 0;
@@ -519,7 +521,7 @@ export default function BagViewer({
       cancelled = true;
       if (cleanupStage) cleanupStage();
     };
-  }, [activeModel, selectedLuggageType]);
+  }, [activeModel, selectedLuggageType, initialYaw]);
 
   // Pricing calculation
   const basePriceMinor = useMemo(() => {

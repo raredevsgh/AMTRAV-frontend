@@ -7,10 +7,12 @@ import { useRouter } from "next/navigation";
 import { ShoppingBag, Palette, Check, Rotate3d, ChevronDown, Info, ArrowRight } from "lucide-react";
 import Button from "../_components/Button";
 import ProductVideo from "../_components/ProductVideo";
+import ProductFilm from "../_components/ProductFilm";
 import BagViewer, { LUXURY_PALETTE_PRESETS } from "../_components/BagViewer";
 import TechnicalBlueprint from "../_components/TechnicalBlueprint";
 import ReservationModal, { type ReservationProductProps } from "../_components/ReservationModal";
 import AccessoryVisual from "./AccessoryVisual";
+import { PRODUCT_MEDIA } from "@/lib/productMedia";
 import LuggageFinishVisual from "./LuggageFinishVisual";
 import {
   CATALOG,
@@ -712,6 +714,7 @@ function AccessoryCard({
           <AccessoryVisual
             image={product.image}
             swatchImage={selectedSwatch.image}
+            hoverImage={selectedSwatch.name === product.swatches[0]?.name ? PRODUCT_MEDIA[product.sku]?.alternate : undefined}
             name={product.name}
             colorName={selectedSwatch.name}
           />
@@ -737,7 +740,7 @@ function AccessoryCard({
             {tr(product.name)}
           </button>
           <p className="mt-1 text-caption text-mid [overflow-wrap:anywhere]">
-            {tr(product.description)}
+            {tr(PRODUCT_MEDIA[product.sku]?.summary || product.description)}
           </p>
         </div>
 
@@ -1006,6 +1009,10 @@ export default function ShopView() {
           ))}
         </ol>
       </section>
+
+      <div className="overflow-hidden rounded-3xl border border-divider bg-white">
+        <ProductFilm src="/video/products/bag.mp4" poster="/images/trace/case-studio.png" title={tr("AMORTRAV bag concept film")} />
+      </div>
 
       {/* 2. Interactive 3D Model Explorer */}
       <section
