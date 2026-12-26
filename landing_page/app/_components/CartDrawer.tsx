@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { X, Trash2, ShoppingBag, ArrowRight, CheckCircle2, ShieldCheck, ArrowUpRight } from "lucide-react";
-import { useCart, resolveProduct } from "@/lib/shop";
+import { resolveProduct } from "@/lib/shop";
+import { useCart } from "@/lib/shop-cart";
 import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n/context";
 

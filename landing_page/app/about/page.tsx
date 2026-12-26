@@ -4,7 +4,7 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Meet AMORTRAV founder Bernard Senior Ansah and learn about the company's developing vision for thoughtful travel technology.",
+    "AMORTRAV is a premium travel technology company bringing together intelligent engineering, sophisticated design, advanced security and modern innovation to redefine the future of travel.",
   alternates: { canonical: "/about" },
 };
 

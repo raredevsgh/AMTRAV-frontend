@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
-import Image from "next/image";
 import { Rotate3d, Check, ChevronLeft, ChevronRight, Palette, ShoppingBag, Layers, User, Camera } from "lucide-react";
 import type * as Three from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
@@ -9,6 +8,7 @@ import { useRegion } from "@/lib/region";
 import { useI18n } from "@/lib/i18n";
 import ARProjectionModal from "./ARProjectionModal";
 import ReservationModal from "./ReservationModal";
+import LuggageFinishVisual from "../shop/LuggageFinishVisual";
 
 export type LuggageTier = "essential" | "pro" | "executive" | "flagship";
 export type LuggageType = "cabin" | "checkin" | "both";
@@ -20,24 +20,23 @@ export interface BagFinish {
   color: string;
   metalness: number;
   roughness: number;
-  posterImage: string;
 }
 
 // Photo 1: Essential Colors: Midnight Black, Space Grey, Navy Blue
 export const ESSENTIAL_SWATCHES: BagFinish[] = [
-  { id: "midnight-black", name: "Midnight Black", color: "#1a1a1c", metalness: 0.2, roughness: 0.45, posterImage: "/images/trace/range-essential.png" },
-  { id: "space-grey", name: "Space Grey", color: "#7d828a", metalness: 0.35, roughness: 0.38, posterImage: "/images/trace/range-pro.png" },
-  { id: "navy-blue", name: "Navy Blue", color: "#1e2d42", metalness: 0.25, roughness: 0.4, posterImage: "/images/trace/range-flagship.png" },
+  { id: "midnight-black", name: "Midnight Black", color: "#1a1a1c", metalness: 0.2, roughness: 0.45 },
+  { id: "space-grey", name: "Space Grey", color: "#7d828a", metalness: 0.35, roughness: 0.38 },
+  { id: "navy-blue", name: "Navy Blue", color: "#1e2d42", metalness: 0.25, roughness: 0.4 },
 ];
 
 // Photo 2: Pro, Executive, Flagship Colors: Graphite Black, Midnight Blue, Titanium Silver, Pearl White, Champagne Gold, Forest Green
 export const PRO_FLAGSHIP_SWATCHES: BagFinish[] = [
-  { id: "graphite-black", name: "Graphite Black", color: "#2b2d2f", metalness: 0.6, roughness: 0.3, posterImage: "/images/trace/range-essential.png" },
-  { id: "midnight-blue", name: "Midnight Blue", color: "#1d3356", metalness: 0.55, roughness: 0.32, posterImage: "/images/trace/range-flagship.png" },
-  { id: "titanium-silver", name: "Titanium Silver", color: "#c5cbd3", metalness: 0.85, roughness: 0.22, posterImage: "/images/trace/range-pro.png" },
-  { id: "pearl-white", name: "Pearl White", color: "#f4f5f7", metalness: 0.3, roughness: 0.25, posterImage: "/images/trace/range-essential.png" },
-  { id: "champagne-gold", name: "Champagne Gold", color: "#d8b888", metalness: 0.75, roughness: 0.28, posterImage: "/images/trace/range-executive.png" },
-  { id: "forest-green", name: "Forest Green", color: "#3e533e", metalness: 0.5, roughness: 0.35, posterImage: "/images/trace/range-flagship.png" },
+  { id: "graphite-black", name: "Graphite Black", color: "#2b2d2f", metalness: 0.6, roughness: 0.3 },
+  { id: "midnight-blue", name: "Midnight Blue", color: "#1d3356", metalness: 0.55, roughness: 0.32 },
+  { id: "titanium-silver", name: "Titanium Silver", color: "#c5cbd3", metalness: 0.85, roughness: 0.22 },
+  { id: "pearl-white", name: "Pearl White", color: "#f4f5f7", metalness: 0.3, roughness: 0.25 },
+  { id: "champagne-gold", name: "Champagne Gold", color: "#d8b888", metalness: 0.75, roughness: 0.28 },
+  { id: "forest-green", name: "Forest Green", color: "#3e533e", metalness: 0.5, roughness: 0.35 },
 ];
 
 // Curated luxury accents for the custom color palette
@@ -118,6 +117,7 @@ export interface BagViewerProps {
   externalTier?: LuggageTier;
   externalMaterial?: ShellMaterial;
   onMaterialChange?: (material: ShellMaterial) => void;
+  initialYaw?: number;
 }
 
 export default function BagViewer({
@@ -130,6 +130,7 @@ export default function BagViewer({
   externalTier,
   externalMaterial,
   onMaterialChange,
+  initialYaw = 0,
 }: BagViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const { formatPrice } = useRegion();
@@ -418,7 +419,7 @@ export default function BagViewer({
           camera.updateProjectionMatrix();
         };
 
-        let angle = 0;
+        let angle = initialYaw;
         let pitchAngle = 0;
         let dragging = false;
         let lastX = 0;
@@ -520,7 +521,7 @@ export default function BagViewer({
       cancelled = true;
       if (cleanupStage) cleanupStage();
     };
-  }, [activeModel, selectedLuggageType]);
+  }, [activeModel, selectedLuggageType, initialYaw]);
 
   // Pricing calculation
   const basePriceMinor = useMemo(() => {
@@ -837,14 +838,7 @@ export default function BagViewer({
         {(!isReady || hasError) && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center">
             <div className="relative h-72 w-72 transition-transform duration-500">
-              <Image
-                src={selectedFinish.posterImage}
-                alt={selectedFinish.name}
-                fill
-                sizes="(max-width: 800px) 280px, 320px"
-                className="object-contain drop-shadow-2xl"
-                priority
-              />
+              <LuggageFinishVisual color={activeColor} name={selectedFinish.name} count={selectedLuggageType === "both" ? 2 : 1} className="drop-shadow-2xl" />
             </div>
             {!hasError && (
               <span

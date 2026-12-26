@@ -50,6 +50,7 @@ export default function LegalView({ doc }: { doc: LegalDocument }) {
         {doc.sections.map((section, idx) => (
           <div
             key={idx}
+            data-reveal
             className="grid grid-cols-1 gap-4 py-8 first:pt-4 last:pb-4 md:grid-cols-12 md:gap-8 lg:gap-12 items-start"
           >
             <div className="md:col-span-4 lg:col-span-4">
